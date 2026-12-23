@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#111318">
+<title>Entre nous — Coral Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      colors: {
+        bg: '#111318',
+        card: '#1B1E25',
+        secondary: '#292D36',
+        coral: '#FF746E',
+        'coral-light': '#FFAAA2',
+        txt: '#F4F4F5',
+        muted: '#A1A1AA',
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #111318;
+    --card: #1B1E25;
+    --secondary: #292D36;
+    --coral: #FF746E;
+    --coral-light: #FFAAA2;
+    --txt: #F4F4F5;
+    --muted: #A1A1AA;
+    --border: rgba(255, 255, 255, 0.065);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+  body {
+    background-color: #0b0d11;
+    color: var(--txt);
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  .app-shell {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    box-shadow: 0 0 80px rgba(0,0,0,0.75);
+    overflow: hidden;
+  }
+  .coral-bg-curves {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .surface-card {
+    background: linear-gradient(155deg, rgba(31, 35, 44, 0.96) 0%, rgba(24, 27, 34, 0.98) 100%);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .surface-card:active {
+    transform: scale(0.985);
+  }
+  .hero-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 116, 110, 0.28);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 32px rgba(255, 116, 110, 0.14);
+    background: linear-gradient(155deg, #2a1821 0%, #1b1720 45%, #121318 100%);
+  }
+  .btn-coral {
+    background: linear-gradient(135deg, #FF746E 0%, #FF8E82 100%);
+    color: #111318;
+    font-weight: 800;
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 8px 26px rgba(255, 116, 110, 0.34), inset 0 1px 0 rgba(255,255,255,0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-coral:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 14px rgba(255, 116, 110, 0.28);
+  }
+  .btn-coral-circle {
+    background: linear-gradient(135deg, #FF746E 0%, #FF9488 100%);
+    color: #111318;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 22px rgba(255, 116, 110, 0.42);
+    transition: transform 0.15s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-coral-circle:active { transform: scale(0.92); }
+  .btn-secondary {
+    background: var(--secondary);
+    color: var(--txt);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-secondary:active { transform: scale(0.97); background: #343946; }
+  .btn-secondary:disabled { opacity: 0.35; cursor: default; }
+  .icon-circle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--txt);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .icon-circle-btn:active { transform: scale(0.92); background: rgba(255, 116, 110, 0.18); }
+  .icon-circle-btn:disabled { opacity: 0.3; cursor: default; }
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(17, 19, 24, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .tab-item.active {
+    color: var(--coral);
+    background: rgba(255, 116, 110, 0.1);
+  }
+  .tab-item svg { width: 20px; height: 20px; }
+  .card-anim {
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .card-anim.fading {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .quick-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .quick-pill.active {
+    background: linear-gradient(135deg, #FF746E 0%, #FF8E82 100%);
+    border-color: transparent;
+    color: #111318;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(255, 116, 110, 0.28);
+  }
+  .lvl-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 16px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .lvl-pill.active {
+    background: rgba(255, 116, 110, 0.16);
+    border-color: rgba(255, 116, 110, 0.55);
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(255, 116, 110, 0.18);
+  }
+  .input-dark {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--txt);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .input-dark:focus { border-color: rgba(255, 116, 110, 0.55); }
+  .scratch-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 116px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 116, 110, 0.32);
+    background: #14171D;
+    margin: 0 auto;
+    touch-action: none;
+    user-select: none;
+  }
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  .cat-art {
+    position: absolute;
+    right: -14px;
+    bottom: -14px;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  .explorer-art {
+    position: absolute;
+    right: -6px;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    pointer-events: none;
+  }
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .sheet-panel {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(180deg, #1E2129 0%, #16181F 100%);
+    border-top: 1px solid rgba(255, 116, 110, 0.28);
+    border-radius: 28px 28px 0 0;
+    padding: 20px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -16px 48px rgba(0,0,0,0.65);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Courbes lumineuses corail en arrière-plan -->
+  <div class="coral-bg-curves" aria-hidden="true">
+    <svg viewBox="0 0 480 900" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <defs>
+        <radialGradient id="glowTop" cx="50%" cy="0%" r="65%">
+          <stop offset="0%" stop-color="#FF746E" stop-opacity="0.22"/>
+          <stop offset="55%" stop-color="#FF746E" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowMid" cx="15%" cy="55%" r="48%">
+          <stop offset="0%" stop-color="#FF746E" stop-opacity="0.11"/>
+          <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowBot" cx="85%" cy="85%" r="50%">
+          <stop offset="0%" stop-color="#FFAAA2" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="480" height="900" fill="url(#glowTop)"/>
+      <rect width="480" height="900" fill="url(#glowMid)"/>
+      <rect width="480" height="900" fill="url(#glowBot)"/>
+      <path d="M-40 120 C 110 40, 260 220, 520 90" stroke="#FF746E" stroke-opacity="0.20" stroke-width="1.4"/>
+      <path d="M-60 175 C 120 85, 290 270, 540 140" stroke="#FFAAA2" stroke-opacity="0.10" stroke-width="1"/>
+      <path d="M-40 650 C 150 560, 320 760, 520 620" stroke="#FF746E" stroke-opacity="0.16" stroke-width="1.3"/>
+      <path d="M-50 710 C 140 620, 300 810, 530 680" stroke="#FFAAA2" stroke-opacity="0.08" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- Contenu principal -->
+  <main class="relative z-10 flex-1 flex flex-col px-5 pt-5 pb-28">
+
+    <!-- ==================== ONGLET 1 : ACCUEIL ==================== -->
+    <section id="tabAccueil" class="flex flex-col gap-5">
+      <!-- Header : Logo infini-cœur + Engrenage -->
+      <div class="flex items-start justify-between pt-1">
+        <div class="flex flex-col">
+          <!-- Logo infini corail -->
+          <svg width="44" height="24" viewBox="0 0 48 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-2">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF746E"/>
+                <stop offset="1" stop-color="#FFAAA2"/>
+              </linearGradient>
+            </defs>
+            <path d="M14.5 21C9.253 21 5 17.418 5 13C5 8.582 9.253 5 14.5 5C20.5 5 24 13 24 13C24 13 27.5 5 33.5 5C38.747 5 43 8.582 43 13C43 17.418 38.747 21 33.5 21C27.5 21 24 13 24 13C24 13 20.5 21 14.5 21Z" stroke="url(#logoGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1 class="text-[30px] font-extrabold tracking-tight text-txt leading-none">
+            Entre <span class="text-coral">nous</span>
+          </h1>
+        </div>
+        <button onclick="openSettingsModal()" class="icon-circle-btn mt-1" aria-label="Paramètres">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <!-- Sous-titre + séparateur corail avec petit cœur -->
+      <div class="flex flex-col items-center text-center -mt-1">
+        <p class="text-[13px] font-medium text-muted">Des questions pour se découvrir</p>
+        <div class="flex items-center gap-2.5 w-44 mt-2.5">
+          <div class="h-px flex-1" style="background: linear-gradient(90deg, transparent, rgba(255,116,110,0.65));"></div>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#FF746E"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="h-px flex-1" style="background: linear-gradient(90deg, rgba(255,116,110,0.65), transparent);"></div>
+        </div>
+      </div>
+
+      <!-- Carte Hero : Question du jour (AUCUN sélecteur d'intensité) -->
+      <div onclick="launchQod()" class="hero-card p-5 min-h-[218px] flex flex-col justify-between cursor-pointer active:scale-[0.985] transition">
+        <!-- Décor SVG atmosphérique (silhouette couple + coucher de soleil corail) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4e2330" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#2a1a28" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#111318" stop-opacity="1"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="68%" cy="48%" r="42%">
+              <stop offset="0%" stop-color="#FF746E" stop-opacity="0.52"/>
+              <stop offset="48%" stop-color="#FFAAA2" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#skyGrad)"/>
+          <circle cx="272" cy="108" r="95" fill="url(#sunGlow)"/>
+          <!-- Nuages abstraits -->
+          <path d="M180 62 C 210 42, 260 52, 295 36 C 325 22, 365 36, 405 26 L405 90 L180 90 Z" fill="#FF746E" fill-opacity="0.08"/>
+          <path d="M0 175 C 90 148, 190 162, 290 145 C 340 136, 375 150, 410 146 L410 225 L0 225 Z" fill="#0d0e13"/>
+          <!-- Silhouette minimaliste d'un couple -->
+          <g fill="#0d0e13" transform="translate(212, 128) scale(0.95)">
+            <circle cx="14" cy="14" r="7.5"/>
+            <path d="M4 46 C 4 28, 24 28, 24 46 Z"/>
+            <circle cx="31" cy="16" r="7"/>
+            <path d="M21 46 C 21 29, 41 29, 41 46 Z"/>
+          </g>
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full border border-white/10" style="background: rgba(17,19,24,0.65); backdrop-filter: blur(8px); color: #F4F4F5;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#FF746E"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Question du jour
+          </span>
+          <span id="qodCat" class="text-[11px] font-semibold text-coral-light">Complicité</span>
+        </div>
+
+        <div class="relative z-10 my-4 pr-10">
+          <p id="qodText" class="text-[21px] font-bold leading-snug text-txt drop-shadow">Quel est ton plus beau souvenir <span class="text-coral">à deux</span> ?</p>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-muted">Touchez pour répondre</span>
+          <button onclick="event.stopPropagation(); launchQod();" class="btn-coral-circle w-11 h-11" aria-label="Ouvrir la question du jour">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Aperçu Nos catégories (3 cartes compactes) -->
+      <div class="mt-1">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[16px] font-extrabold text-txt">Nos catégories</h2>
+          <button onclick="switchTab('categories')" class="text-xs font-semibold text-muted hover:text-coral flex items-center gap-0.5 transition">
+            Voir tout
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div id="homeCatPreview" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Raccourci rapide vers les 6 jeux Pass & Play -->
+      <button onclick="switchTab('jeux')" class="surface-card p-4 flex items-center justify-between gap-3 text-left transition">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,116,110,0.14); color: #FF746E; border: 1px solid rgba(255,116,110,0.28);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+          </div>
+          <div>
+            <div class="text-[14.5px] font-bold text-txt">Soirée Jeux à deux</div>
+            <div class="text-[11.5px] text-muted mt-0.5">6 modes Pass &amp; Play inclus</div>
+          </div>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-coral-light shrink-0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </button>
+    </section>
+
+    <!-- ==================== ONGLET 2 : EXPLORER (Questions aléatoires uniquement) ==================== -->
+    <section id="tabExplorer" class="hidden flex-col gap-4">
+      <div class="pt-1 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-[28px] font-extrabold text-txt leading-tight">À <span class="text-coral">explorer</span></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="shuffleExplorer()" class="btn-secondary px-3 py-2 text-xs flex items-center gap-1.5" title="Mélanger">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFAAA2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            Mélanger
+          </button>
+          <button onclick="toggleExplorerSearch()" class="icon-circle-btn" aria-label="Rechercher">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="explorerSearchWrap" class="hidden relative">
+        <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="explorerSearch" type="text" placeholder="Rechercher une question..." oninput="renderExplorerFeed()" class="input-dark w-full pl-10 text-xs">
+      </div>
+
+      <div id="explorerFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="explorerFeed" class="flex flex-col gap-3 pb-2"></div>
+    </section>
+
+    <!-- ==================== ONGLET 3 : JEUX (Les 6 modes Pass & Play) ==================== -->
+    <section id="tabJeux" class="hidden flex-col gap-4">
+      <div class="pt-1">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-coral">Pass &amp; Play</p>
+        <h2 class="text-[28px] font-extrabold text-txt mt-0.5 leading-tight">Jeux <span class="text-coral">à deux</span></h2>
+        <p class="text-xs text-muted mt-1">Choisissez un mode : l'intensité se règle juste avant de démarrer.</p>
+      </div>
+
+      <div class="flex flex-col gap-3 mt-1">
+        <!-- 1. Questions Couple -->
+        <div onclick="openLaunchModal('couple')" class="surface-card p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,116,110,0.14); color: #FF746E; border: 1px solid rgba(255,116,110,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Questions Couple</h3>
+              <span id="tagCouple" class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-secondary text-muted">0 / 0</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Complicité, quotidien, test du miroir, sans filtre et défis à deux.</p>
+          </div>
+        </div>
+
+        <!-- 2. Tu Préfères -->
+        <div onclick="openLaunchModal('prefere')" class="surface-card p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,170,162,0.14); color: #FFAAA2; border: 1px solid rgba(255,170,162,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Tu Préfères</h3>
+              <span id="tagPrefere" class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-secondary text-muted">0 / 0</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Dilemmes impossibles, scénarios drôles, romantiques et sensuels.</p>
+          </div>
+        </div>
+
+        <!-- 3. La Roulette de la Vérité -->
+        <div onclick="openLaunchModal('roulette')" class="surface-card p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,116,110,0.14); color: #FF746E; border: 1px solid rgba(255,116,110,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/><path d="m5.6 5.6 12.8 12.8"/><path d="m18.4 5.6-12.8 12.8"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">La Roulette de la Vérité</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(255,116,110,0.16);color:#FFAAA2;">10s</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">10s pour réfléchir, puis tirage : secret gardé, un seul parle ou révélation.</p>
+          </div>
+        </div>
+
+        <!-- 4. Le Bluff de l'Intime -->
+        <div onclick="openLaunchModal('bluff')" class="surface-card p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,170,162,0.14); color: #FFAAA2; border: 1px solid rgba(255,170,162,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v3a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6z"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Le Bluff de l'Intime</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(255,116,110,0.16);color:#FFAAA2;">30s</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">1 vérité, 2 mensonges crédibles et 30s d'interrogatoire pour démasquer.</p>
+          </div>
+        </div>
+
+        <!-- 5. Le Miroir Inversé -->
+        <div onclick="openLaunchModal('miroir')" class="surface-card p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,116,110,0.14); color: #FF746E; border: 1px solid rgba(255,116,110,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M10 12h4"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Le Miroir Inversé</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-secondary text-muted">Gratter</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Note un mot-clé secret, passe le téléphone et gratte l'écran pour vérifier.</p>
+          </div>
+        </div>
+
+        <!-- 6. Le Contrat ou le Gage -->
+        <div onclick="openLaunchModal('contrat')" class="surface-card p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,170,162,0.14); color: #FFAAA2; border: 1px solid rgba(255,170,162,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Le Contrat ou le Gage</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(255,116,110,0.16);color:#FFAAA2;">J-7</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Scelle un défi 7 jours ou déclenche un gage immédiat (2 jokers de relance).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 4 : CATÉGORIES ==================== -->
+    <section id="tabCategories" class="hidden flex-col gap-4">
+      <div class="pt-1 flex items-end justify-between">
+        <div>
+          <h2 class="text-[28px] font-extrabold text-txt leading-tight">Catégories</h2>
+          <p class="text-xs text-muted mt-1">Explorez chaque thème selon votre humeur du moment.</p>
+        </div>
+      </div>
+
+      <div id="categoriesGrid" class="grid grid-cols-2 gap-3 pb-2"></div>
+
+      <!-- Accès rapides Favoris & Contrats -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="openLaunchModal('favoris')" class="surface-card p-3.5 text-left flex items-center gap-3 transition">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(255,116,110,0.18); color: #FFAAA2;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-bold text-txt">Favoris</div>
+            <div id="catFavCount" class="text-[11px] text-coral-light font-semibold">0 cartes</div>
+          </div>
+        </button>
+        <button onclick="openContratsModal()" class="surface-card p-3.5 text-left flex items-center gap-3 transition">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-secondary text-coral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-bold text-txt">Contrats</div>
+            <div id="catContractCount" class="text-[11px] text-muted font-semibold">0 actifs</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN IMMERSIF : QUESTION ==================== -->
+    <section id="tabQuestion" class="hidden flex-1 flex-col justify-between gap-4">
+      <!-- Top bar : retour + barre de progression + reset individuel + signet favori -->
+      <div class="flex items-center gap-2.5 pt-1">
+        <button onclick="exitQuestionView()" class="icon-circle-btn shrink-0" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="flex-1 flex flex-col items-center gap-1.5">
+          <span id="counter" class="text-xs font-bold text-txt tabular-nums">1 / 10</span>
+          <div class="w-full h-1 rounded-full bg-secondary overflow-hidden">
+            <div id="progressFill" class="h-full rounded-full transition-all duration-300" style="width: 10%; background: linear-gradient(90deg, #FF746E, #FFAAA2);"></div>
+          </div>
+        </div>
+        <button onclick="resetCurrentQuestionMode()" class="icon-circle-btn shrink-0" title="Réinitialiser ce mode" aria-label="Réinitialiser ce mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="favBtn" onclick="toggleFav()" class="icon-circle-btn shrink-0" aria-label="Favori">
+          <svg id="favSvg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+
+      <!-- Zone question centrée avec cœur en filigrane -->
+      <div id="card" class="relative flex-1 flex flex-col items-center justify-center text-center px-3 py-8 card-anim">
+        <!-- Cœur filigrane -->
+        <svg class="mb-6 opacity-80" width="64" height="58" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 53C32 53 6 36.5 6 18.5C6 10.492 12.268 4 20 4C24.85 4 29.12 6.56 32 10.48C34.88 6.56 39.15 4 44 4C51.732 4 58 10.492 58 18.5C58 36.5 32 53 32 53Z" stroke="#FF746E" stroke-opacity="0.45" stroke-width="1.6"/>
+        </svg>
+
+        <span id="badgeText" class="text-[10.5px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5" style="background: rgba(255,116,110,0.14); color: #FFAAA2;">COMPLICITÉ</span>
+        <p id="questionText" class="text-[26px] font-bold leading-snug text-txt tracking-tight max-w-[340px]">...</p>
+        <p id="fallbackNote" class="text-[11px] text-coral-light min-h-[16px] mt-4"></p>
+        <p id="turnHint" class="text-xs text-muted mt-1">Tour 1 • Passez le téléphone</p>
+      </div>
+
+      <!-- Contrôles inférieurs : précédent circulaire + bouton pilule corail -->
+      <div class="flex items-center justify-center gap-3 pb-2">
+        <button id="prevBtn" onclick="prevCard()" class="icon-circle-btn w-13 h-13 shrink-0" style="width:52px;height:52px;" disabled aria-label="Précédent">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <button id="nextBtn" onclick="drawCard()" class="btn-coral flex-1 h-[54px] text-[15px] flex items-center justify-center gap-2 max-w-[260px]">
+          Question suivante
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : ROULETTE ==================== -->
+    <section id="rouletteScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div class="flex items-center justify-between pt-1">
+        <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Roulette Vérité</span>
+        <div class="flex items-center gap-2">
+          <span id="rCounter" class="text-xs font-semibold text-muted">Tour 1</span>
+          <button onclick="resetRoulette()" class="icon-circle-btn w-8 h-8" title="Réinitialiser la Roulette" aria-label="Réinitialiser la Roulette">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="rActionBtn" onclick="rHandleAction()" class="btn-coral w-full h-14 text-[15px]">Lancer la roulette</button>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : BLUFF ==================== -->
+    <section id="bluffScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between pt-1 mb-3">
+          <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Bluff Intime</span>
+          <div class="flex items-center gap-2">
+            <span id="bRound" class="text-xs font-semibold text-muted">Manche 1</span>
+            <button onclick="resetBluff()" class="icon-circle-btn w-8 h-8" title="Réinitialiser le Bluff" aria-label="Réinitialiser le Bluff">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bControls">
+        <button id="bMainBtn" onclick="bNextPhase()" class="btn-coral w-full h-14 text-[15px]">Voir ma question</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : MIROIR INVERSÉ ==================== -->
+    <section id="miroirScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between pt-1 mb-3">
+          <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Miroir Inversé</span>
+          <div class="flex items-center gap-2">
+            <span id="mRound" class="text-xs font-semibold text-muted">Manche 1</span>
+            <button onclick="resetMiroir()" class="icon-circle-btn w-8 h-8" title="Réinitialiser le Miroir" aria-label="Réinitialiser le Miroir">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mPhaseScratch" class="hidden w-full flex flex-col items-center gap-3">
+          <h3 id="mHandoffTitle" class="text-lg font-extrabold text-txt">Passe le téléphone</h3>
+          <p id="mScratchSub" class="text-xs text-muted leading-relaxed">Annonce ta prédiction puis gratte la zone ci-dessous.</p>
+          <div id="mScratchWrap" class="scratch-wrap">
+            <div id="mSecretReveal" class="absolute inset-0 flex items-center justify-center px-3 text-xl font-extrabold text-coral-light break-words">...</div>
+            <canvas id="mScratchCanvas" class="scratch-canvas"></canvas>
+          </div>
+          <div class="w-full flex flex-col gap-2 mt-2">
+            <button id="mBtnRight" onclick="mResolve(true)" class="btn-coral w-full py-3 text-sm">Prédiction juste (+1 pt)</button>
+            <button onclick="mResolve(false)" class="btn-secondary w-full py-3 text-sm">Raté</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mControls">
+        <button id="mMainBtn" onclick="mLockAnswer()" class="btn-coral w-full h-14 text-[15px]">Verrouiller ma réponse</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : CONTRAT OU GAGE ==================== -->
+    <section id="contratScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between pt-1 mb-3">
+          <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Contrat ou Gage</span>
+          <div class="flex items-center gap-2">
+            <button onclick="resetContrat()" class="icon-circle-btn w-8 h-8" title="Réinitialiser Contrat ou Gage" aria-label="Réinitialiser Contrat ou Gage">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button onclick="openContratsModal()" class="btn-secondary px-2.5 py-1.5 text-xs flex items-center gap-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFAAA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="cCountBadge">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card p-6 flex-1 min-h-[340px] flex flex-col items-center justify-center text-center gap-4">
+        <div id="cPhasePlay" class="w-full flex flex-col items-center gap-4">
+          <div class="w-full flex items-center justify-between">
+            <span id="cBadgeText" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-secondary text-muted">CONTRAT</span>
+            <span id="cLvlBadge" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background: rgba(255,116,110,0.16); color: #FFAAA2;">DOUX</span>
+          </div>
+          <span id="cTurnOwner" class="text-xs font-bold text-coral-light">Tour de Joueur A</span>
+          <p id="cQuestionText" class="text-[20px] font-bold leading-snug text-txt">...</p>
+          <p class="text-xs text-muted">Une fois la réponse donnée à voix haute, le partenaire décide :</p>
+          <div class="w-full flex flex-col gap-2.5 mt-1">
+            <button onclick="cSealContract()" class="btn-coral w-full py-3.5 text-sm">Sceller le contrat (7 jours)</button>
+            <button onclick="cTriggerGage()" class="btn-secondary w-full py-3.5 text-sm">Refuser → Gage immédiat</button>
+          </div>
+        </div>
+
+        <div id="cPhaseGage" class="hidden w-full flex flex-col items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-coral" style="background: rgba(255,116,110,0.15);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 id="cGageTargetTitle" class="text-lg font-extrabold text-txt">Gage immédiat !</h3>
+          <div id="cGageBigText" class="w-full rounded-2xl p-4 text-lg font-bold leading-snug text-coral-light border transition-opacity duration-150" style="background: rgba(255,116,110,0.1); border-color: rgba(255,116,110,0.32);">...</div>
+          <button id="cJokerBtn" onclick="cUseJoker()" class="btn-secondary w-full py-3 text-xs font-bold text-coral-light border" style="border-color: rgba(255,116,110,0.35);">Utiliser un Joker — relancer le gage</button>
+          <p id="cGageSub" class="text-xs text-muted leading-relaxed">À exécuter tout de suite, ou utilise un Joker pour relancer le dé.</p>
+        </div>
+      </div>
+
+      <div id="cControls" class="hidden">
+        <button id="cMainBtn" onclick="cMainAction()" class="btn-coral w-full h-14 text-[15px]">Gage fait → Carte suivante</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navigation inférieure fixe (4 onglets) -->
+  <nav class="tab-bar" aria-label="Navigation principale">
+    <button class="tab-item active" data-tab="accueil" onclick="switchTab('accueil')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button class="tab-item" data-tab="explorer" onclick="switchTab('explorer')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Explorer</span>
+    </button>
+    <button class="tab-item" data-tab="jeux" onclick="switchTab('jeux')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+      <span>Jeux</span>
+    </button>
+    <button class="tab-item" data-tab="categories" onclick="switchTab('categories')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>Catégories</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom-sheet : Pré-lancement & Choix unique de l'intensité -->
+<div id="launchModal" class="hidden sheet-overlay" onclick="if(event.target===this)closeLaunchModal()">
+  <div class="sheet-panel flex flex-col gap-5">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1"></div>
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-coral">Nouvelle partie</p>
+        <h3 id="launchTitle" class="text-xl font-extrabold text-txt mt-0.5">Choisir l'intensité</h3>
+      </div>
+      <button onclick="closeLaunchModal()" class="icon-circle-btn w-8 h-8 text-xs" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button class="lvl-pill" data-lvl="doux" onclick="selectLaunchLevel('doux')">🌿 Doux</button>
+      <button class="lvl-pill" data-lvl="epice" onclick="selectLaunchLevel('epice')">🌶️ Épicé</button>
+      <button class="lvl-pill" data-lvl="hot" onclick="selectLaunchLevel('hot')">🔥 Hot</button>
+      <button class="lvl-pill" data-lvl="progressif" onclick="selectLaunchLevel('progressif')">📈 Progressif</button>
+    </div>
+    <p id="launchLvlDesc" class="text-xs text-muted leading-relaxed -mt-2">Complicité, émotions, souvenirs marquants et projection tendre.</p>
+
+    <button onclick="confirmLaunchGame()" class="btn-coral w-full h-14 text-[15px]">Lancer la partie</button>
+  </div>
+</div>
+
+<!-- Modal Paramètres (Prénoms, Favoris, Contrats) -->
+<div id="settingsModal" class="hidden sheet-overlay" onclick="if(event.target===this)closeSettingsModal()">
+  <div class="sheet-panel flex flex-col gap-4">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1"></div>
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-extrabold text-txt">Paramètres &amp; Profil</h3>
+      <button onclick="closeSettingsModal()" class="icon-circle-btn w-8 h-8 text-xs">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="text-[10.5px] font-bold uppercase tracking-wider text-muted pl-1 block mb-1.5">Joueur A</label>
+        <input id="nameA" type="text" maxlength="16" placeholder="Prénom A" oninput="saveNames()" class="input-dark w-full text-center font-semibold">
+      </div>
+      <div>
+        <label class="text-[10.5px] font-bold uppercase tracking-wider text-muted pl-1 block mb-1.5">Joueur B</label>
+        <input id="nameB" type="text" maxlength="16" placeholder="Prénom B" oninput="saveNames()" class="input-dark w-full text-center font-semibold">
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 pt-1">
+      <button onclick="closeSettingsModal(); openLaunchModal('favoris');" class="surface-card p-3.5 text-left flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(255,116,110,0.16); color: #FFAAA2;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-txt">Favoris</div>
+          <div id="setFavCount" class="text-[11px] text-coral-light font-semibold">0 cartes</div>
+        </div>
+      </button>
+      <button onclick="closeSettingsModal(); openContratsModal();" class="surface-card p-3.5 text-left flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-secondary text-coral">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-txt">Contrats</div>
+          <div id="setContractCount" class="text-[11px] text-muted font-semibold">0 actifs</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nos Contrats (7 jours) -->
+<div id="contratsModal" class="hidden sheet-overlay" onclick="if(event.target===this)closeContratsModal()">
+  <div class="sheet-panel max-h-[82dvh] flex flex-col gap-3">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1"></div>
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-txt">Nos Contrats (7 jours)</h3>
+      <button onclick="closeContratsModal()" class="btn-secondary px-3 py-1.5 text-xs">Fermer</button>
+    </div>
+    <div id="contratsList" class="overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs font-bold text-txt shadow-xl border" style="background: #1B1E25; border-color: rgba(255,116,110,0.45);"></div>
+
+<!-- ==================== BASE DE DONNÉES ==================== -->
+<textarea id="rawCouple" style="display:none">
+[Complicité | doux]
+Quel est le tout premier souvenir précis que tu gardes de moi ?
+À quel moment précis t'es-tu dit : « Ok, je tiens vraiment à lui/elle » ?
+Quel est notre meilleur fou rire ensemble jusqu'ici ?
+Quelle est ta photo ou vidéo préférée de nous deux ?
+Si notre couple était une chanson ou une playlist, quel morceau serait en numéro 1 ?
+Quel est le petit détail chez moi que tu as remarqué avant même qu'on sorte ensemble ?
+Quelle est la chose la plus gentille ou attentionnée que j'aie faite pour toi ?
+Qu'est-ce que tu préfères faire quand on n'a rien de prévu et qu'on traîne juste ensemble ?
+Qu'est-ce qui te rassure le plus quand tu es avec moi ?
+Quel endroit est devenu « notre » endroit ?
+Si tu devais raconter notre rencontre en trois mots, lesquels choisirais-tu ?
+Quel message de moi as-tu déjà relu plusieurs fois en souriant ?
+Quel est le moment où tu t'es senti(e) le plus proche de moi sans qu'on ait besoin de parler ?
+Qu'est-ce qui te manque le plus chez moi quand on ne se voit pas pendant plusieurs jours ?
+Quel petit geste de ma part te fait fondre à chaque fois ?
+Si on devait revivre une seule journée de notre couple à l'identique, ce serait laquelle ?
+Quelle est la première chose que tu aimes faire quand on se retrouve ?
+Quel surnom secret ou mignon pourrais-tu me donner ?
+Qu'est-ce que j'ai changé de positif dans ta vie depuis qu'on est ensemble ?
+Quel moment simple du quotidien avec moi te rend particulièrement heureux(se) ?
+Quelle est la chose que tu préfères dans ma façon de rire ?
+À quel moment te sens-tu le/la plus fier/fière d'être avec moi ?
+Si on devait créer une tradition rien qu'à nous deux, ce serait laquelle ?
+Quelle est la plus belle surprise que tu aimerais me faire un jour ?
+Qu'est-ce que tu aimes le plus quand je te tiens la main ?
+Quel souvenir de vacances ou de sortie à deux te fait encore sourire ?
+Quelle est la qualité que tu préfères dans notre duo ?
+Si tu pouvais figer un instant précis de notre histoire, ce serait lequel ?
+Qu'est-ce qui te fait dire que nous formons une vraie équipe ?
+Quelle chanson te fait automatiquement penser à moi dès les premières notes ?
+[Complicité | epice]
+Quel surnom ou quelle blague privée résume le mieux notre couple ?
+Quel est le pire ou le plus drôle des moments gênants qu'on a vécus ensemble ?
+Quelle est la chose la plus spontanée qu'on ait faite ensemble ?
+Quelle expression ou quel mot as-tu commencé à dire à cause de moi ?
+Quel est le moment où tu as été le/la plus jaloux(se) sans le montrer ?
+Quelle était la toute première impression un peu fausse que tu avais eue de moi ?
+Quelle bêtise qu'on a faite ensemble nous fait encore rire aujourd'hui ?
+As-tu déjà fait semblant d'être sérieux(se) alors que tu mourais d'envie de rire avec moi ?
+Quel est le moment le plus imprévu où tu as eu envie de m'embrasser ?
+Quelle anecdote sur nous deux tu adores raconter aux autres ?
+Si notre couple était un film, ce serait une comédie, un drame ou un thriller ?
+Quel est le truc un peu fou que tu te vois bien faire uniquement avec moi ?
+As-tu déjà espionné mon écran ou mes playlists par pure curiosité ?
+Quelle est la pire excuse que tu m'aies donnée en rigolant ?
+Quel est le moment où tu t'es dit que j'étais un peu bizarre mais attachant(e) ?
+[Complicité | hot]
+Quel est le moment où un simple regard de ma part t'a fait oublier tout ce qu'il y avait autour ?
+Quel détail sur moi (ma voix, mon parfum, ma façon de m'approcher) te trouble le plus ?
+Y a-t-il un endroit inattendu où tu as déjà eu envie qu'on s'embrasse ?
+Si je devais te faire craquer en moins de 30 secondes sans rien dire, que devrais-je faire ?
+Quel compliment murmuré à ton oreille te fait instantanément fondre ?
+Quelle tenue que j'ai déjà portée t'a le plus fait d'effet ?
+Quel est le baiser qu'on a échangé qui t'a le plus marqué(e) ?
+Qu'est-ce qui fait monter la tension entre nous sans qu'on se touche encore ?
+Y a-t-il un moment en public où tu as eu envie qu'on parte tout de suite tous les deux ?
+Quel geste discret de ma part te donne immédiatement envie de te rapprocher ?
+Préfères-tu quand je prends mon temps ou quand je te surprends ?
+Quelle est la pensée la plus flatteuse que tu aies eue en me regardant ce soir ?
+Qu'est-ce que tu adores dans ma façon de t'embrasser ?
+Quel moment passé ensemble a été le plus électrique selon toi ?
+Si on avait une heure rien qu'à nous deux là maintenant, qu'est-ce qu'on ferait en premier ?
+
+[Quotidien | doux]
+Quelle est ma plus grande qualité selon toi ?
+Quand je suis stressé(e), qu'est-ce qui m'aide le plus ?
+Quelle est la chose qui me met de bonne humeur en moins de deux minutes ?
+De quoi es-tu le/la plus fier/fière dans ta vie en ce moment ?
+Comment préfères-tu qu'on règle un malentendu ou une petite dispute ?
+Qu'est-ce qui te fait te sentir le plus aimé(e) ?
+Quel est le compliment que tu adores recevoir mais qu'on ne te fait pas assez ?
+Sur quoi penses-tu qu'on se ressemble le plus ?
+Quel est ton moment préféré de la journée et pourquoi ?
+Quelle odeur ou quel parfum te fait immédiatement penser à moi ?
+Qu'est-ce qui te vide le plus la tête après une longue journée ?
+Quel est ton plat réconfortant par excellence quand tu n'as pas le moral ?
+Qu'est-ce qui t'a fait sourire aujourd'hui avant qu'on se retrouve ?
+Quelle petite attention du matin te met de bonne humeur ?
+Comment aimes-tu qu'on te console quand tu as un coup de mou ?
+Quelle est la meilleure décision que tu aies prise cette année ?
+Qu'est-ce qui te fait te sentir vraiment chez toi ?
+Quel est le meilleur conseil qu'on t'ait jamais donné ?
+Qu'est-ce que tu préfères faire le dimanche après-midi ?
+Quelle habitude aimerais-tu qu'on prenne ensemble chaque semaine ?
+Qu'est-ce qui te donne le plus d'énergie en ce moment ?
+Quelle est la petite victoire de ta semaine ?
+Qu'est-ce que tu apprécies le plus dans notre façon de discuter ?
+Quel est ton endroit préféré pour te détendre ?
+Qu'est-ce que tu aimes le plus quand on cuisine ou qu'on mange ensemble ?
+[Quotidien | epice]
+Quel est mon petit défaut que tu trouves quand même attachant ?
+Quelle est l'habitude chez moi que tu ne comprends pas du tout ?
+Quelle petite manie as-tu le matin ou le soir avant de dormir ?
+Quelle est la chose la plus bizarre que tu fais quand tu crois que personne ne te regarde ?
+Qui de nous deux est le/la plus têtu(e) ?
+Qui met le plus de temps à se préparer avant de sortir ?
+Qui est le/la plus mauvais(e) perdant(e) aux jeux ?
+Quelle est la pire chose que tu aies cuisinée par accident ?
+Qui contrôle le mieux la télécommande ou la musique en voiture ?
+Quelle est la tâche ménagère que tu détestes le plus au monde ?
+As-tu déjà fait semblant de dormir pour ne pas avoir à te lever ?
+Qui répond le plus vite aux messages entre nous deux ?
+Quelle est la chose la plus drôle que tu aies dite en dormant ?
+Qui est le/la plus susceptible quand on le/la taquine ?
+Quelle est la plus grosse bêtise de flemme que tu aies faite ?
+[Quotidien | hot]
+Quel look ou vêtement sur moi te fait immédiatement perdre ta concentration ?
+Quel geste tendre du quotidien (main dans le dos, baiser dans le cou, murmure) te fait le plus d'effet ?
+Tu préfères un message suggestif en pleine journée ou dit à l'oreille en se retrouvant ?
+Qu'est-ce que je fais au quotidien sans m'en rendre compte et que tu trouves très attirant ?
+Préfères-tu les matins lents sous la couette ou les soirs qui s'éternisent ?
+Quel moment du quotidien aimerais-tu pimenter un peu plus entre nous ?
+À quel moment de la journée te sens-tu le/la plus proche de moi physiquement ?
+Qu'est-ce qui te donne envie de me prendre dans tes bras dès que j'entre dans la pièce ?
+Quel parfum ou odeur sur moi te donne envie de rester tout près ?
+Aimes-tu quand je t'envoie une petite allusion discrète quand on n'est pas ensemble ?
+
+[Rêves & Défis | doux]
+Quel est le premier voyage ou week-end qu'on devrait faire ensemble ?
+Quelle activité nouvelle aimerais-tu qu'on teste cette année ?
+Comment imagines-tu notre été prochain idéal ?
+Si on avait un budget illimité pour un rendez-vous ce soir, on ferait quoi ?
+Dans quel pays aimerais-tu qu'on parte tous les deux un jour ?
+À quoi ressemblerait notre chez-nous idéal plus tard ?
+Quel est le plus grand rêve que tu aimerais accomplir dans les 5 prochaines années ?
+Si on pouvait apprendre une compétence ensemble (danse, cuisine, langue...), ce serait quoi ?
+Quelle est la ville où tu aimerais qu'on passe un week-end en amoureux ?
+Qu'est-ce qui ferait d'une année une « année parfaite » pour toi ?
+Quel concert, festival ou spectacle aimerais-tu voir avec moi ?
+Si on avait une maison au bord de la mer ou à la montagne, tu choisirais quoi ?
+Quel projet un peu fou aimerais-tu qu'on construise ensemble ?
+Quelle expérience insolite (nuit en bulle, montgolfière...) te tente le plus ?
+Comment imagines-tu un anniversaire idéal passé à deux ?
+Qu'est-ce que tu aimerais qu'on n'oublie jamais de faire même dans 10 ans ?
+Si on pouvait téléporter notre soirée n'importe où sur Terre, on irait où ?
+Quelle est la saison où tu préfères voyager avec moi ?
+Quel livre, film ou série aimerais-tu qu'on découvre en même temps ?
+Quel animal de compagnie nous correspondrait le mieux si on en avait un ?
+[Rêves & Défis | epice]
+Quelle est une chose que tu n'as jamais osé me demander ou me proposer ?
+Si on devait tout plaquer pendant un mois, quelle destination improbable tu choisirais ?
+Quel pari drôle devrions-nous lancer pour la semaine prochaine ?
+Si on devait participer ensemble à une émission télé, laquelle gagnerait-on ?
+Quel défi un peu gênant en public pourrais-tu me lancer ?
+Si on échangeait nos vies pendant 24h, qu'est-ce que tu ferais en premier ?
+Quel style vestimentaire tu aimerais me voir essayer juste pour rire ?
+Quelle activité extrême (saut en parachute, etc.) serais-tu prêt(e) à tester avec moi ?
+Si on inventait un business à deux, qu'est-ce qu'on vendrait ?
+Quel week-end totalement improvisé à la dernière minute te ferait vibrer ?
+[Rêves & Défis | hot]
+Si on avait toute une soirée sans aucune interruption, quelle ambiance tu imaginerais ?
+Quel rendez-vous qui commence sagement et finit beaucoup plus proches aimerais-tu vivre ?
+Quelle envie romantique ou intime aimerais-tu qu'on prenne enfin le temps de réaliser ?
+Dans quel décor de rêve aimerais-tu passer une nuit entière rien que nous deux ?
+Quel jeu ou rituel sensuel aimerais-tu qu'on ajoute à nos soirées ?
+Si je te disais « ce soir, je m'occupe de tout », qu'espérerais-tu en secret ?
+Quelle surprise romantique te ferait vraiment passer une soirée inoubliable ?
+Préfères-tu une escapade en hôtel spa ou un chalet isolé avec cheminée ?
+Y a-t-il un scénario romantique de film que tu aimerais recréer avec moi ?
+Quelle est la prochaine étape de complicité que tu aimerais explorer ensemble ?
+
+[Test du Miroir | doux]
+MIROIR : Quelle est la chanson que j'écoute en boucle en ce moment selon toi ?
+MIROIR : Selon toi, qu'est-ce que j'admire le plus chez toi ?
+MIROIR : Quel est mon film ou ma série « doudou » que je peux revoir 10 fois ?
+MIROIR : Quelle est ma boisson préférée ?
+MIROIR : Qu'est-ce que je commande toujours quand on va manger ensemble ?
+MIROIR : Quelle est ma couleur préférée ou celle que je porte le plus ?
+MIROIR : Quelle est la chose qui me stress le plus au quotidien ?
+MIROIR : Quel est mon plus grand rêve actuel selon toi ?
+MIROIR : De quoi suis-je le/la plus fier/fière ces derniers temps ?
+MIROIR : Quelle est la saison que je préfère ?
+MIROIR : Quel est mon dessert favori ?
+MIROIR : Qu'est-ce qui me fait rire à coup sûr ?
+MIROIR : Comment est-ce que je réagis quand je suis fatigué(e) ?
+MIROIR : Quelle est ma destination de vacances idéale ?
+MIROIR : Quel est mon plus beau souvenir d'enfance selon toi ?
+[Test du Miroir | epice]
+MIROIR : Quel est mon plus gros tic de langage ou geste inconscient ?
+MIROIR : Si je gagnais 10 000 € aujourd'hui, quelle serait ma toute première dépense ?
+MIROIR : Sur une échelle de 1 à 10, à combien penses-tu que je suis romantique ?
+MIROIR : Quelle est la chose qui m'agace le plus vite chez les gens ?
+MIROIR : Quelle est ma plus grosse peur irrationnelle ?
+MIROIR : Quel est le défaut que j'essaie le plus de cacher ?
+MIROIR : Sur une échelle de 1 à 10, à combien penses-tu que je suis jaloux(se) ?
+MIROIR : Quel personnage de film ou de série me ressemble le plus ?
+MIROIR : Qu'est-ce que je ferais en premier si j'étais invisible pendant une journée ?
+MIROIR : Quelle est la pire mode vestimentaire que je ne porterai jamais ?
+[Test du Miroir | hot]
+MIROIR : Selon toi, quel petit geste chez toi me fait instantanément craquer ?
+MIROIR : Quelle zone de mon corps j'adore qu'on embrasse ou qu'on caresse ?
+MIROIR : Quelle est la première chose physique que j'ai remarquée chez toi ?
+MIROIR : Entre les lumières tamisées et le noir complet, qu'est-ce que je préfère ?
+MIROIR : Qu'est-ce qui me fait le plus d'effet : ta voix, ton regard ou ton toucher ?
+MIROIR : Selon toi, est-ce que je préfère mener ou me laisser guider ?
+MIROIR : Quelle tenue chez toi me fait le plus perdre mes moyens ?
+MIROIR : Quel type de baiser je préfère selon toi ?
+MIROIR : À quel moment de la journée ai-je le plus envie de tendresse ?
+MIROIR : Quel est le mot ou la phrase qui me fait le plus craquer ?
+
+[Sans Filtre | doux]
+Qu'est-ce qui te fait te sentir vraiment respecté(e) et écouté(e) avec moi ?
+De quoi as-tu le plus besoin dans notre relation en ce moment ?
+Quelle est la preuve d'amour ou de loyauté qui compte le plus à tes yeux ?
+Qu'est-ce qui te rend le/la plus heureux(se) dans notre relation aujourd'hui ?
+Quel est le plus beau compliment que je pourrais te faire pour que tu te sentes compris(e) ?
+Comment sais-tu que tu peux vraiment me faire confiance ?
+Y a-t-il un moment où tu as été particulièrement touché(e) par ma réaction ?
+Qu'est-ce que tu apprécies le plus dans la façon dont je prends soin de toi ?
+Quelle est la valeur la plus importante pour toi dans un couple ?
+Qu'est-ce qui t'aide le plus à te sentir en sécurité émotionnelle avec moi ?
+Comment aimerais-tu qu'on célèbre nos réussites ensemble ?
+Qu'est-ce qui te fait dire que notre relation te fait grandir ?
+Y a-t-il une chose toute simple que je fais et qui te touche plus que je ne le pense ?
+Qu'est-ce que tu as appris sur toi-même grâce à notre relation ?
+Quel est le souvenir où tu t'es senti(e) le/la plus soutenu(e) par moi ?
+[Sans Filtre | epice]
+Y a-t-il un sujet dont tu n'as pas encore osé me parler ?
+Si tu pouvais changer une seule petite chose dans notre communication, ce serait quoi ?
+Quelle est la chose que tu as du mal à avouer même aux gens que tu aimes ?
+As-tu déjà gardé un petit secret pour ne pas me vexer ?
+Quel est le moment où tu as eu peur de me décevoir ?
+Qu'est-ce qui te met parfois mal à l'aise mais dont tu aimerais parler ?
+Penses-tu qu'il nous arrive de mal nous comprendre sur un point précis ?
+Quelle est la question que tu aimerais que je te pose plus souvent ?
+Qu'est-ce qui t'agace parfois dans mes réactions sans que tu le dises tout de suite ?
+Quel est le préjugé que les gens ont parfois sur toi et qui est totalement faux ?
+[Sans Filtre | hot]
+Qu'est-ce qui te fait te sentir le/la plus désiré(e) et en confiance quand on est proches ?
+Qu'est-ce qui te touche le plus entre la douceur, le jeu de regards et l'intensité ?
+Y a-t-il une envie que tu gardes pour toi par timidité ?
+Qu'est-ce qui rend un moment intime vraiment inoubliable pour toi ?
+Aimes-tu qu'on parle ouvertement de ce qui nous plaît et nous fait envie ?
+Qu'est-ce qui te met instantanément dans une ambiance romantique ou sensuelle ?
+As-tu besoin de beaucoup de mots ou préfères-tu le langage du corps ?
+Qu'est-ce qui te surprend le plus agréablement dans notre complicité intime ?
+Y a-t-il un rythme que tu préfères (très lent, intense, alterné) ?
+Qu'est-ce que je fais qui te met le plus vite à l'aise pour te lâcher complètement ?
+
+[Capsules & Défis | doux]
+DÉFI : Regardez-vous dans les yeux pendant 30 secondes sans parler ni rire.
+DÉFI : Faites-vous chacun 3 compliments sincères à voix haute.
+DÉFI : Pose ta tête sur l'épaule de l'autre pendant 1 minute en silence.
+CAPSULE : Enregistrez un mémo vocal de 30 secondes à réécouter dans 1 an.
+DÉFI : Prenez une photo selfie originale à deux maintenant.
+DÉFI : Tenez-vous les mains et dites chacun ce que vous aimez le plus chez l'autre aujourd'hui.
+DÉFI : Chantez le refrain de la première chanson qui vous fait penser à votre couple.
+DÉFI : Décris votre toute première rencontre comme si c'était la scène d'un roman.
+CAPSULE : Écrivez chacun un petit mot de 2 lignes à offrir à l'autre ce soir.
+DÉFI : Faites un câlin de 20 secondes sans rien dire.
+[Capsules & Défis | epice]
+DÉFI : Montrez chacun la photo la plus récente que vous aimez dans votre galerie.
+DÉFI : Dessinez le portrait de l'autre en 60 secondes sans regarder.
+DÉFI : Résume votre histoire d'amour en 15 secondes comme une bande-annonce.
+DÉFI : Imite la démarche ou une phrase typique de l'autre.
+DÉFI : Fais deviner un mot ou un film à l'autre uniquement avec des mimes.
+DÉFI : Parle avec un accent au choix pendant tout le prochain tour.
+DÉFI : Fais le meilleur compliment possible sur le pire défaut de l'autre.
+DÉFI : Montre la dernière recherche Google que tu as faite.
+DÉFI : Laisse l'autre choisir ta prochaine story ou photo de profil (pour rire).
+DÉFI : Raconte une anecdote drôle sur toi en moins de 30 secondes.
+[Capsules & Défis | hot]
+DÉFI : Chuchote lentement à l'oreille de l'autre une chose que tu adores chez lui/elle.
+DÉFI : Embrasse l'autre dans le cou ou sur la tempe pendant 10 secondes sans rien dire.
+DÉFI : Regardez-vous dans les yeux à 10 cm l'un de l'autre pendant 15 secondes sans vous embrasser.
+DÉFI : Masse les épaules ou la nuque de l'autre pendant 1 minute.
+DÉFI : Effleure doucement la main ou le bras de l'autre en décrivant ce qui te plaît chez lui/elle.
+DÉFI : Fais un compliment très audacieux à voix basse.
+DÉFI : Choisis une chanson lente et dansez tout près pendant 30 secondes.
+DÉFI : Donne un baiser surprise sur l'endroit de ton choix (hors bouche).
+DÉFI : Ferme les yeux pendant 15 secondes et laisse l'autre te surprendre par un geste tendre.
+DÉFI : Dis une chose que tu as envie de faire ensemble plus tard dans la soirée.
+</textarea>
+
+<textarea id="rawPrefere" style="display:none">
+[Couple & Amour | doux]
+Tu préfères revivre notre premier rendez-vous, ou faire un bond de 5 ans pour voir où on en est ?
+Tu préfères qu'on ne se voie que le week-end 48h non-stop, ou 1h tous les jours ?
+Tu préfères une longue lettre écrite à la main, ou une surprise organisée de A à Z ?
+Tu préfères une soirée sous la couette devant des films, ou une nuit à parler sous les étoiles ?
+Tu préfères qu'on parte un mois en road-trip sans téléphone, ou une semaine en palace ?
+Tu préfères un câlin qui dure 10 minutes, ou 10 petits bisous dans la journée ?
+Tu préfères qu'on cuisine un plat compliqué ensemble, ou qu'on commande nos plats préférés ?
+Tu préfères un week-end à la mer hors saison, ou un chalet enneigé en hiver ?
+Tu préfères qu'on se dise « je t'aime » très souvent, ou plutôt le montrer par des actes ?
+Tu préfères une danse lente dans le salon, ou une balade main dans la main au coucher du soleil ?
+Tu préfères un pique-nique improvisé, ou un dîner aux chandelles bien préparé ?
+Tu préfères recevoir un bouquet de fleurs, ou un cadeau utile qui te fait penser à moi ?
+Tu préfères qu'on fasse le tour du monde en sac à dos, ou qu'on achète notre maison de rêve tout de suite ?
+Tu préfères te réveiller à côté de moi avec un petit-déjeuner au lit, ou faire une grasse matinée totale ?
+Tu préfères une soirée jeux de société à deux, ou un marathon de notre série préférée ?
+Tu préfères qu'on s'offre des expériences (voyages, concerts), ou des objets souvenirs ?
+Tu préfères une déclaration en public, ou un mot hyper intime juste pour toi ?
+Tu préfères qu'on ait toujours les mêmes goûts musicaux, ou qu'on se fasse découvrir des trucs opposés ?
+Tu préfères un été infini avec moi, ou un hiver cosy avec cheminée ?
+Tu préfères qu'on prenne plein de photos souvenirs, ou qu'on profite 100 % sans téléphone ?
+Tu préfères un long appel avant de dormir, ou des petits messages toute la journée ?
+Tu préfères un voyage surprise sans connaître la destination, ou tout planifier ensemble ?
+Tu préfères qu'on se réconcilie toujours par un câlin, ou par une longue discussion ?
+Tu préfères avoir une grande famille plus tard, ou une vie plus calme à deux ?
+Tu préfères revivre notre plus beau fou rire, ou notre plus belle soirée romantique ?
+[Couple & Amour | epice]
+Tu préfères connaître mes pensées à tout moment, ou que je connaisse toutes les tiennes ?
+Tu préfères qu'on ne communique que par mèmes pendant une semaine, ou uniquement par vocaux ?
+Tu préfères que je sois toujours en retard de 15 min, ou en avance de 30 min ?
+Tu préfères qu'on échange nos corps pendant 24h, ou qu'on échange nos téléphones pendant 24h ?
+Tu préfères que je choisisse toutes tes tenues pendant une semaine, ou que tu choisisses les miennes ?
+Tu préfères un partenaire un peu trop jaloux, ou quelqu'un qui ne montre jamais aucune jalousie ?
+Tu préfères dire la vérité absolue pendant 24h, ou ne dire que des compliments exagérés ?
+Tu préfères qu'on te fasse une blague drôle mais un peu gênante, ou qu'on oublie un petit détail ?
+Tu préfères chanter un duo karaoké faux devant tout le monde, ou danser sans musique en public ?
+Tu préfères être bloqué(e) dans un ascenseur avec moi pendant 2h, ou passer la nuit dans un aéroport ?
+Tu préfères qu'on découvre tous les deux nos historiques de recherche, ou nos messages d'il y a 5 ans ?
+Tu préfères devoir répondre à toutes mes questions sans filtre, ou que je réponde à toutes les tiennes ?
+Tu préfères qu'on fasse un régime sans chocolat pendant 1 mois, ou sans séries pendant 1 mois ?
+Tu préfères avoir toujours froid au lit avec moi, ou toujours trop chaud ?
+Tu préfères un partenaire super romantique mais tête en l'air, ou super organisé mais moins démonstratif ?
+Tu préfères ne plus jamais pouvoir envoyer de messages écrits, ou ne plus jamais pouvoir faire de vocaux ?
+Tu préfères qu'on parte en camping sauvage sans douche pendant 3 jours, ou chez les beaux-parents ?
+Tu préfères que je ronfle un peu mais je fais le café, ou silence absolu mais tu fais toujours le ménage ?
+Tu préfères qu'on soit en désaccord sur un film, ou sur le restaurant du soir ?
+Tu préfères qu'on fasse une séance photo ultra kitsh, ou un escape game impossible ?
+[Couple & Amour | hot]
+Tu préfères une longue soirée lente à la bougie, ou un moment spontané et intense ?
+Tu préfères que je prenne l'initiative ce soir, ou que tu mènes la danse à ton rythme ?
+Tu préfères une tension qui monte toute la soirée, ou craquer dès la première minute ?
+Tu préfères recevoir un message coquin en pleine journée, ou un regard complice de loin ?
+Tu préfères un long massage relaxant qui glisse lentement, ou un baiser passionné dès l'entrée ?
+Tu préfères dans le noir complet, ou avec une lumière très douce ?
+Tu préfères des murmures à l'oreille, ou le silence total ?
+Tu préfères un réveil tout en douceur au lit, ou une soirée qui finit très tard ?
+Tu préfères que je te surprenne dans un endroit inattendu, ou que tout soit parfaitement préparé ?
+Tu préfères des baisers dans le cou, ou des caresses lentes dans le dos ?
+Tu préfères un bain chaud à deux, ou une douche chaude ensemble ?
+Tu préfères prendre ton temps pendant des heures, ou la passion immédiate ?
+Tu préfères qu'on reste tout habillés mais très proches, ou tout enlever très vite ?
+Tu préfères des mots doux pendant un moment intime, ou plutôt des mots audacieux ?
+Tu préfères garder le contrôle, ou te laisser complètement guider ?
+Tu préfères une ambiance musicale lente en fond, ou juste écouter nos respirations ?
+Tu préfères un week-end enfermés à l'hôtel sans sortir, ou un chalet isolé sans voisins ?
+Tu préfères jouer à faire monter la tension sans se toucher pendant 10 minutes, ou y aller tout de suite ?
+Tu préfères les baisers lents et profonds, ou les petits baisers rapides partout ?
+Tu préfères que je te dise exactement ce que j'ai envie de te faire, ou que je te le montre sans parler ?
+
+[Fun & Absurde | epice]
+Tu préfères avoir des mains à la place des pieds, ou des pieds à la place des mains ?
+Tu préfères devoir chanter tout ce que tu dis, ou danser à chaque fois que tu marches ?
+Tu préfères ne plus jamais manger de pizza, ou ne plus jamais manger de frites ?
+Tu préfères parler couramment toutes les langues humaines, ou pouvoir parler aux animaux ?
+Tu préfères remonter dans le temps de 10 ans avec tes souvenirs, ou aller 10 ans dans le futur ?
+Tu préfères avoir le hoquet pendant toute une année, ou éternuer à chaque fois que tu rigoles ?
+Tu préfères ne porter qu'une seule couleur toute ta vie, ou devoir changer de style chaque heure ?
+Tu préfères être toujours pieds nus, ou devoir porter des moufles même en été ?
+Tu préfères oublier ton prénom à chaque rencontre, ou oublier le prénom de l'autre à chaque fois ?
+Tu préfères avoir une musique de cirque qui te suit partout, ou des applaudissements quand tu te trompes ?
+Tu préfères ne manger que du sucré toute ta vie, ou que du salé ?
+Tu préfères être célèbre sur Internet pour un fail épique, ou être totalement inconnu(e) ?
+Tu préfères te battre contre 1 canard géant, ou contre 100 petits chevaux ?
+Tu préfères avoir un bouton « pause » dans la vraie vie, ou un bouton « retour rapide » ?
+Tu préfères ne plus jamais utiliser de réseau social, ou ne plus jamais regarder de films/séries ?
+Tu préfères toujours transpirer du fromage, ou toujours pleurer du jus d'orange ?
+Tu préfères vivre sans musique, ou vivre sans internet ?
+Tu préfères ne plus jamais avoir de batterie à 100%, ou que ton écran soit toujours fissuré ?
+Tu préfères courir partout au lieu de marcher, ou sauter à cloche-pied ?
+Tu préfères toujours dire ce que tu penses tout haut, ou ne plus jamais pouvoir dire « non » ?
+[Fun & Absurde | hot]
+Tu préfères perdre ton maillot de bain à la plage devant 50 personnes, ou être vu(e) en train de te changer par ton/ta voisin(e) ?
+Tu préfères qu'un de tes proches lise ton dernier message coquin, ou qu'un inconnu voie ta galerie photo privée ?
+Tu préfères avoir un rendez-vous parfait avec une coupure d'électricité, ou avec la clim à fond ?
+Tu préfères chuchoter un fantasme à voix basse dans un cinéma, ou envoyer une allusion osée dans un groupe par erreur ?
+Tu préfères être très maladroit(e) au pire moment romantique, ou avoir un énorme fou rire incontrôlable ?
+Tu préfères embrasser quelqu'un qui vient de manger de l'ail, ou qui a les lèvres glacées ?
+Tu préfères ne plus jamais pouvoir embrasser avec passion, ou ne plus jamais pouvoir faire de câlins ?
+Tu préfères un rendez-vous qui finit en catastrophe drôle, ou un rendez-vous ultra ennuyeux ?
+Tu préfères te faire réveiller par une douche froide, ou par un bisou beaucoup trop insistant ?
+Tu préfères oublier la Saint-Valentin, ou oublier l'anniversaire de l'autre ?
+Tu préfères porter un pyjama ridicule à un rendez-vous chic, ou être trop habillé(e) à la plage ?
+Tu préfères qu'on entende tes pensées dès que quelqu'un te plaît, ou rougir violemment ?
+Tu préfères envoyer un cœur à la mauvaise personne, ou envoyer un vocale embarrassant à ton boss ?
+Tu préfères faire un compliment bizarre qui fait rire, ou aucun compliment du tout ?
+Tu préfères devoir chanter une chanson d'amour en plein restaurant, ou faire une déclaration sur un balcon ?
+
+[Vie & Lycée | epice]
+Tu préfères arriver en retard à un examen, ou oublier de rendre un devoir important ?
+Tu préfères être délégué(e) de classe, ou passer totalement inaperçu(e) ?
+Tu préfères avoir 20/20 dans une matière que tu détestes, ou 12/20 dans ta matière préférée ?
+Tu préfères ne plus jamais avoir de devoirs maison, ou ne plus jamais avoir cours le lundi ?
+Tu préfères passer à l'oral devant 200 personnes, ou passer un écrit de 6 heures ?
+Tu préfères avoir un prof super sympa mais exigeant, ou un prof très cool mais qui n'explique rien ?
+Tu préfères manger à la cantine tous les jours pendant 1 an, ou ne manger que des sandwichs froids ?
+Tu préfères oublier ta trousse le jour d'un contrôle, ou ton chargeur le matin ?
+Tu préfères être dans la même classe que ton/ta meilleur(e) ami(e), ou avec ton/ta partenaire ?
+Tu préfères finir les cours à 14h tous les jours, ou ne pas avoir cours le mercredi et le vendredi ?
+Tu préfères devoir s'asseoir au premier rang toute l'année, ou tout au fond sans rien voir ?
+Tu préfères faire un exposé avec quelqu'un qui ne fait rien, ou tout faire tout(e) seul(e) ?
+Tu préfères perdre toutes tes notes avant le bac, ou avoir une panne de réveil ?
+Tu préfères avoir des vacances d'été de 3 mois mais aucun pont, ou des petites vacances toutes les 4 semaines ?
+Tu préfères revivre ta meilleure année scolaire, ou sauter directement à la vie active ?
+[Vie & Lycée | hot]
+Tu préfères échanger un regard complice en plein cours sans vous faire griller, ou recevoir un mot sous la table ?
+Tu préfères sécher un cours pour passer 2h à deux, ou rester en cours en vous envoyant des messages coquins ?
+Tu préfères être collé(e) pendant 2h avec la personne qui te plaît, ou être libre mais sans la voir ?
+Tu préfères avoir un crush secret toute l'année, ou avouer dès le premier jour au risque du malaise ?
+Tu préfères un bisou rapide dans un couloir vide, ou un long rendez-vous après les cours ?
+Tu préfères être surpris(e) en train de flirter par un prof, ou par un groupe d'amis ?
+Tu préfères que toute la classe sache avec qui tu sors, ou garder le secret total ?
+Tu préfères un slow gênant au bal de promo, ou un baiser sous la pluie à la sortie ?
+Tu préfères faire un jeu Action ou Vérité osé en soirée étudiante, ou rentrer tôt à deux ?
+Tu préfères te faire attraper en train de te recoiffer avant de voir quelqu'un, ou en train de le fixer en cours ?
+
+[Extrême | epice]
+Tu préfères ne plus jamais pouvoir dormir dans ton propre lit, ou ne plus jamais pouvoir manger chaud ?
+Tu préfères vivre dans un monde sans Internet, ou sans moyens de transport motorisés ?
+Tu préfères savoir exactement quand tu vas mourir, ou savoir comment ?
+Tu préfères être riche mais seul(e), ou modeste mais entouré(e) des gens que tu aimes ?
+Tu préfères ne plus jamais ressentir la colère, ou ne plus jamais ressentir la peur ?
+Tu préfères perdre tous tes souvenirs passés, ou ne plus jamais pouvoir créer de nouveaux souvenirs ?
+Tu préfères vivre 200 ans en étant moyen(ne), ou 50 ans en vivant à 1000 % ?
+Tu préfères pouvoir lire dans les pensées, ou pouvoir te téléporter ?
+Tu préfères avoir toujours raison mais personne ne te croit, ou te tromper mais tout le monde te suit ?
+Tu préfères être piégé(e) sur une île déserte seul(e), ou avec quelqu'un que tu détestes ?
+Tu préfères ne plus jamais mentir, ou ne plus jamais entendre la vérité ?
+Tu préfères abandonner ton téléphone pendant 1 an, ou abandonner tes vacances pendant 2 ans ?
+Tu préfères avoir un million d'euros tout de suite, ou 50 000 € par an à vie ?
+Tu préfères être invisible, ou pouvoir voler ?
+Tu préfères revivre le pire jour de ta vie une fois, ou perdre ton plus beau souvenir ?
+[Extrême | hot]
+Tu préfères une passion dévorante qui dure 6 mois, ou une relation très douce et stable toute ta vie ?
+Tu préfères être aimé(e) sans être désiré(e), ou être désiré(e) sans être vraiment aimé(e) ?
+Tu préfères avouer ton secret le plus inavouable à ton/ta partenaire, ou qu'il/elle le découvre seul(e) ?
+Tu préfères ne plus jamais pouvoir embrasser, ou ne plus jamais pouvoir toucher avec les mains ?
+Tu préfères un amour impossible digne d'un film, ou une histoire simple et sans drame ?
+Tu préfères dire immédiatement ce que tu veux intimement, ou attendre que l'autre devine ?
+Tu préfères que ton/ta partenaire te dise ses pires fantasmes, ou garder un peu de mystère ?
+Tu préfères une nuit inoubliable avec un(e) inconnu(e) dans une autre vie, ou 1000 soirées normales avec moi ?
+Tu préfères pardonner une erreur par amour, ou tout arrêter par fierté ?
+Tu préfères tout risquer pour une nuit magique, ou jouer la sécurité et ne jamais savoir ?
+</textarea>
+
+<textarea id="rawRoulette" style="display:none">
+[Roulette | doux]
+Quel est le moment exact où tu as su que notre histoire était différente des autres ?
+Quelle est la chose que tu admires secrètement chez moi sans me la dire assez ?
+Quel souvenir de nous deux te fait encore sourire tout(e) seul(e) ?
+Quelle est la première chose que tu dirais à quelqu'un pour me décrire ?
+Quel est le petit geste que je fais au quotidien qui te touche le plus ?
+À quel moment t'es-tu senti(e) le/la plus chanceux/se d'être avec moi ?
+Quelle est la qualité que tu rêverais de m'emprunter ?
+Si tu devais me remercier pour une seule chose cette année, ce serait quoi ?
+Quel est le moment le plus rassurant qu'on ait vécu à deux ?
+Quelle chanson ou musique décrit le mieux notre énergie ensemble ?
+Quel est le voyage ou la sortie que tu as le plus hâte de faire avec moi ?
+Qu'est-ce qui te fait te sentir vraiment compris(e) quand tu me parles ?
+[Roulette | epice]
+Quel est ton plus gros aveu drôle ou gênant depuis qu'on est ensemble ?
+As-tu déjà fait semblant d'aimer quelque chose juste pour me faire plaisir ?
+Quelle est la petite manie que j'ai qui te fait le plus rire en secret ?
+As-tu déjà fouillé ou jeté un œil discret à mon téléphone ou mes affaires ?
+Quelle est la pire excuse que tu m'aies donnée pour éviter une tâche ?
+Quel est le moment où tu as été un peu jaloux(se) sans vouloir l'admettre ?
+As-tu déjà parlé de nous deux en exagérant un détail pour impressionner quelqu'un ?
+Quelle est la chose la plus bizarre que tu trouves pourtant mignonne chez moi ?
+Quel est le moment le plus gênant qu'on ait partagé devant d'autres personnes ?
+Si tu devais noter mon sens de l'orientation ou de la cuisine sur 10, tu mettrais combien ?
+Quelle était ta pensée pas très flatteuse la toute première fois que tu m'as vu(e) ?
+As-tu déjà ri à une de mes blagues que tu n'avais absolument pas comprise ?
+[Roulette | hot]
+Quel est le dernier moment où tu as eu une pensée coquine à mon sujet ?
+Quelle est la chose la plus audacieuse que tu aimerais tenter avec moi ?
+Qu'est-ce qui, dans ma voix ou mon regard, te fait perdre tes moyens ?
+Quel est l'endroit le plus inattendu où tu as eu envie qu'on s'embrasse ?
+Y a-t-il un compliment sensuel que tu n'as pas encore osé me dire ?
+Quelle partie de mon corps te donne le plus envie de t'approcher ?
+Quel est le moment où tu as eu le plus de mal à te retenir de craquer ?
+Quelle tenue que j'ai portée t'a le plus marqué(e) en silence ?
+As-tu déjà fait un rêve un peu chaud ou romantique sur nous deux ?
+Qu'est-ce que je fais parfois sans le savoir qui fait immédiatement monter la tension ?
+Préfères-tu quand je murmure à ton oreille ou quand je te regarde droit dans les yeux ?
+Quelle est l'envie secrète que tu aurais envie de me chuchoter ce soir ?
+</textarea>
+
+<textarea id="rawBluff" style="display:none">
+[Bluff | doux]
+Cite 3 souvenirs d'enfance (1 vrai et 2 inventés) : lequel est réel ?
+Cite 3 destinations de rêve où partir avec moi (1 vraie, 2 inventées).
+Cite 3 petits bonheurs du quotidien que tu adores (1 vrai, 2 faux).
+Cite 3 films que tu as regardés plus de 3 fois (1 vrai, 2 faux).
+Cite 3 choses que tu aimerais apprendre à faire cette année (1 vraie, 2 inventées).
+Cite 3 métiers que tu voulais faire étant enfant (1 vrai, 2 faux).
+Cite 3 chansons que tu connais par cœur (1 vraie, 2 inventées).
+Cite 3 qualités que tu préfères chez toi (1 vraie, 2 inventées).
+Cite 3 plats que tu pourrais manger toute ta vie (1 vrai, 2 faux).
+Cite 3 petits gestes romantiques que tu rêves de vivre (1 vrai, 2 inventés).
+Cite 3 choses qui te rassurent instantanément (1 vraie, 2 fausses).
+Cite 3 souvenirs précieux de notre rencontre (1 vrai, 2 légèrement inventés).
+[Bluff | epice]
+Cite 3 excuses que tu as déjà utilisées pour éviter une sortie (1 vraie, 2 inventées).
+Cite 3 habitudes bizarres que tu as quand tu es seul(e) (1 vraie, 2 inventées).
+Cite 3 achats totalement inutiles que tu as regrettés (1 vrai, 2 faux).
+Cite 3 mensonges blancs que tu dis souvent (1 vrai, 2 inventés).
+Cite 3 bêtises mémorables faites plus jeune (1 vraie, 2 inventées).
+Cite 3 peurs un peu ridicules que tu as (1 vraie, 2 fausses).
+Cite 3 plats bizarres que tu aimes secrètement (1 vrai, 2 inventés).
+Cite 3 anecdotes gênantes vécues en public (1 vraie, 2 inventées).
+Cite 3 trucs que tu as faits par pure flemme (1 vrai, 2 inventés).
+Cite 3 défauts que tu as du mal à corriger (1 vrai, 2 inventés).
+Cite 3 choses que tu as déjà googlées par curiosité (1 vraie, 2 inventées).
+Cite 3 petits secrets que presque personne ne connaît sur toi (1 vrai, 2 inventés).
+[Bluff | hot]
+Cite 3 endroits inattendus où tu as eu envie qu'on s'embrasse (1 vrai, 2 inventés).
+Cite 3 détails chez moi qui te font craquer en silence (1 vrai, 2 faux).
+Cite 3 zones où un baiser te fait le plus d'effet (1 vraie, 2 fausses).
+Cite 3 tenues ou styles que tu trouves irrésistibles sur moi (1 vrai, 2 faux).
+Cite 3 ambiances idéales pour une soirée romantique intense (1 vraie, 2 inventées).
+Cite 3 gestes qui font immédiatement monter la tension selon toi (1 vrai, 2 faux).
+Cite 3 fantasmes ou envies romantiques (1 vrai, 2 inventés).
+Cite 3 moments où j'ai failli te faire craquer sans le savoir (1 vrai, 2 faux).
+Cite 3 mots ou phrases chuchotées qui te troublent (1 vrai, 2 faux).
+Cite 3 choses que tu adores dans un baiser lent (1 vraie, 2 inventées).
+Cite 3 endroits où tu aimerais un week-end en amoureux (1 vrai, 2 faux).
+Cite 3 souvenirs de complicité très forte entre nous (1 vrai, 2 inventés).
+</textarea>
+
+<textarea id="rawContrat" style="display:none">
+[Contrat | doux]
+Quelle sortie ou activité aimerais-tu qu'on fasse ensemble cette semaine ?
+Quel plat ou dessert aimerais-tu que je te prépare dans les 7 jours ?
+Quel film ou série voudrais-tu qu'on regarde ensemble cette semaine ?
+Quelle petite attention du quotidien te ferait le plus plaisir cette semaine ?
+Où aimerais-tu qu'on aille se balader en tête-à-tête dans les prochains jours ?
+Quel petit-déjeuner aimerais-tu que je te prépare un matin cette semaine ?
+Quelle chanson aimerais-tu qu'on ajoute à une playlist commune ?
+Quel souvenir aimerais-tu qu'on recrée ou qu'on revisite sous 7 jours ?
+Quelle soirée cocooning aimerais-tu qu'on organise cette semaine ?
+Quel jeu de société ou de cartes aimerais-tu qu'on fasse ensemble ?
+Quelle photo à deux aimerais-tu qu'on prenne cette semaine ?
+Quel compliment ou mot doux aimerais-tu recevoir chaque matin pendant 7 jours ?
+Où aimerais-tu qu'on prenne un café ou une boisson chaude ensemble ?
+Quelle boutique ou exposition aimerais-tu qu'on visite sous 7 jours ?
+Quel moment de silence ou de câlin programmé te ferait du bien ?
+Quelle activité en plein air aimerais-tu qu'on fasse ce week-end ?
+Quel dessert aimerais-tu qu'on partage cette semaine ?
+Quelle tâche pénible aimerais-tu que je prenne en charge pour toi cette semaine ?
+Quelle musique ou ambiance aimerais-tu pour notre prochain dîner ?
+Quel appel ou vocal de bonne nuit aimerais-tu recevoir chaque soir ?
+Quelle série de 3 photos souvenirs aimerais-tu qu'on regarde ensemble ?
+Quel restaurant aimerais-tu tester avec moi dans les 7 jours ?
+Quelle soirée sans téléphone (mode avion 2h) aimerais-tu qu'on fasse ?
+Quel message surprise aimerais-tu que je te laisse quelque part ?
+Quelle balade au coucher du soleil veux-tu qu'on fasse ?
+Quel livre, article ou vidéo veux-tu qu'on partage cette semaine ?
+Quelle attention pour te détendre après une grosse journée te plairait ?
+Quel picnic improvisé ou goûter à deux aimerais-tu ?
+Quelle petite tradition hebdomadaire aimerais-tu qu'on lance cette semaine ?
+Quel moment de gratitude ou de bilan positif veux-tu qu'on fasse dimanche ?
+Quelle recette sucrée aimerais-tu qu'on teste ensemble ?
+Quel film d'enfance aimerais-tu qu'on revoie à deux ?
+Quelle sortie culturelle ou cinéma veux-tu qu'on planifie ?
+Quelle surprise simple mais attentionnée te ferait sourire ?
+Quelle tenue aimerais-tu que je porte pour notre prochain rendez-vous ?
+Quel moment de massage des mains ou du dos veux-tu cette semaine ?
+Quel objectif sportif ou bien-être veux-tu qu'on fasse ensemble sous 7 jours ?
+Quelle lettre ou note manuscrite aimerais-tu recevoir ?
+Quel projet déco ou rangement rapide aimerais-tu qu'on fasse à deux ?
+Quelle soirée « discussion libre » sans distraction veux-tu qu'on planifie ?
+[Contrat | epice]
+Quel défi drôle ou un peu fou aimerais-tu qu'on relève ensemble dans les 7 jours ?
+Quelle soirée à thème ou sortie imprévue aimerais-tu qu'on organise cette semaine ?
+Quel jeu ou quiz aimerais-tu qu'on fasse avec un vrai enjeu ?
+Quel pari aimerais-tu qu'on fasse ensemble avant la fin de la semaine ?
+Quel gage drôle le perdant de notre prochain jeu devra-t-il faire ?
+Quelle activité sportive ou insolite aimerais-tu qu'on teste ?
+Quel plat totalement nouveau et risqué aimerais-tu qu'on cuisine ?
+Quel look ou style original aimerais-tu me voir porter lors d'une sortie ?
+Quelle blague ou prank gentil aimerais-tu qu'on prépare ensemble ?
+Quel lieu où on n'est jamais allés veux-tu qu'on explore au hasard ?
+Quelle soirée karaoké improvisée à la maison veux-tu faire ?
+Quel défi photo original veux-tu qu'on réalise en ville ?
+Quelle règle amusante veux-tu qu'on respecte pendant un dîner entier ?
+Quel jeu vidéo ou de plateau compétitif veux-tu qu'on joue avec enjeu ?
+Quelle playlist surprise veux-tu que je te prépare ?
+Quel sport ou défi physique léger veux-tu qu'on se lance ?
+Quelle sortie de dernière minute (tirée au sort) veux-tu faire ?
+Quel film d'horreur ou thriller veux-tu qu'on regarde dans le noir ?
+Quelle soirée dégustation à l'aveugle (snacks, fromages, jus) veux-tu ?
+Quel défi de 24h sans se plaindre veux-tu qu'on tente ?
+Quel concours de dessin ou de cuisine improvisée veux-tu lancer ?
+Quelle soirée où l'un décide de absolument tout le programme veux-tu ?
+Quel secret drôle de ta semaine veux-tu qu'on partage dimanche ?
+Quel endroit pour un café totalement au hasard veux-tu tester ?
+Quelle soirée à thèmes des années 80 ou 90 veux-tu qu'on fasse ?
+Quel défi « parler sans utiliser un mot interdit » veux-tu lancer ?
+Quelle photo dossier mais mignonne veux-tu qu'on recrée ?
+Quel entraînement en duo un peu drôle veux-tu qu'on tente ?
+Quelle improvisation théâtrale de 2 minutes veux-tu qu'on joue ?
+Quelle chasse au trésor maison de 3 indices veux-tu que je prépare ?
+Quel défi « cuisiner avec seulement 5 ingrédients » veux-tu faire ?
+Quelle nouvelle série choisie au hasard veux-tu qu'on commence ?
+Quelle séance de danse improvisée sur une chanson absurde veux-tu ?
+Quel quiz sur nos souvenirs veux-tu que je rédige ?
+Quelle sortie nocturne pour admirer les lumières de la ville veux-tu ?
+Quel défi de rapidité ou de logique veux-tu qu'on fasse ?
+Quelle soirée jeux de cartes avec mise symbolique (vaisselle, massage) veux-tu ?
+Quel endroit pour un pique-nique original veux-tu qu'on trouve ?
+Quelle imitation mutuelle de 1 minute veux-tu qu'on fasse cette semaine ?
+Quel pari sur la météo ou un événement de la semaine veux-tu lancer ?
+[Contrat | hot]
+Qu'est-ce qui te ferait craquer ce soir si j'en prenais l'initiative ?
+Quel massage ou moment de rapprochement précis aimerais-tu dans les 7 jours ?
+Quelle ambiance romantique ou sensuelle aimerais-tu qu'on crée rien que pour nous deux ?
+Quelle envie secrète ou audacieuse aimerais-tu qu'on réalise enfin ensemble cette semaine ?
+Quelle tenue ou détail vestimentaire aimerais-tu que je mette pour une soirée privée ?
+Quel type de soirée « sans interruption » veux-tu qu'on bloque dans nos agendas ?
+Quelle musique très lente aimerais-tu pour notre prochaine soirée intime ?
+Quel baiser ou geste tendre inattendu aimerais-tu que je te fasse dans les 7 jours ?
+Quelle partie de ton corps aimerais-tu qu'on masse longuement cette semaine ?
+Quel compliment audacieux aimerais-tu entendre à l'oreille lors de notre prochain rendez-vous ?
+Quel scénario romantique aimerais-tu qu'on rejoue ensemble ?
+Quelle durée de câlin ou de rapprochement lent aimerais-tu programmer ?
+Quel bain ou douche chaude à deux aimerais-tu qu'on partage cette semaine ?
+Quelle surprise romantique sous la couette te ferait le plus plaisir ?
+Quel petit jeu de regards ou de tension veux-tu qu'on fasse au prochain dîner ?
+Quelle heure exacte de coucher plus tôt pour rester proches aimerais-tu ?
+Quelle bougie, lumière ou senteur aimerais-tu pour notre prochaine soirée ?
+Quel message suggestif aimerais-tu recevoir en pleine journée cette semaine ?
+Quel moment matinal lent sans réveil veux-tu qu'on s'accorde ?
+Quelle envie nouvelle aimerais-tu qu'on explore tout en douceur ?
+Quel endroit inhabituel de la maison aimerais-tu pour un moment complice ?
+Quelle danse très lente et collée aimerais-tu qu'on partage ?
+Quel rythme de soirée (lenteur absolue ou spontanéité) veux-tu que je choisisse ?
+Quel mot ou allusion veux-tu qu'on s'envoie avant de se retrouver ?
+Quelle soirée où je prends 100 % des initiatives veux-tu qu'on organise ?
+Quelle soirée où tu prends 100 % des initiatives veux-tu qu'on organise ?
+Quel jeu de questions audacieuses veux-tu qu'on refasse avec une ambiance tamisée ?
+Quelle séance de caresses lentes sans parler veux-tu cette semaine ?
+Quel parfum ou soin veux-tu que je mette avant de te rejoindre ?
+Quelle dégustation à deux à la bougie aimerais-tu qu'on prépare ?
+Quel moment de pause en journée rien que pour nous deux veux-tu ?
+Quelle promesse romantique ou sensuelle aimerais-tu que je tienne sous 7 jours ?
+Quel petit défi de séduction à distance par message veux-tu qu'on lance ?
+Quelle attention physique précise te manque le plus en ce moment ?
+Quel rendez-vous chic ou mystérieux aimerais-tu qu'on s'offre ?
+Quelle soirée « téléphone éteint, bougies allumées » veux-tu qu'on scelle ?
+Quel jeu de « qui craque en premier » veux-tu qu'on joue ce week-end ?
+Quelle surprise à mon arrivée aimerais-tu trouver cette semaine ?
+Quelle caresse ou attention particulière veux-tu recevoir ce soir ?
+Quel souhait secret aimerais-tu inscrire sur ce contrat de 7 jours ?
+</textarea>
+
+<!-- Nouvelles questions ajoutées dynamiquement pour doubler le catalogue sans doublons -->
+<script>
+const EXTRA_COUPLE = `
+[Complicité | doux]
+Quel est le premier compliment que tu m'as fait et dont tu te souviens encore ?
+Quelle est la chose la plus tendre que tu aies vue chez moi récemment ?
+Quel moment passé en silence avec moi t'a fait le plus de bien ?
+Si tu devais offrir un titre de chapitre à notre relation actuelle, ce serait lequel ?
+Quelle est la petite manie que j'ai que tu trouverais triste de ne plus voir ?
+Quel est le meilleur moment de la journée pour me serrer dans tes bras ?
+Si on devait passer une journée entière sans montre ni horloge, qu'est-ce qu'on ferait ?
+Quelle est la chose que tu préfères quand on marche côte à côte ?
+Quel est le plus beau « je suis là pour toi » que tu aies reçu de ma part ?
+À quel moment te sens-tu le/la plus léger(ère) avec moi ?
+[Complicité | epice]
+Quel est le moment où tu t'es dit que j'étais vraiment impossible à suivre ?
+Quelle est la pire blague que j'aie faite qui t'a quand même arraché un sourire ?
+Si tu devais révéler un de mes petits travers à nos amis, lequel choisirais-tu ?
+As-tu déjà fait semblant de savoir de quoi je parlais alors que pas du tout ?
+Quel est le défi un peu ridicule que tu aimerais me voir relever ?
+[Complicité | hot]
+Qu'est-ce qui dans ma façon de m'approcher te donne immédiatement des frissons ?
+Quel est le baiser le plus court mais le plus intense qu'on ait partagé ?
+Y a-t-il un moment où tu as eu envie de m'arrêter en pleine phrase pour m'embrasser ?
+Quel est le détail de mon corps ou de mon visage que tu préfères regarder de près ?
+Préfères-tu un jeu de séduction lent par regards ou des gestes plus francs ?
+
+[Quotidien | doux]
+Quel est le petit rituel du soir qui te détend le plus avec moi ?
+Qu'est-ce qui te manque le plus de chez toi quand tu es loin ?
+Quelle est la chanson que tu mets systématiquement pour te remonter le moral ?
+Quel est ton plat préféré à partager en tête-à-tête ?
+Quelle est la petite attention gratuite qui te touche toujours le plus ?
+Qu'est-ce qui te fait dire que tu as passé une « bonne journée » ?
+Quel est le meilleur moment de la semaine selon toi ?
+Quelle odeur te rappelle instantanément les vacances ?
+Qu'est-ce qui t'aide le plus à déconnecter après une journée chargée ?
+Quel est le dernier film ou documentaire qui t'a vraiment fait réfléchir ?
+[Quotidien | epice]
+Qui de nous deux met le plus de réveils le matin ?
+Qui a le plus tendance à laisser traîner ses affaires ?
+Quelle est la pire excuse que tu aies inventée pour annuler un plan ?
+Qui est le/la plus accro à son téléphone entre nous deux ?
+Quelle est l'application dont tu as un peu honte de regarder le temps d'écran ?
+[Quotidien | hot]
+Quel moment du matin ou du soir te donne le plus envie de te blottir contre moi ?
+Préfères-tu qu'on prenne notre temps sous la douche ou sous la couette ?
+Quel est le vêtement décontracté que je porte chez moi et que tu trouves irrésistible ?
+Aimes-tu les caresses dans le dos juste avant de t'endormir ?
+Qu'est-ce qui te donne le plus envie de rester au lit avec moi un dimanche ?
+
+[Rêves & Défis | doux]
+Si on pouvait apprendre un sport ou une danse ensemble dès demain, tu choisirais quoi ?
+Quel endroit en France aimerais-tu absolument visiter avec moi ?
+Comment imagines-tu le salon de notre futur chez-nous ?
+Quel est le concert ou festival de tes rêves à vivre à deux ?
+Si on adoptait une plante ou un animal, qui s'en occuperait le plus ?
+Quelle nouvelle habitude aimerais-tu qu'on garde pendant toute l'année prochaine ?
+Quel est le lever ou coucher de soleil le plus fou que tu rêves de voir avec moi ?
+Quelle activité créative (peinture, photo, cuisine...) voudrais-tu tester à deux ?
+[Rêves & Défis | epice]
+Si on partait à l'aéroport demain et qu'on prenait le premier vol au hasard, tu dis oui ?
+Quel jeu de société ou défi sportif penses-tu gagner haut la main contre moi ?
+Si on devait survivre 48h en pleine nature sans électricité, qui craquerait en premier ?
+Quel pari drôle oserais-tu lancer pour notre prochaine soirée ?
+[Rêves & Défis | hot]
+Quel type de week-end romantique en tête-à-tête te fait le plus envie en ce moment ?
+Quelle ambiance (lumière, musique, rythme) te mettrait tout de suite dans le mood ce soir ?
+Si je te laissais organiser 100 % de notre prochaine soirée intime, tu prévoirais quoi ?
+Quel est l'endroit un peu insolite où tu rêves de passer une nuit avec moi ?
+
+[Test du Miroir | doux]
+MIROIR : Quel est selon toi mon fruit ou mon snack préféré ?
+MIROIR : Quelle est ma plus grande qualité quand on travaille ou révise ensemble ?
+MIROIR : Quel type de vacances me correspond le mieux (mer, ville, montagne) ?
+MIROIR : Quelle est la chose que j'aime le plus faire quand il pleut dehors ?
+MIROIR : Quel est mon plus gros rêve pour les 2 prochaines années ?
+[Test du Miroir | epice]
+MIROIR : Quelle est la chose la plus probable que je perde ou oublie chez moi ?
+MIROIR : Sur une échelle de 1 à 10, à combien penses-tu que je suis têtu(e) ?
+MIROIR : Quel plat est-ce que je rate le plus souvent ?
+MIROIR : Quelle est ma réaction typique quand je suis pris(e) en flagrant délit ?
+[Test du Miroir | hot]
+MIROIR : À ton avis, est-ce que je préfère les baisers lents ou passionnés ?
+MIROIR : Quelle est selon toi la partie de ton corps que j'adore le plus regarder ?
+MIROIR : Sur une échelle de 1 à 10, à combien estimes-tu mon côté séducteur ?
+
+[Sans Filtre | doux]
+Qu'est-ce qui te rassure le plus dans notre façon d'avancer ensemble ?
+Quelle est la chose que tu trouves la plus précieuse dans notre confiance mutuelle ?
+Y a-t-il un moment récent où tu aurais aimé que je te serre juste un peu plus fort ?
+Qu'est-ce qui te fait te sentir le/la plus compris(e) par moi ?
+De quoi as-tu le plus besoin pour te sentir apaisé(e) en ce moment ?
+[Sans Filtre | epice]
+Y a-t-il une petite chose que je fais et que tu n'as jamais osé me signaler en riant ?
+Quelle est la question la plus difficile qu'on puisse te poser en couple ?
+Dans quel moment es-tu le/la moins patient(e) avec moi ?
+[Sans Filtre | hot]
+Qu'est-ce qui te fait te sentir le/la plus libre de t'exprimer quand on est proches ?
+Y a-t-il un compliment audacieux que tu adorerais entendre plus souvent de ma part ?
+Qu'est-ce qui rend la complicité physique entre nous différente du reste ?
+
+[Capsules & Défis | doux]
+DÉFI : Raconte à l'autre un rêve agréable que tu as fait récemment.
+DÉFI : Échangez un long regard doux pendant 20 secondes sans cligner des yeux.
+DÉFI : Faites chacun un vœu silencieux pour votre duo cette année.
+CAPSULE : Notez dans vos téléphones 3 choses que vous aimez l'un chez l'autre aujourd'hui.
+[Capsules & Défis | epice]
+DÉFI : Faites un pierre-feuille-ciseaux en 1 manche : le perdant fait un compliment théâtral.
+DÉFI : Prononce une phrase romantique avec la voix la plus grave possible.
+DÉFI : Mime ta dernière journée en 15 secondes sans parler.
+[Capsules & Défis | hot]
+DÉFI : Chuchote à l'oreille de l'autre ton mot préféré pour le/la décrire.
+DÉFI : Embrasse délicatement le poignet ou la main de l'autre pendant 5 secondes.
+DÉFI : Donne un indice très subtil sur ce que tu aimerais faire plus tard ce soir.
+`;
+
+const EXTRA_PREFERE = `
+[Couple & Amour | doux]
+Tu préfères qu'on adopte un rituel de marche tous les dimanches, ou une soirée film fixe chaque vendredi ?
+Tu préfères recevoir un mot doux caché dans ton sac, ou un long message au réveil ?
+Tu préfères un album photo imprimé, ou une vidéo montage de tous nos meilleurs moments ?
+Tu préfères cuisiner des crêpes ensemble le soir, ou préparer un brunch le dimanche matin ?
+Tu préfères qu'on s'endorme toujours en écoutant de la musique douce, ou dans le silence total ?
+[Couple & Amour | epice]
+Tu préfères que je choisisse ton prochain tatouage/coupe de cheveux, ou que tu choisisses les miens ?
+Tu préfères vivre un mois sans café/sucreries, ou un mois sans pouvoir sortir le soir ?
+Tu préfères ne jamais pouvoir gagner à un jeu contre moi, ou me laisser toujours gagner ?
+Tu préfères devoir dire « oui » à toutes mes idées de sorties pendant 48h, ou l'inverse ?
+[Couple & Amour | hot]
+Tu préfères qu'on passe toute une après-midi sous la couette sans sortir, ou une nuit blanche à parler et se rapprocher ?
+Tu préfères un baiser surprise devant tout le monde, ou une longue étreinte à l'abri des regards ?
+Tu préfères que je te fasse attendre un peu pour faire monter l'envie, ou que j'y aille tout de suite ?
+Tu préfères un jeu de regards silencieux qui dure 5 minutes, ou des murmures à l'oreille sans arrêt ?
+
+[Fun & Absurde | epice]
+Tu préfères pouvoir voler à 2 mètres du sol, ou devenir invisible pendant 5 minutes par jour ?
+Tu préfères manger de la glace à l'ail une fois, ou boire de l'eau tiède pendant une semaine ?
+Tu préfères parler comme Yoda toute une journée, ou marcher en crabe pendant 1 heure ?
+Tu préfères avoir une sonnerie de téléphone gênante impossible à changer, ou oublier toujours ton chargeur ?
+[Fun & Absurde | hot]
+Tu préfères être interrompu(e) en plein moment romantique par le livreur de pizza, ou par un appel des parents ?
+Tu préfères te tromper de prénom dans un jeu, ou envoyer un compliment un peu chaud au mauvais chat ?
+
+[Vie & Lycée | epice]
+Tu préfères réviser en binôme avec moi sans avancer, ou réviser seul(e) et finir vite ?
+Tu préfères avoir une mémoire parfaite pour les dates, ou pour les visages ?
+Tu préfères que ton réveil sonne 10 minutes trop tard, ou 1 heure trop tôt ?
+[Vie & Lycée | hot]
+Tu préfères un mot doux glissé discrètement pendant un temps calme, ou un clin d'œil complice depuis l'autre bout de la salle ?
+Tu préfères partir plus tôt d'une soirée pour rentrer à deux, ou rester jusqu'au bout pour en profiter ?
+
+[Extrême | epice]
+Tu préfères ne plus jamais pouvoir prendre l'avion, ou ne plus jamais pouvoir conduire ?
+Tu préfères connaître l'avenir de toute l'humanité, ou uniquement ton propre avenir ?
+Tu préfères tout recommencer à zéro dans un autre pays avec moi, ou rester ici pour toujours ?
+[Extrême | hot]
+Tu préfères vivre une seule nuit magique hors du temps, ou mille soirées simples mais très complices ?
+Tu préfères que l'autre connaisse immédiatement toutes tes envies, ou les découvrir petit à petit ?
+`;
+
+const EXTRA_ROULETTE = `
+[Roulette | doux]
+Quel est le premier détail que tu as aimé dans mon caractère ?
+Quelle est la chose la plus douce que je pourrais faire pour toi demain ?
+Quel souvenir avec moi te redonne le sourire instantanément ?
+[Roulette | epice]
+Quelle est la petite bêtise que tu as faite et que tu ne m'as jamais avouée ?
+As-tu déjà fait semblant d'écouter alors que tu pensais à totalement autre chose ?
+Quelle est ta pire habitude secrète quand tu es à la maison ?
+[Roulette | hot]
+Quel est le moment de la semaine où tu as eu le plus envie de moi ?
+Qu'est-ce que je fais avec mes mains ou mon regard qui te plaît le plus ?
+Quel type de soirée romantique aimerais-tu qu'on tente très bientôt ?
+`;
+
+const EXTRA_BLUFF = `
+[Bluff | doux]
+Cite 3 endroits où tu aimerais vivre plus tard (1 vrai, 2 inventés).
+Cite 3 petits luxes du quotidien que tu adores (1 vrai, 2 faux).
+Cite 3 choses que tu fais toujours avant de dormir (1 vraie, 2 inventées).
+[Bluff | epice]
+Cite 3 situations où tu as eu un énorme fou rire incontrôlable (1 vraie, 2 inventées).
+Cite 3 talents totalement inutiles que tu prétends avoir (1 vrai, 2 inventés).
+Cite 3 plats que tu n'assumes pas vraiment d'adorer (1 vrai, 2 faux).
+[Bluff | hot]
+Cite 3 choses qui t'attirent le plus dans un baiser (1 vraie, 2 inventées).
+Cite 3 moments précis où je t'ai fait craquer (1 vrai, 2 faux).
+Cite 3 idées de rendez-vous très rapprochés (1 vraie, 2 inventées).
+`;
+
+const EXTRA_CONTRAT = `
+[Contrat | doux]
+Quel petit rituel matinal ou du soir aimerais-tu qu'on essaie cette semaine ?
+Quelle sortie simple et gratuite aimerais-tu qu'on planifie sous 7 jours ?
+Quel dessert maison aimerais-tu qu'on prépare ensemble ce week-end ?
+Quelle attention écrite aimerais-tu recevoir dans les prochains jours ?
+[Contrat | epice]
+Quel jeu ou défi rapide aimerais-tu qu'on fasse avant dimanche ?
+Quelle règle amusante veux-tu qu'on respecte pendant une soirée entière ?
+Quelle nouvelle activité un peu folle aimerais-tu qu'on teste sous 7 jours ?
+[Contrat | hot]
+Quelle ambiance romantique ou sensuelle veux-tu qu'on mette en place cette semaine ?
+Quel moment lent sans téléphone ni interruption aimerais-tu programmer ?
+Quelle petite surprise tendre ou audacieuse aimerais-tu que je te prépare ?
+`;
+
+// Injection automatique dans les textarea avant le parsing (suppression des doublons HTML)
+function appendUnique(id, extra) {
+  const el = document.getElementById(id);
+  if (el && extra) el.value = el.value.trim() + "\n" + extra.trim();
+}
+appendUnique("rawCouple", EXTRA_COUPLE);
+appendUnique("rawPrefere", EXTRA_PREFERE);
+appendUnique("rawRoulette", EXTRA_ROULETTE);
+appendUnique("rawBluff", EXTRA_BLUFF);
+appendUnique("rawContrat", EXTRA_CONTRAT);
+</script>
+
+<script>
+const LEVEL_META = {
+  doux: { label: "Doux", desc: "Complicité, émotions, souvenirs marquants et projection tendre." },
+  epice: { label: "Épicé", desc: "Anecdotes drôles, petits défauts inavoués, dilemmes décalés et défis légers." },
+  hot: { label: "Hot", desc: "Sensuel, suggestif et élégant : désir, fantasmes et préférences intimes." },
+  progressif: { label: "Progressif", desc: "Commence en Doux, passe en Épicé au tour 5, puis en Hot au tour 10." }
+};
+
+const CAT_META = {
+  "Complicité": {
+    tagline: "Renforcez votre lien",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF746E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(255,116,110,0.22) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Quotidien": {
+    tagline: "Apprenez-en plus",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFAAA2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(255,170,162,0.16) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Rêves & Défis": {
+    tagline: "Rêvez ensemble",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF746E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(255,116,110,0.18) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Test du Miroir": {
+    tagline: "Devinez l'autre",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFAAA2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M10 12h4"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(255,170,162,0.18) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Sans Filtre": {
+    tagline: "Parler vrai",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF746E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(255,116,110,0.2) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Capsules & Défis": {
+    tagline: "Surprises & rires",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFAAA2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(255,170,162,0.2) 0%, rgba(27,30,37,0.96) 72%)"
+  }
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2300);
+}
+
+function parseCards(rawId, prefix, modeName) {
+  const lines = document.getElementById(rawId).value.split("\n");
+  const out = [];
+  let curCat = "Général";
+  let curLvl = "doux";
+  lines.forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (t.startsWith("[") && t.endsWith("]")) {
+      const parts = t.slice(1, -1).split("|").map(s => s.trim());
+      curCat = parts[0] || "Général";
+      curLvl = (parts[1] || "doux").toLowerCase();
+      if (!["doux", "epice", "hot"].includes(curLvl)) curLvl = "doux";
+    } else {
+      const likes = 110 + ((out.length * 37) % 240);
+      out.push({ id: prefix + (out.length + 1), num: out.length + 1, mode: modeName, cat: curCat, level: curLvl, text: t, likes });
+    }
+  });
+  return out;
+}
+
+const LIST_C = parseCards("rawCouple", "C", "couple");
+const LIST_P = parseCards("rawPrefere", "P", "prefere");
+const LIST_R = parseCards("rawRoulette", "R", "roulette");
+const LIST_B = parseCards("rawBluff", "B", "bluff");
+const LIST_CT = parseCards("rawContrat", "CT", "contrat");
+const ALL_Q = LIST_C.concat(LIST_P);
+
+let selectedLevel = localStorage.getItem("en_lvl") || "doux";
+let mode = "couple";
+let lastTab = "accueil";
+let turnCount = 0;
+let cur = null;
+let playerA = localStorage.getItem("en_pA") || "Joueur A";
+let playerB = localStorage.getItem("en_pB") || "Joueur B";
+
+let st = {
+  couple: { sel: localStorage.getItem("en_c_sel") || "Toutes", drawn: new Set(JSON.parse(localStorage.getItem("en_c_dr") || "[]")), hist: JSON.parse(localStorage.getItem("en_c_hi") || "[]"), idx: parseInt(localStorage.getItem("en_c_ix") || "-1", 10) },
+  prefere: { sel: localStorage.getItem("en_p_sel") || "Toutes", drawn: new Set(JSON.parse(localStorage.getItem("en_p_dr") || "[]")), hist: JSON.parse(localStorage.getItem("en_p_hi") || "[]"), idx: parseInt(localStorage.getItem("en_p_ix") || "-1", 10) },
+  favoris: { sel: "Toutes", drawn: new Set(), hist: [], idx: -1 }
+};
+let favs = new Set(JSON.parse(localStorage.getItem("en_favs") || "[]"));
+
+function highlightLastPhrase(text) {
+  const clean = text.trim();
+  const qMark = clean.endsWith("?") ? " ?" : "";
+  const body = qMark ? clean.slice(0, -1).trim() : clean;
+  const words = body.split(" ");
+  if (words.length < 4) return text;
+  const tail = words.slice(-2).join(" ");
+  const head = words.slice(0, -2).join(" ");
+  return `${head} <span class="text-coral">${tail}</span>${qMark}`;
+}
+
+function hideAllViews() {
+  ["tabAccueil", "tabExplorer", "tabJeux", "tabQuestion", "tabCategories", "rouletteScreen", "bluffScreen", "miroirScreen", "contratScreen"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  });
+}
+
+function stopTimers() {
+  if (rTimerId) { clearInterval(rTimerId); rTimerId = null; }
+  if (rSpinId) { clearInterval(rSpinId); rSpinId = null; }
+  if (bTimerId) { clearInterval(bTimerId); bTimerId = null; }
+}
+
+function switchTab(tab) {
+  stopTimers();
+  hideAllViews();
+  const activeNav = tab === "question" ? lastTab : tab;
+  if (tab !== "question") lastTab = tab;
+  document.querySelectorAll(".tab-item").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeNav));
+  if (tab === "accueil") {
+    document.getElementById("tabAccueil").classList.remove("hidden");
+    updateCounts();
+  } else if (tab === "explorer") {
+    document.getElementById("tabExplorer").classList.remove("hidden");
+    renderExplorerFilters();
+    renderExplorerFeed();
+  } else if (tab === "jeux") {
+    document.getElementById("tabJeux").classList.remove("hidden");
+    updateCounts();
+  } else if (tab === "categories") {
+    document.getElementById("tabCategories").classList.remove("hidden");
+    renderCategoriesTab();
+    updateCounts();
+  } else if (tab === "question") {
+    document.getElementById("tabQuestion").classList.remove("hidden");
+  }
+}
+
+function exitQuestionView() { switchTab(lastTab || "accueil"); }
+function exitSpecial() { switchTab("jeux"); }
+
+// Paramètres
+function initNames() {
+  document.getElementById("nameA").value = playerA === "Joueur A" ? "" : playerA;
+  document.getElementById("nameB").value = playerB === "Joueur B" ? "" : playerB;
+}
+function saveNames() {
+  playerA = document.getElementById("nameA").value.trim() || "Joueur A";
+  playerB = document.getElementById("nameB").value.trim() || "Joueur B";
+  localStorage.setItem("en_pA", playerA);
+  localStorage.setItem("en_pB", playerB);
+}
+function openSettingsModal() { updateCounts(); document.getElementById("settingsModal").classList.remove("hidden"); }
+function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
+
+function getEffectiveLevel(t) {
+  if (selectedLevel !== "progressif") return selectedLevel;
+  const n = typeof t === "number" ? t : Math.max(1, turnCount);
+  if (n >= 10) return "hot";
+  if (n >= 5) return "epice";
+  return "doux";
+}
+
+function setLevel(lvl) {
+  selectedLevel = lvl;
+  localStorage.setItem("en_lvl", lvl);
+  document.querySelectorAll(".lvl-pill").forEach(b => b.classList.toggle("active", b.dataset.lvl === lvl));
+  document.getElementById("launchLvlDesc").textContent = LEVEL_META[lvl].desc;
+}
+
+// Modale de pré-lancement (UNIQUE endroit où l'intensité est choisie)
+let pendingLaunch = null;
+function openLaunchModal(target, category = null) {
+  if (target === "favoris" && !favs.size) {
+    showToast("Ajoute d'abord des questions en favoris !");
+    return;
+  }
+  pendingLaunch = { target, category };
+  const titles = {
+    couple: "Questions Couple",
+    prefere: "Tu Préfères",
+    roulette: "La Roulette de la Vérité",
+    bluff: "Le Bluff de l'Intime",
+    miroir: "Le Miroir Inversé",
+    contrat: "Le Contrat ou le Gage",
+    favoris: "Nos Favoris"
+  };
+  document.getElementById("launchTitle").textContent = category ? category : (titles[target] || "Choisir l'intensité");
+  setLevel(selectedLevel);
+  document.getElementById("launchModal").classList.remove("hidden");
+}
+function closeLaunchModal() { document.getElementById("launchModal").classList.add("hidden"); }
+function selectLaunchLevel(lvl) { setLevel(lvl); }
+function confirmLaunchGame() {
+  if (!pendingLaunch) return;
+  const { target, category } = pendingLaunch;
+  closeLaunchModal();
+  if (target === "roulette") openRoulette();
+  else if (target === "bluff") openBluff();
+  else if (target === "miroir") openMiroir();
+  else if (target === "contrat") openContrat();
+  else {
+    mode = target;
+    if (category) getCurSt().sel = category;
+    turnCount = 0;
+    openMode(target, true);
+  }
+}
+
+// Accueil : Question du jour & aperçu 3 catégories
+let qodCard = null;
+function renderQod() {
+  const daySeed = new Date().getDate() + new Date().getMonth() * 31;
+  qodCard = LIST_C[daySeed % LIST_C.length];
+  document.getElementById("qodText").innerHTML = highlightLastPhrase(qodCard.text);
+  document.getElementById("qodCat").textContent = qodCard.cat;
+}
+function launchQod() {
+  if (!qodCard) return;
+  mode = "couple";
+  switchTab("question");
+  showCard(qodCard, false, "");
+}
+function renderHomeCatPreview() {
+  const wrap = document.getElementById("homeCatPreview");
+  wrap.innerHTML = "";
+  ["Complicité", "Quotidien", "Rêves & Défis"].forEach(cat => {
+    const m = CAT_META[cat];
+    const btn = document.createElement("button");
+    btn.className = "surface-card p-3 flex flex-col justify-between items-start text-left min-h-[112px] transition";
+    btn.style.background = m.grad;
+    btn.innerHTML = `
+      <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: rgba(17,19,24,0.55);">${m.icon}</div>
+      <div class="w-full flex items-end justify-between gap-1 mt-3">
+        <span class="text-[12px] font-bold text-txt leading-tight">${cat}</span>
+      </div>
+    `;
+    btn.onclick = () => openLaunchModal("couple", cat);
+    wrap.appendChild(btn);
+  });
+}
+
+// Onglet Explorer (Questions aléatoires uniquement)
+let explorerCat = "Toutes";
+let explorerList = ALL_Q.slice();
+
+function toggleExplorerSearch() {
+  const w = document.getElementById("explorerSearchWrap");
+  w.classList.toggle("hidden");
+  if (!w.classList.contains("hidden")) document.getElementById("explorerSearch").focus();
+}
+function shuffleExplorer() {
+  explorerList = ALL_Q.slice().sort(() => Math.random() - 0.5);
+  renderExplorerFeed();
+  showToast("Questions mélangées !");
+}
+function renderExplorerFilters() {
+  const bar = document.getElementById("explorerFilterBar");
+  bar.innerHTML = "";
+  const cats = ["Toutes", "Complicité", "Quotidien", "Rêves & Défis", "Test du Miroir", "Sans Filtre", "Tu Préfères"];
+  cats.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "quick-pill" + (c === explorerCat ? " active" : "");
+    btn.textContent = c;
+    btn.onclick = () => { explorerCat = c; renderExplorerFilters(); renderExplorerFeed(); };
+    bar.appendChild(btn);
+  });
+}
+function renderExplorerFeed() {
+  const feed = document.getElementById("explorerFeed");
+  const qSearch = (document.getElementById("explorerSearch").value || "").trim().toLowerCase();
+  const filtered = explorerList.filter(q => {
+    const matchCat = explorerCat === "Toutes" || q.cat === explorerCat;
+    const matchTxt = !qSearch || q.text.toLowerCase().includes(qSearch) || q.cat.toLowerCase().includes(qSearch);
+    return matchCat && matchTxt;
+  }).slice(0, 24);
+
+  feed.innerHTML = "";
+  if (!filtered.length) {
+    feed.innerHTML = '<p class="text-xs text-muted text-center py-8">Aucune question trouvée.</p>';
+    return;
+  }
+  filtered.forEach(q => {
+    const isFav = favs.has(q.id);
+    const el = document.createElement("div");
+    el.className = "surface-card p-4 flex flex-col justify-between gap-3 cursor-pointer transition min-h-[112px]";
+    el.innerHTML = `
+      <svg class="explorer-art" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="eg_${q.id}" cx="95%" cy="55%" r="80%">
+            <stop offset="0%" stop-color="#FF746E" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#1B1E25" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#eg_${q.id})"/>
+        <circle cx="96" cy="84" r="36" fill="#FF746E" fill-opacity="0.06"/>
+      </svg>
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-secondary/90 text-coral-light">${q.cat}</span>
+        <button class="w-8 h-8 rounded-full flex items-center justify-center bg-secondary/70" aria-label="Favori">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? "#FF746E" : "none"}" stroke="${isFav ? "#FF746E" : "#A1A1AA"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+      <p class="relative z-10 text-[15px] font-bold text-txt leading-snug pr-8">${q.text}</p>
+      <div class="relative z-10 flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span>${q.likes}</span>
+      </div>
+    `;
+    el.querySelector("button").onclick = (e) => {
+      e.stopPropagation();
+      if (favs.has(q.id)) { favs.delete(q.id); showToast("Retiré des favoris"); }
+      else { favs.add(q.id); showToast("Ajouté aux favoris"); }
+      saveAll();
+      renderExplorerFeed();
+    };
+    el.onclick = () => {
+      mode = q.mode;
+      switchTab("question");
+      showCard(q, false, "");
+    };
+    feed.appendChild(el);
+  });
+}
+
+// Onglet Catégories (Grille 2 colonnes fidèle à la maquette)
+function renderCategoriesTab() {
+  const grid = document.getElementById("categoriesGrid");
+  grid.innerHTML = "";
+  Object.keys(CAT_META).forEach(cat => {
+    const meta = CAT_META[cat];
+    const btn = document.createElement("button");
+    btn.className = "surface-card p-4 min-h-[156px] flex flex-col justify-between text-left transition";
+    btn.style.background = meta.grad;
+    btn.innerHTML = `
+      <svg class="cat-art" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="90" cy="80" r="46" fill="#FF746E" fill-opacity="0.14"/>
+        <circle cx="55" cy="95" r="28" fill="#FFAAA2" fill-opacity="0.08"/>
+      </svg>
+      <div class="relative z-10 w-10 h-10 rounded-2xl flex items-center justify-center" style="background: rgba(17,19,24,0.58); border: 1px solid rgba(255,255,255,0.06);">
+        ${meta.icon}
+      </div>
+      <div class="relative z-10 flex items-end justify-between gap-2 mt-4">
+        <div>
+          <div class="text-[14.5px] font-extrabold text-txt leading-tight">${cat}</div>
+          <div class="text-[11px] text-muted mt-0.5 leading-snug">${meta.tagline}</div>
+        </div>
+        <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style="background: rgba(17,19,24,0.65); border: 1px solid rgba(255,116,110,0.28); color: #FFAAA2;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    `;
+    btn.onclick = () => openLaunchModal("couple", cat);
+    grid.appendChild(btn);
+  });
+}
+
+// Sauvegarde & Compteurs
+function saveAll() {
+  localStorage.setItem("en_c_sel", st.couple.sel);
+  localStorage.setItem("en_c_dr", JSON.stringify([...st.couple.drawn]));
+  localStorage.setItem("en_c_hi", JSON.stringify(st.couple.hist));
+  localStorage.setItem("en_c_ix", String(st.couple.idx));
+  localStorage.setItem("en_p_sel", st.prefere.sel);
+  localStorage.setItem("en_p_dr", JSON.stringify([...st.prefere.drawn]));
+  localStorage.setItem("en_p_hi", JSON.stringify(st.prefere.hist));
+  localStorage.setItem("en_p_ix", String(st.prefere.idx));
+  localStorage.setItem("en_favs", JSON.stringify([...favs]));
+  updateCounts();
+}
+
+function updateCounts() {
+  const tc = document.getElementById("tagCouple"); if (tc) tc.textContent = st.couple.drawn.size + " / " + LIST_C.length;
+  const tp = document.getElementById("tagPrefere"); if (tp) tp.textContent = st.prefere.drawn.size + " / " + LIST_P.length;
+  const favTxt = favs.size + " carte" + (favs.size > 1 ? "s" : "");
+  const cfc = document.getElementById("catFavCount"); if (cfc) cfc.textContent = favTxt;
+  const sfc = document.getElementById("setFavCount"); if (sfc) sfc.textContent = favTxt;
+  const activeContracts = cContracts.filter(c => !c.done).length;
+  const ctTxt = activeContracts + " actif" + (activeContracts > 1 ? "s" : "");
+  const ccc = document.getElementById("catContractCount"); if (ccc) ccc.textContent = ctTxt;
+  const scc = document.getElementById("setContractCount"); if (scc) scc.textContent = ctTxt;
+  document.getElementById("cCountBadge").textContent = activeContracts;
+}
+
+// Mode Questions Couple / Tu Préfères / Favoris
+function getCurSt() { return mode === "couple" ? st.couple : mode === "prefere" ? st.prefere : st.favoris; }
+
+function getPoolWithFallback(targetLevel) {
+  if (mode === "favoris") {
+    const fp = ALL_Q.filter(q => favs.has(q.id));
+    const exact = fp.filter(q => q.level === targetLevel);
+    if (exact.length) return { pool: exact, note: "" };
+    return { pool: fp, note: "Tous vos favoris affichés" };
+  }
+  const base = mode === "couple" ? LIST_C : LIST_P;
+  const selCat = getCurSt().sel;
+  const catPool = selCat === "Toutes" ? base : base.filter(q => q.cat === selCat);
+  const exact = catPool.filter(q => q.level === targetLevel);
+  if (exact.length) return { pool: exact, note: "" };
+  const sameLvl = base.filter(q => q.level === targetLevel);
+  if (selCat !== "Toutes" && sameLvl.length) return { pool: sameLvl, note: "Élargi à tout le mode (" + LEVEL_META[targetLevel].label + ")" };
+  return { pool: catPool.length ? catPool : base, note: "" };
+}
+
+function openMode(m, forceDraw = false) {
+  if (m === "favoris" && !favs.size) {
+    showToast("Ajoute d'abord des questions en favoris !");
+    return;
+  }
+  mode = m;
+  switchTab("question");
+  if (!forceDraw) {
+    const cs = getCurSt();
+    if (m !== "favoris" && cs.hist.length > 0) {
+      const ix = cs.idx >= 0 && cs.idx < cs.hist.length ? cs.idx : cs.hist.length - 1;
+      cs.idx = ix;
+      const existing = ALL_Q.find(q => q.id === cs.hist[ix]);
+      if (existing) { showCard(existing, false, ""); return; }
+    }
+  }
+  drawCard();
+}
+
+function toggleFav() {
+  if (!cur) return;
+  if (favs.has(cur.id)) { favs.delete(cur.id); showToast("Retiré des favoris"); }
+  else { favs.add(cur.id); showToast("Ajouté aux favoris"); }
+  saveAll();
+  updateFavBtn();
+}
+
+function updateFavBtn() {
+  const svg = document.getElementById("favSvg");
+  const btn = document.getElementById("favBtn");
+  if (cur && favs.has(cur.id)) {
+    svg.setAttribute("fill", "#FF746E");
+    svg.setAttribute("stroke", "#FF746E");
+    btn.style.background = "rgba(255,116,110,0.18)";
+  } else {
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    btn.style.background = "rgba(255,255,255,0.06)";
+  }
+}
+
+function showCard(n, animate, fallbackNote) {
+  if (!n) return;
+  cur = n;
+  const cs = getCurSt();
+  const res = getPoolWithFallback(getEffectiveLevel(turnCount));
+  const dc = Math.max(1, res.pool.filter(q => cs.drawn.has(q.id)).length);
+  const tc = res.pool.length || 1;
+  const card = document.getElementById("card");
+  const apply = () => {
+    document.getElementById("badgeText").textContent = n.cat;
+    document.getElementById("questionText").innerHTML = highlightLastPhrase(n.text);
+    document.getElementById("counter").textContent = dc + " / " + tc;
+    document.getElementById("progressFill").style.width = Math.min(100, (dc / tc * 100)) + "%";
+    document.getElementById("fallbackNote").textContent = fallbackNote || "";
+    document.getElementById("turnHint").textContent = "Tour " + Math.max(1, turnCount) + " • Passez le téléphone";
+    document.getElementById("prevBtn").disabled = cs.idx <= 0;
+    updateFavBtn();
+    saveAll();
+    card.classList.remove("fading");
+  };
+  if (animate) { card.classList.add("fading"); setTimeout(apply, 160); } else apply();
+}
+
+function prevCard() {
+  const cs = getCurSt();
+  if (cs.idx > 0) {
+    cs.idx--;
+    turnCount = Math.max(1, turnCount - 1);
+    const prev = ALL_Q.find(q => q.id === cs.hist[cs.idx]);
+    if (prev) showCard(prev, true, "");
+  }
+}
+
+function drawCard() {
+  const cs = getCurSt();
+  turnCount++;
+  const { pool, note } = getPoolWithFallback(getEffectiveLevel(turnCount));
+  if (!pool.length) return;
+  let av = pool.filter(q => !cs.drawn.has(q.id));
+  if (!av.length) { pool.forEach(q => cs.drawn.delete(q.id)); av = [...pool]; }
+  const n = av[Math.floor(Math.random() * av.length)];
+  cs.drawn.add(n.id);
+  cs.hist.push(n.id);
+  if (cs.hist.length > 200) cs.hist.shift();
+  cs.idx = cs.hist.length - 1;
+  showCard(n, true, note);
+}
+
+// Réinitialisation individuelle du mode Question en cours (Couple / Tu Préfères / Favoris)
+function resetCurrentQuestionMode() {
+  const cs = getCurSt();
+  cs.drawn.clear();
+  cs.hist = [];
+  cs.idx = -1;
+  turnCount = 0;
+  saveAll();
+  const label = mode === "couple" ? "Questions Couple" : mode === "prefere" ? "Tu Préfères" : "Favoris";
+  showToast(label + " réinitialisé !");
+  drawCard();
+}
+
+function pickSpecialQuestion(drawnSet, forTurn, kind) {
+  const targetLvl = getEffectiveLevel(forTurn);
+  const src = kind === "roulette" ? LIST_R.concat(LIST_C) : kind === "bluff" ? LIST_B.concat(LIST_C) : kind === "contrat" ? LIST_CT : LIST_C;
+  let pool = src.filter(q => q.level === targetLvl);
+  if (!pool.length) pool = src;
+  let av = pool.filter(q => !drawnSet.has(q.id));
+  if (!av.length) { pool.forEach(q => drawnSet.delete(q.id)); av = [...pool]; }
+  const q = av[Math.floor(Math.random() * av.length)];
+  drawnSet.add(q.id);
+  return q;
+}
+
+/* ==================== ROULETTE DE LA VÉRITÉ ==================== */
+let rTurn = 0, rDrawn = new Set(), rTimerId = null, rSpinId = null, rState = "timer";
+function openRoulette() {
+  stopTimers(); hideAllViews();
+  document.getElementById("rouletteScreen").classList.remove("hidden");
+  rTurn = 0; rStartCard();
+}
+function rStartCard() {
+  stopTimers(); rTurn++;
+  const q = pickSpecialQuestion(rDrawn, rTurn, "roulette");
+  const effLvl = q.level || getEffectiveLevel(rTurn);
+  document.getElementById("rCounter").textContent = "Tour " + rTurn;
+  document.getElementById("rBadgeText").textContent = q.cat;
+  document.getElementById("rLvlBadge").textContent = LEVEL_META[effLvl].label;
+  document.getElementById("rQuestionText").textContent = q.text;
+  const p = effLvl === "hot" ? { s: 45, o: 25, a: 30 } : { s: 60, o: 25, a: 15 };
+  document.getElementById("rProbs").textContent = `Secret ${p.s}% • Un seul ${p.o}% • Révélation ${p.a}%`;
+  document.getElementById("rTimerArea").classList.remove("hidden");
+  document.getElementById("rWheelArea").classList.add("hidden");
+  rState = "timer";
+  let left = 10;
+  document.getElementById("rTimerNum").textContent = left;
+  const bar = document.getElementById("rTimerBar");
+  bar.style.transition = "none"; bar.style.width = "100%"; void bar.offsetWidth; bar.style.transition = "width 1s linear";
+  document.getElementById("rActionBtn").textContent = "Passer le compte à rebours";
+  document.getElementById("rActionBtn").disabled = false;
+  rTimerId = setInterval(() => {
+    left--;
+    document.getElementById("rTimerNum").textContent = Math.max(0, left);
+    bar.style.width = Math.max(0, left * 10) + "%";
+    if (left <= 0) {
+      clearInterval(rTimerId); rTimerId = null; rState = "ready";
+      document.getElementById("rTimerArea").classList.add("hidden");
+      document.getElementById("rWheelArea").classList.remove("hidden");
+      document.getElementById("rActionBtn").textContent = "Lancer la roulette";
+    }
+  }, 1000);
+}
+function resetRoulette() {
+  stopTimers();
+  rDrawn.clear();
+  rTurn = 0;
+  showToast("Roulette réinitialisée !");
+  rStartCard();
+}
+function rHandleAction() {
+  if (rState === "timer") { clearInterval(rTimerId); rTimerId = null; rSpinWheel(); }
+  else if (rState === "ready") rSpinWheel();
+  else if (rState === "done") rStartCard();
+}
+function rSpinWheel() {
+  rState = "spinning";
+  document.getElementById("rTimerArea").classList.add("hidden");
+  document.getElementById("rWheelArea").classList.remove("hidden");
+  const btn = document.getElementById("rActionBtn"); btn.disabled = true; btn.textContent = "Tirage en cours...";
+  const labels = ["Secret gardé", "Un seul parle", "Révélation totale"];
+  let ticks = 0;
+  rSpinId = setInterval(() => {
+    document.getElementById("rResult").textContent = labels[ticks % 3];
+    document.getElementById("rSub").textContent = "...";
+    ticks++;
+    if (ticks >= 14) {
+      clearInterval(rSpinId); rSpinId = null;
+      const roll = Math.random() * 100;
+      if (roll < 55) {
+        document.getElementById("rResult").textContent = "Secret gardé";
+        document.getElementById("rSub").textContent = "Personne ne parle ! On passe à la carte suivante.";
+      } else if (roll < 80) {
+        const who = Math.random() < 0.5 ? playerA : playerB;
+        document.getElementById("rResult").textContent = "Un seul parle";
+        document.getElementById("rSub").textContent = who + " doit répondre à voix haute !";
+      } else {
+        document.getElementById("rResult").textContent = "Révélation totale";
+        document.getElementById("rSub").textContent = "Les deux joueurs doivent répondre honnêtement.";
+      }
+      rState = "done"; btn.disabled = false; btn.textContent = "Carte suivante";
+    }
+  }, 85);
+}
+
+/* ==================== BLUFF DE L'INTIME ==================== */
+let bRound = 0, bScoreA = 0, bScoreB = 0, bActive = "A", bDrawn = new Set(), bTimerId = null, bPhase = "handoff";
+function openBluff() {
+  stopTimers(); hideAllViews();
+  document.getElementById("bluffScreen").classList.remove("hidden");
+  bRound = 0; bScoreA = 0; bScoreB = 0; bActive = "A"; bUpdateScores(); bStartRound(false);
+}
+function bUpdateScores() {
+  document.getElementById("bScoreNameA").textContent = playerA;
+  document.getElementById("bScoreNameB").textContent = playerB;
+  document.getElementById("bScoreA").textContent = bScoreA;
+  document.getElementById("bScoreB").textContent = bScoreB;
+}
+function bShowPhase(p) {
+  bPhase = p;
+  ["bPhaseHandoff", "bPhaseQuestion", "bPhaseTimer", "bPhaseVerdict"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  const ctrl = document.getElementById("bControls");
+  const btn = document.getElementById("bMainBtn");
+  if (p === "handoff") { document.getElementById("bPhaseHandoff").classList.remove("hidden"); ctrl.classList.remove("hidden"); btn.textContent = "Voir ma question"; }
+  else if (p === "question") { document.getElementById("bPhaseQuestion").classList.remove("hidden"); ctrl.classList.remove("hidden"); btn.textContent = "J'ai mes 3 propositions"; }
+  else if (p === "timer") { document.getElementById("bPhaseTimer").classList.remove("hidden"); ctrl.classList.remove("hidden"); btn.textContent = "Passer au verdict"; }
+  else { document.getElementById("bPhaseVerdict").classList.remove("hidden"); ctrl.classList.add("hidden"); }
+}
+function bStartRound(swap) {
+  stopTimers(); if (swap) bActive = bActive === "A" ? "B" : "A"; bRound++;
+  const act = bActive === "A" ? playerA : playerB, gue = bActive === "A" ? playerB : playerA;
+  const q = pickSpecialQuestion(bDrawn, bRound, "bluff");
+  document.getElementById("bRound").textContent = "Manche " + bRound;
+  document.getElementById("bHandoffTitle").textContent = "Passe le téléphone à " + act;
+  document.getElementById("bHandoffSub").textContent = gue + " ne doit pas regarder l'écran.";
+  document.getElementById("bBadgeText").textContent = q.cat;
+  document.getElementById("bLvlBadge").textContent = LEVEL_META[q.level || "doux"].label;
+  document.getElementById("bQuestionText").textContent = q.text;
+  document.getElementById("bTimerTitle").textContent = act + " énonce ses 3 propositions !";
+  document.getElementById("bTimerSub").textContent = gue + " l'interroge pour démêler le vrai du faux.";
+  document.getElementById("bVerdictSub").textContent = gue + " a-t-il trouvé la vraie réponse ?";
+  document.getElementById("bBtnCaught").textContent = "Bluff démasqué (+1 pt " + gue + ")";
+  document.getElementById("bBtnFooled").textContent = "Piégé ! (+1 pt " + act + ")";
+  bShowPhase("handoff");
+}
+function bNextPhase() {
+  if (bPhase === "handoff") bShowPhase("question");
+  else if (bPhase === "question") {
+    bShowPhase("timer");
+    let left = 30;
+    document.getElementById("bTimerNum").textContent = left;
+    const bar = document.getElementById("bTimerBar");
+    bar.style.transition = "none"; bar.style.width = "100%"; void bar.offsetWidth; bar.style.transition = "width 1s linear";
+    bTimerId = setInterval(() => {
+      left--;
+      document.getElementById("bTimerNum").textContent = Math.max(0, left);
+      bar.style.width = Math.max(0, (left / 30) * 100) + "%";
+      if (left <= 0) { clearInterval(bTimerId); bTimerId = null; bShowPhase("verdict"); }
+    }, 1000);
+  } else if (bPhase === "timer") { clearInterval(bTimerId); bTimerId = null; bShowPhase("verdict"); }
+}
+function bResolve(w) {
+  if (w === "B") { if (bActive === "A") bScoreB++; else bScoreA++; }
+  else { if (bActive === "A") bScoreA++; else bScoreB++; }
+  bUpdateScores(); bStartRound(true);
+}
+function resetBluff() {
+  stopTimers();
+  bDrawn.clear();
+  bRound = 0;
+  bScoreA = 0;
+  bScoreB = 0;
+  bActive = "A";
+  bUpdateScores();
+  showToast("Bluff réinitialisé !");
+  bStartRound(false);
+}
+
+/* ==================== MIROIR INVERSÉ (CANVAS) ==================== */
+let mRound = 0, mScoreA = 0, mScoreB = 0, mActive = "A", mDrawn = new Set(), mSecretWord = "";
+function openMiroir() {
+  stopTimers(); hideAllViews();
+  document.getElementById("miroirScreen").classList.remove("hidden");
+  mRound = 0; mScoreA = 0; mScoreB = 0; mActive = "A"; mUpdateScores(); mStartRound(false);
+}
+function mUpdateScores() {
+  document.getElementById("mScoreNameA").textContent = playerA;
+  document.getElementById("mScoreNameB").textContent = playerB;
+  document.getElementById("mScoreA").textContent = mScoreA;
+  document.getElementById("mScoreB").textContent = mScoreB;
+}
+function mStartRound(swap) {
+  if (swap) mActive = mActive === "A" ? "B" : "A"; mRound++;
+  const act = mActive === "A" ? playerA : playerB;
+  const q = pickSpecialQuestion(mDrawn, mRound, "miroir");
+  document.getElementById("mRound").textContent = "Manche " + mRound;
+  document.getElementById("mBadgeText").textContent = q.cat;
+  document.getElementById("mLvlBadge").textContent = LEVEL_META[q.level || "doux"].label;
+  document.getElementById("mQuestionText").textContent = q.text;
+  document.getElementById("mWriteHint").textContent = act + " : note un mot-clé de ta vraie réponse";
+  document.getElementById("mSecretInput").value = "";
+  document.getElementById("mPhaseWrite").classList.remove("hidden");
+  document.getElementById("mPhaseScratch").classList.add("hidden");
+  document.getElementById("mControls").classList.remove("hidden");
+  const btn = document.getElementById("mMainBtn");
+  btn.textContent = "Verrouiller ma réponse"; btn.onclick = mLockAnswer;
+}
+function mLockAnswer() {
+  const v = document.getElementById("mSecretInput").value.trim();
+  if (!v) { showToast("Écris un petit mot-clé avant de verrouiller !"); return; }
+  mSecretWord = v;
+  const gue = mActive === "A" ? playerB : playerA;
+  document.getElementById("mHandoffTitle").textContent = "Passe le téléphone à " + gue;
+  document.getElementById("mSecretReveal").textContent = mSecretWord;
+  document.getElementById("mBtnRight").textContent = "Prédiction juste (+1 pt " + gue + ")";
+  document.getElementById("mPhaseWrite").classList.add("hidden");
+  document.getElementById("mPhaseScratch").classList.remove("hidden");
+  const btn = document.getElementById("mMainBtn");
+  btn.textContent = "Tout révéler"; btn.onclick = () => {
+    const c = document.getElementById("mScratchCanvas");
+    c.getContext("2d").clearRect(0, 0, c.width, c.height);
+  };
+  setTimeout(initScratchCanvas, 40);
+}
+function initScratchCanvas() {
+  const wrap = document.getElementById("mScratchWrap"), canvas = document.getElementById("mScratchCanvas");
+  const r = wrap.getBoundingClientRect();
+  canvas.width = r.width || 280; canvas.height = r.height || 116;
+  const ctx = canvas.getContext("2d");
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#292D36"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "rgba(255,116,110,0.22)"; ctx.lineWidth = 6;
+  for (let i = -canvas.height; i < canvas.width; i += 24) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + canvas.height, canvas.height); ctx.stroke();
+  }
+  ctx.fillStyle = "#FFAAA2"; ctx.font = "700 13px Manrope, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("Gratte ici pour révéler", canvas.width / 2, canvas.height / 2);
+  let down = false;
+  const scratch = (e) => {
+    if (!down) return; e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches && e.touches[0];
+    const x = (t ? t.clientX : e.clientX) - rect.left;
+    const y = (t ? t.clientY : e.clientY) - rect.top;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
+  };
+  canvas.onpointerdown = (e) => { down = true; scratch(e); };
+  canvas.onpointermove = scratch;
+  window.onpointerup = () => { down = false; };
+  canvas.ontouchstart = (e) => { down = true; scratch(e); };
+  canvas.ontouchmove = scratch;
+  canvas.ontouchend = () => { down = false; };
+}
+function mResolve(ok) {
+  if (ok) { if (mActive === "A") mScoreB++; else mScoreA++; }
+  mUpdateScores(); mStartRound(true);
+}
+function resetMiroir() {
+  mDrawn.clear();
+  mRound = 0;
+  mScoreA = 0;
+  mScoreB = 0;
+  mActive = "A";
+  mUpdateScores();
+  showToast("Miroir réinitialisé !");
+  mStartRound(false);
+}
+
+/* ==================== CONTRAT OU GAGE (JOKER RELANCE) ==================== */
+const GAGES = {
+  doux: [
+    "Fais un compliment sincère pendant 30 secondes sans t'arrêter",
+    "Fais un massage des mains ou des épaules pendant 2 minutes",
+    "Un gros câlin silencieux de 60 secondes",
+    "Regardez-vous dans les yeux pendant 30 secondes sans rire",
+    "Envoie un petit mot doux par message maintenant",
+    "Cite 3 choses que tu adores chez l'autre aujourd'hui",
+    "Pose ta tête sur l'épaule de l'autre pendant 1 minute",
+    "Embrasse délicatement le front ou la joue de l'autre",
+    "Tiens la main de l'autre pendant les deux prochains tours",
+    "Chante deux lignes d'une chanson romantique",
+    "Dis merci à l'autre pour une petite chose récente",
+    "Fais un compliment sur le sourire de l'autre",
+    "Raconte en 20 secondes votre plus beau souvenir à deux",
+    "Fais un câlin très serré de 20 secondes",
+    "Caresse doucement les cheveux de l'autre pendant 30 secondes",
+    "Dis ce qui te plaît le plus dans votre complicité",
+    "Fais un petit sourire complice et cligne de l'œil",
+    "Offre un verre d'eau ou une boisson à l'autre",
+    "Dis une qualité que tu aimerais emprunter à l'autre",
+    "Raconte le moment où tu t'es senti(e) le plus proche de l'autre",
+    "Fais un compliment sur la voix de l'autre",
+    "Chuchote une chose gentille à l'oreille",
+    "Fais un bisou sur le dos de la main de l'autre",
+    "Dis un mot qui résume parfaitement l'autre",
+    "Fais un compliment sur le style vestimentaire de l'autre",
+    "Prends une photo selfie souriante tous les deux",
+    "Fais un massage rapide de la nuque (30 secondes)",
+    "Cite un endroit où tu aimerais emmener l'autre",
+    "Fais un souhait positif pour votre couple",
+    "Termine le tour en disant une phrase toute douce à l'autre"
+  ],
+  epice: [
+    "Fais une danse ridicule de 15 secondes sans musique",
+    "Imite la façon dont l'autre parle pendant 30 secondes",
+    "Montre la photo la plus drôle de ta galerie",
+    "Prends un selfie avec la pire grimace possible",
+    "Résume votre histoire d'amour en 15 secondes",
+    "Parle avec un accent au choix jusqu'au prochain tour",
+    "Fais le cri d'un animal au choix très convaincant",
+    "Fais 10 squats tout en faisant des compliments",
+    "Lis à voix haute le dernier message reçu (hors privé)",
+    "Fais semblant de présenter la météo en parlant de votre couple",
+    "Invente un surnom totalement absurde pour l'autre",
+    "Fais un clin d'œil exagéré pendant 10 secondes",
+    "Chante le refrain d'une chanson enfantine avec passion",
+    "Fais une déclaration d'amour ultra dramatique façon film",
+    "Décris ton pire moment gênant en 20 secondes",
+    "Laisse l'autre choisir un émoji qui te représente",
+    "Fais 3 poses de mannequin ridicules",
+    "Parle uniquement en chuchotant pendant 1 minute",
+    "Raconte une blague nulle en essayant de ne pas rire",
+    "Fais une grimace que l'autre doit noter sur 10",
+    "Mime un métier pendant que l'autre devine",
+    "Épelle le prénom de l'autre à l'envers le plus vite possible",
+    "Fais semblant d'être un présentateur télé qui interviewe l'autre",
+    "Avoue une petite habitude bizarre que tu as seul(e)",
+    "Fais un compliment ultra exagéré sur les chaussettes de l'autre",
+    "Danse sur place pendant 10 secondes en slow motion",
+    "Fais un rap improvisé de 2 phrases sur le dîner",
+    "Garde les bras en l'air pendant tout le prochain tour",
+    "Fais une révérence royale devant l'autre",
+    "Choisis un mot interdit pour l'autre pendant 2 tours"
+  ],
+  hot: [
+    "Embrasse l'autre lentement dans le cou pendant 20 secondes",
+    "Chuchote une envie secrète à l'oreille",
+    "Fais un long baiser très lent sans parler",
+    "Trace du bout des doigts un mot doux sur le dos ou le bras de l'autre",
+    "Massage très lent de la nuque pendant 1 minute",
+    "Regardez-vous dans les yeux à 10 cm pendant 15 secondes sans craquer",
+    "Effleure doucement la joue et la lèvre de l'autre",
+    "Mordille très légèrement le lobe de l'oreille de l'autre",
+    "Dansez très collés l'un à l'autre pendant 30 secondes",
+    "Chuchote ce qui te fait le plus craquer physiquement chez l'autre",
+    "Embrasse l'épaule ou la clavicule de l'autre",
+    "Passe lentement tes mains dans les cheveux de l'autre",
+    "Dis à voix basse une chose que tu aimerais faire plus tard ce soir",
+    "Fais un baiser surprise sur l'endroit de ton choix (hors bouche)",
+    "Fais un câlin très serré en respirant lentement contre l'autre",
+    "Caresse doucement l'avant-bras ou l'intérieur du poignet de l'autre",
+    "Approche tes lèvres tout près sans embrasser pendant 10 secondes",
+    "Fais un compliment très audacieux à voix basse",
+    "Embrasse lentement le coin de la bouche de l'autre",
+    "Masse le bas du dos de l'autre pendant 45 secondes",
+    "Décris en une phrase ton ambiance idéale pour ce soir",
+    "Prends le visage de l'autre entre tes mains et embrasse-le/la",
+    "Fais glisser doucement tes doigts le long de la nuque de l'autre",
+    "Souffle légèrement près de l'oreille de l'autre",
+    "Fais un long baiser sur la tempe puis sur la joue",
+    "Avoue la dernière pensée flatteuse ou chaude que tu as eue sur l'autre",
+    "Garde ta main posée sur la cuisse de l'autre pendant 2 tours",
+    "Chuchote « tu me plais énormément » tout près de l'oreille",
+    "Fais un baiser sur la main puis remonte lentement vers le poignet",
+    "Laisse l'autre choisir l'endroit où tu dois l'embrasser pendant 10 secondes"
+  ]
+};
+let cDrawn = new Set(), cActive = "A", cPhase = "play", cTurn = 0, cCurrentCard = null, cCurrentGageText = "";
+let cJokers = { A: 2, B: 2 };
+let cContracts = JSON.parse(localStorage.getItem("en_contracts") || "[]");
+
+function cSaveContracts() { localStorage.setItem("en_contracts", JSON.stringify(cContracts)); updateCounts(); }
+function cUpdateJokersUI() {
+  document.getElementById("cJokerNameA").textContent = playerA;
+  document.getElementById("cJokerNameB").textContent = playerB;
+  document.getElementById("cJokerValA").textContent = "×" + cJokers.A + " Joker" + (cJokers.A > 1 ? "s" : "");
+  document.getElementById("cJokerValB").textContent = "×" + cJokers.B + " Joker" + (cJokers.B > 1 ? "s" : "");
+}
+function cPickRandomGage(lvl) {
+  const pool = GAGES[lvl] || GAGES.doux;
+  let pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && pick === cCurrentGageText) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+  return pick;
+}
+function openContrat() {
+  stopTimers(); hideAllViews();
+  document.getElementById("contratScreen").classList.remove("hidden");
+  cUpdateJokersUI(); cSaveContracts();
+  cTurn = 0; cActive = "A"; cStartTurn(false);
+}
+function cStartTurn(swap) {
+  if (swap) cActive = cActive === "A" ? "B" : "A";
+  cTurn++;
+  const q = pickSpecialQuestion(cDrawn, cTurn, "contrat");
+  cCurrentCard = q;
+  document.getElementById("cBadgeText").textContent = q.cat;
+  document.getElementById("cLvlBadge").textContent = LEVEL_META[q.level || "doux"].label;
+  document.getElementById("cTurnOwner").textContent = "Tour de " + (cActive === "A" ? playerA : playerB);
+  document.getElementById("cQuestionText").textContent = q.text;
+  cPhase = "play";
+  document.getElementById("cPhasePlay").classList.remove("hidden");
+  document.getElementById("cPhaseGage").classList.add("hidden");
+  document.getElementById("cControls").classList.add("hidden");
+  cUpdateJokersUI();
+}
+function cSealContract() {
+  const owner = cActive === "A" ? playerA : playerB;
+  const now = Date.now();
+  cContracts.unshift({ id: String(now), owner, text: cCurrentCard.text, dueAt: now + 7 * 86400000, done: false });
+  cSaveContracts();
+  showToast("Contrat scellé pour 7 jours !");
+  cStartTurn(true);
+}
+function cUpdateJokerBtn() {
+  const left = cJokers[cActive];
+  const btn = document.getElementById("cJokerBtn");
+  btn.disabled = left <= 0;
+  btn.textContent = left > 0 ? `Utiliser un Joker — relancer le gage (${left} restant${left > 1 ? "s" : ""})` : "Plus de Joker disponible";
+}
+function cTriggerGage() {
+  const act = cActive === "A" ? playerA : playerB;
+  cCurrentGageText = cPickRandomGage(cCurrentCard.level || "doux");
+  document.getElementById("cGageTargetTitle").textContent = "Gage pour " + act + " !";
+  document.getElementById("cGageBigText").textContent = cCurrentGageText;
+  document.getElementById("cGageSub").textContent = "À exécuter tout de suite, ou utilise un Joker pour relancer le dé.";
+  cUpdateJokerBtn();
+  cPhase = "gage";
+  document.getElementById("cPhasePlay").classList.add("hidden");
+  document.getElementById("cPhaseGage").classList.remove("hidden");
+  document.getElementById("cControls").classList.remove("hidden");
+}
+// Le Joker RELANCE le dé du gage sans annuler le gage ni passer le tour
+function cUseJoker() {
+  if (cJokers[cActive] <= 0) return;
+  cJokers[cActive]--;
+  cUpdateJokersUI();
+  cUpdateJokerBtn();
+  const act = cActive === "A" ? playerA : playerB;
+  cCurrentGageText = cPickRandomGage(cCurrentCard.level || "doux");
+  const box = document.getElementById("cGageBigText");
+  box.style.opacity = "0.2";
+  setTimeout(() => {
+    document.getElementById("cGageTargetTitle").textContent = "Nouveau gage pour " + act + " !";
+    box.textContent = cCurrentGageText;
+    box.style.opacity = "1";
+  }, 130);
+  document.getElementById("cGageSub").textContent = cJokers[cActive] > 0
+    ? "Dé relancé ! À exécuter maintenant ou encore un Joker."
+    : "Dernier tirage : à exécuter avant de passer à la carte suivante.";
+}
+function cMainAction() { if (cPhase === "gage") cStartTurn(true); }
+function resetContrat() {
+  cDrawn.clear();
+  cTurn = 0;
+  cActive = "A";
+  cJokers = { A: 2, B: 2 };
+  cUpdateJokersUI();
+  showToast("Contrat ou Gage réinitialisé (Jokers ×2) !");
+  cStartTurn(false);
+}
+
+function openContratsModal() { renderContratsList(); document.getElementById("contratsModal").classList.remove("hidden"); }
+function closeContratsModal() { document.getElementById("contratsModal").classList.add("hidden"); }
+function renderContratsList() {
+  const listEl = document.getElementById("contratsList");
+  listEl.innerHTML = "";
+  if (!cContracts.length) {
+    listEl.innerHTML = '<p class="text-xs text-muted text-center py-6">Aucun contrat scellé pour le moment.</p>';
+    return;
+  }
+  const now = Date.now();
+  cContracts.forEach((c, idx) => {
+    const daysLeft = Math.ceil((c.dueAt - now) / 86400000);
+    const row = document.createElement("div");
+    row.className = "p-3 rounded-2xl bg-secondary border border-white/5 flex items-start gap-3 cursor-pointer" + (c.done ? " opacity-50" : "");
+    row.onclick = () => { cContracts[idx].done = !cContracts[idx].done; cSaveContracts(); renderContratsList(); };
+    row.innerHTML = `
+      <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="border-color:#FF746E;color:#FF746E;">${c.done ? "✓" : ""}</div>
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-semibold text-txt leading-snug ${c.done ? "line-through" : ""}">${c.text}</p>
+        <div class="flex items-center gap-2 mt-1.5 text-[10.5px] text-muted">
+          <span>Pour ${c.owner}</span>
+          <span class="px-2 py-0.5 rounded-full font-bold" style="background:rgba(255,116,110,0.15);color:#FFAAA2;">${daysLeft >= 0 ? "J-" + daysLeft : "Expiré"}</span>
+        </div>
+      </div>
+      <button class="text-muted hover:text-coral text-xs px-1" onclick="event.stopPropagation(); cContracts.splice(${idx},1); cSaveContracts(); renderContratsList();">✕</button>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+// Init
+initNames();
+renderQod();
+renderHomeCatPreview();
+explorerList = ALL_Q.slice().sort(() => Math.random() - 0.5);
+updateCounts();
+</script>
+</body>
+</html>
