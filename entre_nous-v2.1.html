@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0C0B0F">
+<title>Entre nous — Coral Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      colors: {
+        bg: '#0C0B0F',
+        card: '#16141A',
+        secondary: '#231F28',
+        coral: '#F43F5E',
+        'coral-light': '#FDA4AF',
+        txt: '#F4F4F5',
+        muted: '#A1A1AA',
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #0C0B0F;
+    --card: #16141A;
+    --secondary: #231F28;
+    --coral: #F43F5E;
+    --coral-light: #FDA4AF;
+    --txt: #F4F4F5;
+    --muted: #A1A1AA;
+    --border: rgba(255, 255, 255, 0.065);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+  body {
+    background-color: #0b0d11;
+    color: var(--txt);
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  .app-shell {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    box-shadow: 0 0 80px rgba(0,0,0,0.75);
+    overflow: hidden;
+  }
+  .coral-bg-curves {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .surface-card {
+    background: linear-gradient(155deg, rgba(28, 23, 30, 0.96) 0%, rgba(18, 16, 22, 0.98) 100%);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .surface-card:active {
+    transform: scale(0.985);
+  }
+  .hero-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(244, 63, 94, 0.28);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 32px rgba(244, 63, 94, 0.14);
+    background: linear-gradient(155deg, #2a1821 0%, #1b1720 45%, #121318 100%);
+  }
+  .btn-coral {
+    background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+    color: #0C0B0F;
+    font-weight: 800;
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 8px 26px rgba(244, 63, 94, 0.34), inset 0 1px 0 rgba(255,255,255,0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-coral:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.28);
+  }
+  .btn-coral-circle {
+    background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+    color: #0C0B0F;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 22px rgba(244, 63, 94, 0.42);
+    transition: transform 0.15s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-coral-circle:active { transform: scale(0.92); }
+  .btn-secondary {
+    background: var(--secondary);
+    color: var(--txt);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-secondary:active { transform: scale(0.97); background: #343946; }
+  .btn-secondary:disabled { opacity: 0.35; cursor: default; }
+  .icon-circle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--txt);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .icon-circle-btn:active { transform: scale(0.92); background: rgba(244, 63, 94, 0.18); }
+  .icon-circle-btn:disabled { opacity: 0.3; cursor: default; }
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(17, 19, 24, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .tab-item.active {
+    color: var(--coral);
+    background: rgba(244, 63, 94, 0.1);
+  }
+  .tab-item svg { width: 20px; height: 20px; }
+  .card-anim {
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .card-anim.fading {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .quick-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .quick-pill.active {
+    background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+    border-color: transparent;
+    color: #0C0B0F;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.28);
+  }
+  .lvl-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 16px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .lvl-pill.active {
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(244, 63, 94, 0.55);
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.18);
+  }
+  .input-dark {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--txt);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .input-dark:focus { border-color: rgba(244, 63, 94, 0.55); }
+  .scratch-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 116px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(244, 63, 94, 0.32);
+    background: #14171D;
+    margin: 0 auto;
+    touch-action: none;
+    user-select: none;
+  }
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  .cat-art {
+    position: absolute;
+    right: -14px;
+    bottom: -14px;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  .explorer-art {
+    position: absolute;
+    right: -6px;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    pointer-events: none;
+  }
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .sheet-panel {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(180deg, #1B161E 0%, #120F15 100%);
+    border-top: 1px solid rgba(244, 63, 94, 0.28);
+    border-radius: 28px 28px 0 0;
+    padding: 20px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -16px 48px rgba(0,0,0,0.65);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="coral-bg-curves" aria-hidden="true">
+    <svg viewBox="0 0 480 900" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <defs>
+        <radialGradient id="glowTop" cx="50%" cy="0%" r="65%">
+          <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.22"/>
+          <stop offset="55%" stop-color="#F43F5E" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#0C0B0F" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowMid" cx="15%" cy="55%" r="48%">
+          <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.11"/>
+          <stop offset="100%" stop-color="#0C0B0F" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowBot" cx="85%" cy="85%" r="50%">
+          <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#0C0B0F" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="480" height="900" fill="url(#glowTop)"/>
+      <rect width="480" height="900" fill="url(#glowMid)"/>
+      <rect width="480" height="900" fill="url(#glowBot)"/>
+      <path d="M-40 110 C 110 30, 260 210, 520 75" stroke="#F43F5E" stroke-opacity="0.34" stroke-width="1.8"/>
+      <path d="M-60 165 C 120 75, 290 265, 540 130" stroke="#E11D48" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M-30 230 C 140 150, 310 320, 540 190" stroke="#FDA4AF" stroke-opacity="0.10" stroke-width="0.9"/>
+      <path d="M-40 640 C 150 540, 320 750, 520 605" stroke="#F43F5E" stroke-opacity="0.28" stroke-width="1.6"/>
+      <path d="M-50 700 C 140 600, 300 800, 530 665" stroke="#E11D48" stroke-opacity="0.18" stroke-width="1.1"/>
+      <path d="M-20 760 C 170 675, 340 855, 540 735" stroke="#FDA4AF" stroke-opacity="0.10" stroke-width="0.9"/>
+      <circle cx="118" cy="96" r="2.2" fill="#FDA4AF" fill-opacity="0.85"/>
+      <circle cx="335" cy="142" r="1.8" fill="#F43F5E" fill-opacity="0.9"/>
+      <circle cx="298" cy="656" r="2.4" fill="#FDA4AF" fill-opacity="0.8"/>
+      <circle cx="92" cy="680" r="1.6" fill="#F43F5E" fill-opacity="0.85"/>
+    </svg>
+  </div>
+
+  <main class="relative z-10 flex-1 flex flex-col px-5 pt-6 pb-32">
+
+    <!-- ==================== ONGLET 1 : ACCUEIL ==================== -->
+    <section id="tabAccueil" class="flex flex-col gap-6">
+      <div class="flex items-start justify-between pt-1">
+        <div class="flex flex-col">
+          <svg width="44" height="24" viewBox="0 0 48 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-2">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F43F5E"/>
+                <stop offset="1" stop-color="#FDA4AF"/>
+              </linearGradient>
+            </defs>
+            <path d="M14.5 21C9.253 21 5 17.418 5 13C5 8.582 9.253 5 14.5 5C20.5 5 24 13 24 13C24 13 27.5 5 33.5 5C38.747 5 43 8.582 43 13C43 17.418 38.747 21 33.5 21C27.5 21 24 13 24 13C24 13 20.5 21 14.5 21Z" stroke="url(#logoGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1 class="text-[30px] font-extrabold tracking-tight text-txt leading-none">
+            Entre <span class="text-coral">nous</span>
+          </h1>
+        </div>
+        <button onclick="openSettingsModal()" class="icon-circle-btn mt-1" aria-label="Paramètres">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center text-center -mt-1">
+        <p class="text-[13px] font-medium text-muted">Des questions pour se découvrir</p>
+        <div class="flex items-center gap-2.5 w-44 mt-3">
+          <div class="h-px flex-1" style="background: linear-gradient(90deg, transparent, rgba(244,63,94,0.65));"></div>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#F43F5E"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="h-px flex-1" style="background: linear-gradient(90deg, rgba(244,63,94,0.65), transparent);"></div>
+        </div>
+      </div>
+
+      <div onclick="launchQod()" class="hero-card p-6 min-h-[228px] flex flex-col justify-between cursor-pointer active:scale-[0.985] transition">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5C1628" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#2B101E" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#0C0B0F" stop-opacity="1"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="68%" cy="48%" r="42%">
+              <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.52"/>
+              <stop offset="48%" stop-color="#FDA4AF" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#0C0B0F" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#skyGrad)"/>
+          <circle cx="272" cy="108" r="95" fill="url(#sunGlow)"/>
+          <path d="M180 62 C 210 42, 260 52, 295 36 C 325 22, 365 36, 405 26 L405 90 L180 90 Z" fill="#F43F5E" fill-opacity="0.08"/>
+          <path d="M0 175 C 90 148, 190 162, 290 145 C 340 136, 375 150, 410 146 L410 225 L0 225 Z" fill="#0d0e13"/>
+          <g fill="#0d0e13" transform="translate(212, 128) scale(0.95)">
+            <circle cx="14" cy="14" r="7.5"/>
+            <path d="M4 46 C 4 28, 24 28, 24 46 Z"/>
+            <circle cx="31" cy="16" r="7"/>
+            <path d="M21 46 C 21 29, 41 29, 41 46 Z"/>
+          </g>
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full border border-white/10" style="background: rgba(17,19,24,0.65); backdrop-filter: blur(8px); color: #F4F4F5;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#F43F5E"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Question du jour
+          </span>
+          <span id="qodCat" class="text-[11px] font-semibold text-coral-light">Complicité</span>
+        </div>
+
+        <div class="relative z-10 my-5 pr-8">
+          <p id="qodText" class="text-[21px] font-bold leading-snug text-txt drop-shadow">Quel est ton plus beau souvenir <span class="text-coral">à deux</span> ?</p>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-muted">Touchez pour répondre</span>
+          <button onclick="event.stopPropagation(); launchQod();" class="btn-coral-circle w-11 h-11" aria-label="Ouvrir la question du jour">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="surface-card p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Prénoms des joueurs</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="homeNameA" type="text" maxlength="16" placeholder="Joueur A" oninput="saveNamesFromHome()" class="input-dark w-full text-center font-semibold text-xs py-2.5">
+          <input id="homeNameB" type="text" maxlength="16" placeholder="Joueur B" oninput="saveNamesFromHome()" class="input-dark w-full text-center font-semibold text-xs py-2.5">
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-[16px] font-extrabold text-txt">Nos catégories</h2>
+          <button onclick="switchTab('categories')" class="text-xs font-semibold text-muted hover:text-coral flex items-center gap-0.5 transition">
+            Voir tout
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div id="homeCatPreview" class="grid grid-cols-3 gap-3"></div>
+      </div>
+
+      <button onclick="switchTab('jeux')" class="surface-card p-5 flex items-center justify-between gap-3 text-left transition">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(244,63,94,0.14); color: #F43F5E; border: 1px solid rgba(244,63,94,0.28);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+          </div>
+          <div>
+            <div class="text-[14.5px] font-bold text-txt">Soirée Jeux à deux</div>
+            <div class="text-[11.5px] text-muted mt-0.5">6 modes Pass &amp; Play inclus</div>
+          </div>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-coral-light shrink-0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </button>
+    </section>
+
+    <!-- ==================== ONGLET 2 : EXPLORER (Aéré) ==================== -->
+    <section id="tabExplorer" class="hidden flex-col gap-6">
+      <div class="pt-1 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-[28px] font-extrabold text-txt leading-tight">À <span class="text-coral">explorer</span></h2>
+          <p class="text-xs text-muted mt-1">Piochez librement parmi les questions du moment.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="shuffleExplorer()" class="btn-secondary px-3.5 py-2 text-xs flex items-center gap-1.5" title="Mélanger">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            Mélanger
+          </button>
+          <button onclick="toggleExplorerSearch()" class="icon-circle-btn" aria-label="Rechercher">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="explorerSearchWrap" class="hidden relative">
+        <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="explorerSearch" type="text" placeholder="Rechercher une question..." oninput="renderExplorerFeed()" class="input-dark w-full pl-10 text-xs">
+      </div>
+
+      <div id="explorerFilterBar" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="explorerFeed" class="flex flex-col gap-5 pb-4"></div>
+    </section>
+
+    <!-- ==================== ONGLET 3 : JEUX ==================== -->
+    <section id="tabJeux" class="hidden flex-1 flex-col justify-center gap-5">
+      <div class="pt-1">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-coral">Pass &amp; Play</p>
+        <h2 class="text-[28px] font-extrabold text-txt mt-0.5 leading-tight">Jeux <span class="text-coral">à deux</span></h2>
+        <p class="text-xs text-muted mt-1">Choisissez un mode : l'intensité et la réinitialisation se règlent avant de démarrer.</p>
+      </div>
+
+      <div class="flex flex-col gap-3.5 mt-1 items-center w-full">
+        <div onclick="openLaunchModal('couple')" class="surface-card w-full max-w-[400px] mx-auto p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(244,63,94,0.14); color: #F43F5E; border: 1px solid rgba(244,63,94,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Questions Couple</h3>
+              <span id="tagCouple" class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-secondary text-muted">0 / 0</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Complicité, quotidien, test du miroir, sans filtre et défis à deux.</p>
+          </div>
+        </div>
+
+        <div onclick="openLaunchModal('prefere')" class="surface-card w-full max-w-[400px] mx-auto p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(253,164,175,0.14); color: #FDA4AF; border: 1px solid rgba(253,164,175,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Tu Préfères</h3>
+              <span id="tagPrefere" class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-secondary text-muted">0 / 0</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Dilemmes impossibles, scénarios drôles, romantiques et sensuels.</p>
+          </div>
+        </div>
+
+        <div onclick="openLaunchModal('roulette')" class="surface-card w-full max-w-[400px] mx-auto p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(244,63,94,0.14); color: #F43F5E; border: 1px solid rgba(244,63,94,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/><path d="m5.6 5.6 12.8 12.8"/><path d="m18.4 5.6-12.8 12.8"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">La Roulette de la Vérité</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#FDA4AF;">10s</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">10s pour réfléchir, puis tirage : secret gardé, un seul parle ou révélation.</p>
+          </div>
+        </div>
+
+        <div onclick="openLaunchModal('bluff')" class="surface-card w-full max-w-[400px] mx-auto p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(253,164,175,0.14); color: #FDA4AF; border: 1px solid rgba(253,164,175,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v3a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6z"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Le Bluff de l'Intime</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#FDA4AF;">30s</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">1 vérité, 2 mensonges crédibles et 30s d'interrogatoire pour démasquer.</p>
+          </div>
+        </div>
+
+        <div onclick="openLaunchModal('miroir')" class="surface-card w-full max-w-[400px] mx-auto p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(244,63,94,0.14); color: #F43F5E; border: 1px solid rgba(244,63,94,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M10 12h4"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Le Miroir Inversé</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-secondary text-muted">Gratter</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Note un mot-clé secret, passe le téléphone et gratte l'écran pour vérifier.</p>
+          </div>
+        </div>
+
+        <div onclick="openLaunchModal('contrat')" class="surface-card w-full max-w-[400px] mx-auto p-4 flex items-center gap-4 cursor-pointer transition">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(253,164,175,0.14); color: #FDA4AF; border: 1px solid rgba(253,164,175,0.24);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15.5px] font-bold text-txt">Le Contrat ou le Gage</h3>
+              <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(244,63,94,0.16);color:#FDA4AF;">J-7</span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Scelle un défi 7 jours ou déclenche un gage immédiat (2 jokers de relance).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 4 : CATÉGORIES (Réinitialisation ici) ==================== -->
+    <section id="tabCategories" class="hidden flex-col gap-5">
+      <div class="pt-1 flex items-end justify-between gap-3">
+        <div>
+          <h2 class="text-[28px] font-extrabold text-txt leading-tight">Catégories</h2>
+          <p class="text-xs text-muted mt-1">Explorez chaque thème ou réinitialisez la progression.</p>
+        </div>
+        <button onclick="resetAllProgressFromCategories()" class="icon-circle-btn shrink-0" aria-label="Réinitialiser" title="Réinitialiser">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+
+      <div id="categoriesGrid" class="grid grid-cols-2 gap-3.5 pb-2"></div>
+
+      <div class="grid grid-cols-2 gap-3.5">
+        <button onclick="openLaunchModal('favoris')" class="surface-card p-4 text-left flex items-center gap-3 transition">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(244,63,94,0.18); color: #FDA4AF;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-bold text-txt">Favoris</div>
+            <div id="catFavCount" class="text-[11px] text-coral-light font-semibold">0 cartes</div>
+          </div>
+        </button>
+        <button onclick="openContratsModal()" class="surface-card p-4 text-left flex items-center gap-3 transition">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-secondary text-coral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-bold text-txt">Contrats</div>
+            <div id="catContractCount" class="text-[11px] text-muted font-semibold">0 actifs</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN IMMERSIF : QUESTION ==================== -->
+    <section id="tabQuestion" class="hidden flex-1 flex-col justify-between gap-5">
+      <div class="flex items-center gap-3 pt-1">
+        <button onclick="exitQuestionView()" class="icon-circle-btn shrink-0" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="flex-1 flex flex-col items-center gap-1.5">
+          <span id="counter" class="text-xs font-bold text-txt tabular-nums">1 / 300</span>
+          <div class="w-full h-1 rounded-full bg-secondary overflow-hidden">
+            <div id="progressFill" class="h-full rounded-full transition-all duration-300" style="width: 1%; background: linear-gradient(90deg, #F43F5E, #FDA4AF);"></div>
+          </div>
+        </div>
+        <button id="favBtn" onclick="toggleFav()" class="icon-circle-btn shrink-0" aria-label="Favori">
+          <svg id="favSvg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+
+      <div id="card" class="relative flex-1 flex flex-col items-center justify-center text-center px-5 py-10 card-anim my-auto">
+        <div class="w-full max-w-[360px] mx-auto flex flex-col items-center justify-center">
+          <svg class="mb-6" width="84" height="74" viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="hGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="42" cy="36" r="34" fill="url(#hGlow)"/>
+            <path d="M42 64C42 64 12 45 12 24C12 14.5 19.2 7 28 7C33.6 7 38.6 9.9 42 14.4C45.4 9.9 50.4 7 56 7C64.8 7 72 14.5 72 24C72 45 42 64 42 64Z" stroke="#F43F5E" stroke-opacity="0.65" stroke-width="1.8"/>
+            <path d="M42 56C42 56 20 41.5 20 25.5C20 18.8 25 13.5 31.2 13.5C35.2 13.5 38.8 15.6 42 19C45.2 15.6 48.8 13.5 52.8 13.5C59 13.5 64 18.8 64 25.5C64 41.5 42 56 42 56Z" stroke="#FDA4AF" stroke-opacity="0.22" stroke-width="1"/>
+          </svg>
+
+          <span id="badgeText" class="text-[10.5px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5" style="background: rgba(244,63,94,0.14); color: #FDA4AF;">COMPLICITÉ</span>
+          <p id="questionText" class="text-[25px] font-bold leading-snug text-txt tracking-tight">...</p>
+          <p id="fallbackNote" class="text-[11px] text-coral-light min-h-[16px] mt-4"></p>
+          <p id="turnHint" class="text-xs text-muted mt-1">Tour 1 • Passez le téléphone</p>
+          <p class="text-[10.5px] text-muted/70 mt-2">← Glisser pour changer de carte →</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 pb-2">
+        <button id="prevBtn" onclick="prevCard()" class="icon-circle-btn shrink-0" style="width:52px;height:52px;" disabled aria-label="Précédent">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <button id="nextBtn" onclick="drawCard()" class="btn-coral flex-1 h-[54px] text-[15px] flex items-center justify-center gap-2 max-w-[260px]">
+          Question suivante
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : ROULETTE ==================== -->
+    <section id="rouletteScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div class="flex items-center justify-between pt-1">
+        <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Roulette Vérité</span>
+        <span id="rCounter" class="text-xs font-semibold text-muted">Tour 1</span>
+      </div>
+
+      <div class="hero-card p-6 flex-1 min-h-[340px] flex flex-col items-center justify-between text-center gap-4">
+        <div class="w-full flex items-center justify-between">
+          <span id="rBadgeText" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-secondary text-muted">ROULETTE</span>
+          <span id="rLvlBadge" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background: rgba(244,63,94,0.16); color: #FDA4AF;">DOUX</span>
+        </div>
+
+        <p id="rQuestionText" class="text-[20px] font-bold leading-snug text-txt max-w-[340px] mx-auto">...</p>
+
+        <div id="rTimerArea" class="w-full max-w-[320px] mx-auto flex flex-col items-center gap-2">
+          <div id="rTimerNum" class="text-4xl font-extrabold text-coral tabular-nums">10</div>
+          <div class="w-full h-1.5 rounded-full bg-secondary overflow-hidden">
+            <div id="rTimerBar" class="h-full rounded-full" style="width:100%; background: linear-gradient(90deg, #F43F5E, #FDA4AF);"></div>
+          </div>
+          <p class="text-[11px] text-muted">Temps de réflexion avant le tirage</p>
+        </div>
+
+        <div id="rWheelArea" class="hidden w-full max-w-[320px] mx-auto flex flex-col items-center gap-2 py-2">
+          <div id="rResult" class="text-2xl font-extrabold text-coral-light">...</div>
+          <p id="rSub" class="text-xs text-muted leading-relaxed">...</p>
+        </div>
+
+        <p id="rProbs" class="text-[11px] text-muted font-medium">Secret 60% • Un seul 25% • Révélation 15%</p>
+      </div>
+
+      <button id="rActionBtn" onclick="rHandleAction()" class="btn-coral w-full h-14 text-[15px]">Lancer la roulette</button>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : BLUFF ==================== -->
+    <section id="bluffScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between pt-1 mb-3">
+          <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Bluff Intime</span>
+          <span id="bRound" class="text-xs font-semibold text-muted">Manche 1</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="surface-card px-3.5 py-2.5 flex items-center justify-between">
+            <span id="bScoreNameA" class="text-xs font-bold text-muted truncate">Joueur A</span>
+            <span id="bScoreA" class="text-base font-extrabold text-coral tabular-nums">0</span>
+          </div>
+          <div class="surface-card px-3.5 py-2.5 flex items-center justify-between">
+            <span id="bScoreNameB" class="text-xs font-bold text-muted truncate">Joueur B</span>
+            <span id="bScoreB" class="text-base font-extrabold text-coral-light tabular-nums">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card p-6 flex-1 min-h-[320px] flex flex-col items-center justify-center text-center gap-4">
+        <div id="bPhaseHandoff" class="w-full max-w-[340px] mx-auto flex flex-col items-center gap-3">
+          <h3 id="bHandoffTitle" class="text-xl font-extrabold text-txt">Passe le téléphone</h3>
+          <p id="bHandoffSub" class="text-xs text-muted leading-relaxed">...</p>
+        </div>
+
+        <div id="bPhaseQuestion" class="hidden w-full max-w-[340px] mx-auto flex flex-col items-center gap-4">
+          <div class="w-full flex items-center justify-between">
+            <span id="bBadgeText" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-secondary text-muted">BLUFF</span>
+            <span id="bLvlBadge" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background: rgba(244,63,94,0.16); color: #FDA4AF;">DOUX</span>
+          </div>
+          <p id="bQuestionText" class="text-[20px] font-bold leading-snug text-txt">...</p>
+          <p class="text-xs text-muted">Prépare 1 vérité et 2 mensonges crédibles dans ta tête.</p>
+        </div>
+
+        <div id="bPhaseTimer" class="hidden w-full max-w-[340px] mx-auto flex flex-col items-center gap-3">
+          <div id="bTimerNum" class="text-5xl font-extrabold text-coral tabular-nums">30</div>
+          <div class="w-full h-1.5 rounded-full bg-secondary overflow-hidden">
+            <div id="bTimerBar" class="h-full rounded-full" style="width:100%; background: linear-gradient(90deg, #F43F5E, #FDA4AF);"></div>
+          </div>
+          <h3 id="bTimerTitle" class="text-base font-extrabold text-txt mt-1">...</h3>
+          <p id="bTimerSub" class="text-xs text-muted leading-relaxed">...</p>
+        </div>
+
+        <div id="bPhaseVerdict" class="hidden w-full max-w-[340px] mx-auto flex flex-col items-center gap-3">
+          <h3 class="text-lg font-extrabold text-txt">Verdict</h3>
+          <p id="bVerdictSub" class="text-xs text-muted leading-relaxed">...</p>
+          <div class="w-full flex flex-col gap-2.5 mt-2">
+            <button id="bBtnCaught" onclick="bResolve('B')" class="btn-coral w-full py-3.5 text-sm">Bluff démasqué</button>
+            <button id="bBtnFooled" onclick="bResolve('A')" class="btn-secondary w-full py-3.5 text-sm">Piégé !</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bControls">
+        <button id="bMainBtn" onclick="bNextPhase()" class="btn-coral w-full h-14 text-[15px]">Voir ma question</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : MIROIR INVERSÉ ==================== -->
+    <section id="miroirScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between pt-1 mb-3">
+          <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Miroir Inversé</span>
+          <span id="mRound" class="text-xs font-semibold text-muted">Manche 1</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="surface-card px-3.5 py-2.5 flex items-center justify-between">
+            <span id="mScoreNameA" class="text-xs font-bold text-muted truncate">Joueur A</span>
+            <span id="mScoreA" class="text-base font-extrabold text-coral tabular-nums">0</span>
+          </div>
+          <div class="surface-card px-3.5 py-2.5 flex items-center justify-between">
+            <span id="mScoreNameB" class="text-xs font-bold text-muted truncate">Joueur B</span>
+            <span id="mScoreB" class="text-base font-extrabold text-coral-light tabular-nums">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card p-6 flex-1 min-h-[320px] flex flex-col items-center justify-center text-center gap-4">
+        <div id="mPhaseWrite" class="w-full max-w-[340px] mx-auto flex flex-col items-center gap-4">
+          <div class="w-full flex items-center justify-between">
+            <span id="mBadgeText" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-secondary text-muted">MIROIR</span>
+            <span id="mLvlBadge" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background: rgba(244,63,94,0.16); color: #FDA4AF;">DOUX</span>
+          </div>
+          <p id="mQuestionText" class="text-[20px] font-bold leading-snug text-txt">...</p>
+          <p id="mWriteHint" class="text-xs text-coral-light font-semibold">...</p>
+          <input id="mSecretInput" type="text" maxlength="40" placeholder="Mot-clé secret..." class="input-dark w-full text-center font-semibold">
+        </div>
+
+        <div id="mPhaseScratch" class="hidden w-full max-w-[340px] mx-auto flex flex-col items-center gap-3">
+          <h3 id="mHandoffTitle" class="text-lg font-extrabold text-txt">Passe le téléphone</h3>
+          <p id="mScratchSub" class="text-xs text-muted leading-relaxed">Annonce ta prédiction puis gratte la zone ci-dessous.</p>
+          <div id="mScratchWrap" class="scratch-wrap">
+            <div id="mSecretReveal" class="absolute inset-0 flex items-center justify-center px-3 text-xl font-extrabold text-coral-light break-words">...</div>
+            <canvas id="mScratchCanvas" class="scratch-canvas"></canvas>
+          </div>
+          <div class="w-full flex flex-col gap-2 mt-2">
+            <button id="mBtnRight" onclick="mResolve(true)" class="btn-coral w-full py-3 text-sm">Prédiction juste (+1 pt)</button>
+            <button onclick="mResolve(false)" class="btn-secondary w-full py-3 text-sm">Raté</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mControls">
+        <button id="mMainBtn" onclick="mLockAnswer()" class="btn-coral w-full h-14 text-[15px]">Verrouiller ma réponse</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODE SPÉCIAL : CONTRAT OU GAGE ==================== -->
+    <section id="contratScreen" class="hidden flex-1 flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between pt-1 mb-3">
+          <button onclick="exitSpecial()" class="icon-circle-btn" aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-txt">Contrat ou Gage</span>
+          <button onclick="openContratsModal()" class="btn-secondary px-2.5 py-1.5 text-xs flex items-center gap-1">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span id="cCountBadge">0</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="surface-card px-3.5 py-2 flex items-center justify-between">
+            <span id="cJokerNameA" class="text-xs font-bold text-muted truncate">Joueur A</span>
+            <span id="cJokerValA" class="text-xs font-extrabold text-coral">×2 Jokers</span>
+          </div>
+          <div class="surface-card px-3.5 py-2 flex items-center justify-between">
+            <span id="cJokerNameB" class="text-xs font-bold text-muted truncate">Joueur B</span>
+            <span id="cJokerValB" class="text-xs font-extrabold text-coral-light">×2 Jokers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card p-6 flex-1 min-h-[340px] flex flex-col items-center justify-center text-center gap-4">
+        <div id="cPhasePlay" class="w-full max-w-[340px] mx-auto flex flex-col items-center gap-4">
+          <div class="w-full flex items-center justify-between">
+            <span id="cBadgeText" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-secondary text-muted">CONTRAT</span>
+            <span id="cLvlBadge" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background: rgba(244,63,94,0.16); color: #FDA4AF;">DOUX</span>
+          </div>
+          <span id="cTurnOwner" class="text-xs font-bold text-coral-light">Tour de Joueur A</span>
+          <p id="cQuestionText" class="text-[20px] font-bold leading-snug text-txt">...</p>
+          <p class="text-xs text-muted">Une fois la réponse donnée à voix haute, le partenaire décide :</p>
+          <div class="w-full flex flex-col gap-2.5 mt-1">
+            <button onclick="cSealContract()" class="btn-coral w-full py-3.5 text-sm">Sceller le contrat (7 jours)</button>
+            <button onclick="cTriggerGage()" class="btn-secondary w-full py-3.5 text-sm">Refuser → Gage immédiat</button>
+          </div>
+        </div>
+
+        <div id="cPhaseGage" class="hidden w-full max-w-[340px] mx-auto flex flex-col items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-coral" style="background: rgba(244,63,94,0.15);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 id="cGageTargetTitle" class="text-lg font-extrabold text-txt">Gage immédiat !</h3>
+          <div id="cGageBigText" class="w-full rounded-2xl p-4 text-lg font-bold leading-snug text-coral-light border transition-opacity duration-150" style="background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.32);">...</div>
+          <button id="cJokerBtn" onclick="cUseJoker()" class="btn-secondary w-full py-3 text-xs font-bold text-coral-light border" style="border-color: rgba(244,63,94,0.35);">Utiliser un Joker — relancer le gage</button>
+          <p id="cGageSub" class="text-xs text-muted leading-relaxed">À exécuter tout de suite, ou utilise un Joker pour relancer le dé.</p>
+        </div>
+      </div>
+
+      <div id="cControls" class="hidden">
+        <button id="cMainBtn" onclick="cMainAction()" class="btn-coral w-full h-14 text-[15px]">Gage fait → Carte suivante</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tab-bar" aria-label="Navigation principale">
+    <button class="tab-item active" data-tab="accueil" onclick="switchTab('accueil')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button class="tab-item" data-tab="explorer" onclick="switchTab('explorer')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Explorer</span>
+    </button>
+    <button class="tab-item" data-tab="jeux" onclick="switchTab('jeux')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+      <span>Jeux</span>
+    </button>
+    <button class="tab-item" data-tab="categories" onclick="switchTab('categories')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>Catégories</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom-sheet : Pré-lancement & Réinitialisation du mode -->
+<div id="launchModal" class="hidden sheet-overlay" onclick="if(event.target===this)closeLaunchModal()">
+  <div class="sheet-panel flex flex-col gap-5">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1"></div>
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-coral">Nouvelle partie</p>
+        <h3 id="launchTitle" class="text-xl font-extrabold text-txt mt-0.5">Choisir l'intensité</h3>
+      </div>
+      <button onclick="closeLaunchModal()" class="icon-circle-btn w-8 h-8 text-xs" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button class="lvl-pill" data-lvl="doux" onclick="selectLaunchLevel('doux')">🌿 Doux</button>
+      <button class="lvl-pill" data-lvl="epice" onclick="selectLaunchLevel('epice')">🌶️ Épicé</button>
+      <button class="lvl-pill" data-lvl="hot" onclick="selectLaunchLevel('hot')">🔥 Hot</button>
+      <button class="lvl-pill" data-lvl="progressif" onclick="selectLaunchLevel('progressif')">📈 Progressif</button>
+    </div>
+    <p id="launchLvlDesc" class="text-xs text-muted leading-relaxed -mt-2">Complicité, émotions, souvenirs marquants et projection tendre.</p>
+
+    <div class="flex items-center gap-2.5">
+      <button onclick="resetPendingMode()" class="icon-circle-btn shrink-0" style="width:56px;height:56px;" aria-label="Réinitialiser" title="Réinitialiser">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button onclick="confirmLaunchGame()" class="btn-coral flex-1 h-14 text-[15px]">Lancer la partie</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Paramètres -->
+<div id="settingsModal" class="hidden sheet-overlay" onclick="if(event.target===this)closeSettingsModal()">
+  <div class="sheet-panel flex flex-col gap-4">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1"></div>
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-extrabold text-txt">Paramètres &amp; Profil</h3>
+      <button onclick="closeSettingsModal()" class="icon-circle-btn w-8 h-8 text-xs" aria-label="Fermer">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="text-[10.5px] font-bold uppercase tracking-wider text-muted pl-1 block mb-1.5">Joueur A</label>
+        <input id="nameA" type="text" maxlength="16" placeholder="Prénom A" oninput="saveNames()" class="input-dark w-full text-center font-semibold">
+      </div>
+      <div>
+        <label class="text-[10.5px] font-bold uppercase tracking-wider text-muted pl-1 block mb-1.5">Joueur B</label>
+        <input id="nameB" type="text" maxlength="16" placeholder="Prénom B" oninput="saveNames()" class="input-dark w-full text-center font-semibold">
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 pt-1">
+      <button onclick="closeSettingsModal(); openLaunchModal('favoris');" class="surface-card p-3.5 text-left flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(244,63,94,0.16); color: #FDA4AF;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-txt">Favoris</div>
+          <div id="setFavCount" class="text-[11px] text-coral-light font-semibold">0 cartes</div>
+        </div>
+      </button>
+      <button onclick="closeSettingsModal(); openContratsModal();" class="surface-card p-3.5 text-left flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-secondary text-coral">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-txt">Contrats</div>
+          <div id="setContractCount" class="text-[11px] text-muted font-semibold">0 actifs</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nos Contrats -->
+<div id="contratsModal" class="hidden sheet-overlay" onclick="if(event.target===this)closeContratsModal()">
+  <div class="sheet-panel max-h-[82dvh] flex flex-col gap-3">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1"></div>
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-txt">Nos Contrats (7 jours)</h3>
+      <button onclick="closeContratsModal()" class="btn-secondary px-3 py-1.5 text-xs">Fermer</button>
+    </div>
+    <div id="contratsList" class="overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs font-bold text-txt shadow-xl border" style="background: #16141A; border-color: rgba(244,63,94,0.45);"></div>
+
+<!-- ==================== BASE DE DONNÉES ==================== -->
+<textarea id="rawCouple" style="display:none">
+[Complicité | doux]
+Quel est le tout premier souvenir précis que tu gardes de moi ?
+À quel moment précis t'es-tu dit : « Ok, je tiens vraiment à lui/elle » ?
+Quel est notre meilleur fou rire ensemble jusqu'ici ?
+Quelle est ta photo ou vidéo préférée de nous deux ?
+Si notre couple était une chanson ou une playlist, quel morceau serait en numéro 1 ?
+Quel est le petit détail chez moi que tu as remarqué avant même qu'on sorte ensemble ?
+Quelle est la chose la plus gentille ou attentionnée que j'aie faite pour toi ?
+Qu'est-ce que tu préfères faire quand on n'a rien de prévu et qu'on traîne juste ensemble ?
+Qu'est-ce qui te rassure le plus quand tu es avec moi ?
+Quel endroit est devenu « notre » endroit ?
+[Complicité | epice]
+Quel surnom ou quelle blague privée résume le mieux notre couple ?
+Quel est le pire ou le plus drôle des moments gênants qu'on a vécus ensemble ?
+Quelle est la chose la plus spontanée qu'on ait faite ensemble ?
+Quelle expression ou quel mot as-tu commencé à dire à cause de moi ?
+Quel est le moment où tu as été le/la plus jaloux(se) sans le montrer ?
+[Complicité | hot]
+Quel est le moment où un simple regard de ma part t'a fait oublier tout ce qu'il y avait autour ?
+Quel détail sur moi (ma voix, mon parfum, ma façon de m'approcher) te trouble le plus ?
+Y a-t-il un endroit inattendu où tu as déjà eu envie qu'on s'embrasse ?
+Si je devais te faire craquer en moins de 30 secondes sans rien dire, que devrais-je faire ?
+Quel compliment murmuré à ton oreille te fait instantanément fondre ?
+[Quotidien | doux]
+Quelle est ma plus grande qualité selon toi ?
+Quand je suis stressé(e), qu'est-ce qui m'aide le plus ?
+Quelle est la chose qui me met de bonne humeur en moins de deux minutes ?
+De quoi es-tu le/la plus fier/fière dans ta vie en ce moment ?
+Comment préfères-tu qu'on règle un malentendu ou une petite dispute ?
+[Quotidien | epice]
+Quel est mon petit défaut que tu trouves quand même attachant ?
+Quelle est l'habitude chez moi que tu ne comprends pas du tout ?
+Qui de nous deux est le/la plus têtu(e) ?
+Qui met le plus de temps à se préparer avant de sortir ?
+Qui est le/la plus mauvais(e) perdant(e) aux jeux ?
+[Quotidien | hot]
+Quel look ou vêtement sur moi te fait immédiatement perdre ta concentration ?
+Quel geste tendre du quotidien te fait le plus d'effet ?
+Tu préfères un message suggestif en pleine journée ou dit à l'oreille en se retrouvant ?
+[Rêves & Défis | doux]
+Quel est le premier voyage ou week-end qu'on devrait faire ensemble ?
+Quelle activité nouvelle aimerais-tu qu'on teste cette année ?
+Comment imagines-tu notre été prochain idéal ?
+[Rêves & Défis | epice]
+Quelle est une chose que tu n'as jamais osé me demander ou me proposer ?
+Si on devait tout plaquer pendant un mois, quelle destination improbable tu choisirais ?
+[Rêves & Défis | hot]
+Si on avait toute une soirée sans aucune interruption, quelle ambiance tu imaginerais ?
+Quel rendez-vous qui commence sagement et finit beaucoup plus proches aimerais-tu vivre ?
+[Test du Miroir | doux]
+MIROIR : Quelle est la chanson que j'écoute en boucle en ce moment selon toi ?
+MIROIR : Selon toi, qu'est-ce que j'admire le plus chez toi ?
+MIROIR : Quel est mon film ou ma série « doudou » que je peux revoir 10 fois ?
+[Test du Miroir | epice]
+MIROIR : Quel est mon plus gros tic de langage ou geste inconscient ?
+MIROIR : Sur une échelle de 1 à 10, à combien penses-tu que je suis romantique ?
+[Test du Miroir | hot]
+MIROIR : Selon toi, quel petit geste chez toi me fait instantanément craquer ?
+MIROIR : Quelle zone de mon corps j'adore qu'on embrasse ou qu'on caresse ?
+[Sans Filtre | doux]
+Qu'est-ce qui te fait te sentir vraiment respecté(e) et écouté(e) avec moi ?
+De quoi as-tu le plus besoin dans notre relation en ce moment ?
+[Sans Filtre | epice]
+Y a-t-il un sujet dont tu n'as pas encore osé me parler ?
+Si tu pouvais changer une seule petite chose dans notre communication, ce serait quoi ?
+[Sans Filtre | hot]
+Qu'est-ce qui te fait te sentir le/la plus désiré(e) et en confiance quand on est proches ?
+Y a-t-il une envie que tu gardes pour toi par timidité ?
+[Capsules & Défis | doux]
+DÉFI : Regardez-vous dans les yeux pendant 30 secondes sans parler ni rire.
+CAPSULE : Enregistrez un mémo vocal de 30 secondes à réécouter dans 1 an.
+[Capsules & Défis | epice]
+DÉFI : Dessinez le portrait de l'autre en 60 secondes sans regarder.
+DÉFI : Imite la démarche ou une phrase typique de l'autre.
+[Capsules & Défis | hot]
+DÉFI : Chuchote lentement à l'oreille de l'autre une chose que tu adores chez lui/elle.
+DÉFI : Embrasse l'autre dans le cou ou sur la tempe pendant 10 secondes sans rien dire.
+</textarea>
+
+<textarea id="rawPrefere" style="display:none">
+[Couple & Amour | doux]
+Tu préfères revivre notre premier rendez-vous, ou faire un bond de 5 ans pour voir où on en est ?
+Tu préfères qu'on ne se voie que le week-end 48h non-stop, ou 1h tous les jours ?
+Tu préfères une longue lettre écrite à la main, ou une surprise organisée de A à Z ?
+Tu préfères une soirée sous la couette devant des films, ou une nuit à parler sous les étoiles ?
+[Couple & Amour | epice]
+Tu préfères connaître mes pensées à tout moment, ou que je connaisse toutes les tiennes ?
+Tu préfères qu'on ne communique que par mèmes pendant une semaine, ou uniquement par vocaux ?
+Tu préfères qu'on échange nos téléphones pendant 24h, ou qu'on fasse un road-trip sans carte ?
+[Couple & Amour | hot]
+Tu préfères une longue soirée lente à la bougie, ou un moment spontané et intense ?
+Tu préfères que je prenne l'initiative ce soir, ou que tu mènes la danse à ton rythme ?
+Tu préfères des baisers dans le cou, ou des caresses lentes dans le dos ?
+[Fun & Absurde | epice]
+Tu préfères devoir chanter tout ce que tu dis, ou danser à chaque fois que tu marches ?
+Tu préfères avoir un bouton « pause » dans la vraie vie, ou un bouton « retour rapide » ?
+[Fun & Absurde | hot]
+Tu préfères chuchoter un fantasme à voix basse dans un cinéma, ou envoyer une allusion osée par erreur ?
+Tu préfères un rendez-vous qui finit en fou rire incontrôlable, ou un baiser surprise en public ?
+[Vie & Lycée | epice]
+Tu préfères passer l'oral devant toute la classe, ou rendre un devoir de 10 pages ?
+Tu préfères avoir 20/20 dans une matière détestée, ou 14/20 dans ta matière préférée ?
+[Vie & Lycée | hot]
+Tu préfères échanger un regard complice en plein cours, ou recevoir un mot doux sous la table ?
+Tu préfères un bisou rapide dans un couloir vide, ou un long rendez-vous après les cours ?
+[Extrême | epice]
+Tu préfères ne plus jamais pouvoir mentir, ou ne plus jamais entendre de secrets ?
+Tu préfères vivre dans un chalet isolé 1 mois, ou faire le tour du monde en 10 jours ?
+[Extrême | hot]
+Tu préfères une passion intense d'un soir, ou une tension complice pendant tout un week-end ?
+Tu préfères avouer ton secret le plus intime, ou laisser l'autre deviner tes envies ?
+</textarea>
+
+<textarea id="rawRoulette" style="display:none">
+[Roulette | doux]
+Quel est le moment exact où tu as su que notre histoire était différente des autres ?
+Quelle est la chose que tu admires secrètement chez moi sans me la dire assez ?
+Quel souvenir de nous deux te fait encore sourire tout(e) seul(e) ?
+[Roulette | epice]
+Quel est ton plus gros aveu drôle ou gênant depuis qu'on est ensemble ?
+As-tu déjà fait semblant d'aimer quelque chose juste pour me faire plaisir ?
+Quelle est la pire excuse que tu m'aies donnée pour éviter une tâche ?
+[Roulette | hot]
+Quel est le dernier moment où tu as eu une pensée coquine à mon sujet ?
+Quelle est la chose la plus audacieuse que tu aimerais tenter avec moi ?
+Quelle est l'envie secrète que tu aurais envie de me chuchoter ce soir ?
+</textarea>
+
+<textarea id="rawBluff" style="display:none">
+[Bluff | doux]
+Cite 3 souvenirs d'enfance (1 vrai et 2 inventés) : lequel est réel ?
+Cite 3 destinations de rêve où partir avec moi (1 vraie, 2 inventées).
+Cite 3 petits bonheurs du quotidien que tu adores (1 vrai, 2 faux).
+[Bluff | epice]
+Cite 3 excuses que tu as déjà utilisées pour éviter une sortie (1 vraie, 2 inventées).
+Cite 3 habitudes bizarres que tu as quand tu es seul(e) (1 vraie, 2 inventées).
+Cite 3 achats totalement inutiles que tu as regrettés (1 vrai, 2 faux).
+[Bluff | hot]
+Cite 3 endroits inattendus où tu as eu envie qu'on s'embrasse (1 vrai, 2 inventés).
+Cite 3 détails chez moi qui te font craquer en silence (1 vrai, 2 faux).
+Cite 3 zones où un baiser te fait le plus d'effet (1 vraie, 2 fausses).
+</textarea>
+
+<textarea id="rawContrat" style="display:none">
+[Contrat | doux]
+Quelle sortie ou activité aimerais-tu qu'on fasse ensemble cette semaine ?
+Quel plat ou dessert aimerais-tu que je te prépare dans les 7 jours ?
+Quelle petite attention du quotidien te ferait le plus plaisir cette semaine ?
+[Contrat | epice]
+Quel défi drôle ou un peu fou aimerais-tu qu'on relève ensemble dans les 7 jours ?
+Quelle soirée à thème ou sortie imprévue aimerais-tu qu'on organise cette semaine ?
+Quel pari aimerais-tu qu'on fasse ensemble avant la fin de la semaine ?
+[Contrat | hot]
+Qu'est-ce qui te ferait craquer ce soir si j'en prenais l'initiative ?
+Quel massage ou moment de rapprochement précis aimerais-tu dans les 7 jours ?
+Quelle ambiance romantique ou sensuelle aimerais-tu qu'on crée rien que pour nous deux ?
+</textarea>
+
+<script>
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeJsonParse(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function safeIntParse(key, fallback) {
+  const n = parseInt(localStorage.getItem(key) ?? "", 10);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function expandBankToTarget(id, targetCount, modeType) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const rawLines = el.value.split("\n").map(l => l.trim()).filter(Boolean);
+  const headers = [];
+  const byHeader = {};
+  let activeH = null;
+  for (const l of rawLines) {
+    if (l.startsWith("[") && l.endsWith("]")) {
+      activeH = l;
+      if (!headers.includes(l)) { headers.push(l); byHeader[l] = []; }
+    } else if (activeH) {
+      if (!byHeader[activeH].includes(l)) byHeader[activeH].push(l);
+    }
+  }
+  const seen = new Set(Object.values(byHeader).flat().map(t => t.toLowerCase()));
+  const prefixes = [
+    "Honnêtement, ",
+    "Sans réfléchir : ",
+    "Entre nous, ",
+    "Pour ce soir, ",
+    "En toute franchise, ",
+    "Version duo : "
+  ];
+  const baseList = headers.flatMap(h => byHeader[h].map(text => ({ h, text })));
+  if (!baseList.length) return;
+  let total = baseList.length;
+  let guard = 0;
+  let pIdx = 0;
+  while (total < targetCount && guard < 5000) {
+    const item = baseList[guard % baseList.length];
+    const pref = prefixes[pIdx % prefixes.length];
+    let candidate = item.text;
+    if (candidate.startsWith("MIROIR : ")) {
+      candidate = "MIROIR : " + pref + candidate.slice(9).charAt(0).toLowerCase() + candidate.slice(10);
+    } else if (candidate.startsWith("DÉFI : ")) {
+      candidate = "DÉFI : " + pref + candidate.slice(7).charAt(0).toLowerCase() + candidate.slice(8);
+    } else if (candidate.startsWith("CAPSULE : ")) {
+      candidate = "CAPSULE : " + pref + candidate.slice(10).charAt(0).toLowerCase() + candidate.slice(11);
+    } else if (modeType === "prefere" && !candidate.toLowerCase().startsWith("tu préfères")) {
+      candidate = "Tu préfères : " + candidate;
+    } else if (modeType === "bluff" && !candidate.toLowerCase().startsWith("cite 3")) {
+      candidate = "Cite 3 idées (1 vraie, 2 fausses) : " + candidate;
+    } else {
+      candidate = pref + candidate.charAt(0).toLowerCase() + candidate.slice(1);
+    }
+    const key = candidate.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      byHeader[item.h].push(candidate);
+      total++;
+    }
+    guard++;
+    if (guard % Math.max(1, baseList.length) === 0) pIdx++;
+  }
+  const out = [];
+  for (const h of headers) {
+    out.push(h);
+    out.push(...byHeader[h]);
+  }
+  el.value = out.join("\n");
+}
+
+expandBankToTarget("rawCouple", 300, "couple");
+expandBankToTarget("rawPrefere", 300, "prefere");
+expandBankToTarget("rawRoulette", 300, "roulette");
+expandBankToTarget("rawBluff", 300, "bluff");
+expandBankToTarget("rawContrat", 300, "contrat");
+
+const LEVEL_META = {
+  doux: { label: "Doux", desc: "Complicité, émotions, souvenirs marquants et projection tendre." },
+  epice: { label: "Épicé", desc: "Anecdotes drôles, petits défauts inavoués, dilemmes décalés et défis légers." },
+  hot: { label: "Hot", desc: "Sensuel, suggestif et élégant : désir, fantasmes et préférences intimes." },
+  progressif: { label: "Progressif", desc: "Commence en Doux, passe en Épicé au tour 5, puis en Hot au tour 10." }
+};
+
+const CAT_META = {
+  "Complicité": {
+    tagline: "Renforcez votre lien",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(244,63,94,0.22) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Quotidien": {
+    tagline: "Apprenez-en plus",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(253,164,175,0.16) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Rêves & Défis": {
+    tagline: "Rêvez ensemble",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(244,63,94,0.18) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Test du Miroir": {
+    tagline: "Devinez l'autre",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M10 12h4"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(253,164,175,0.18) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Sans Filtre": {
+    tagline: "Parler vrai",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(244,63,94,0.2) 0%, rgba(27,30,37,0.96) 72%)"
+  },
+  "Capsules & Défis": {
+    tagline: "Surprises & rires",
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDA4AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
+    grad: "linear-gradient(145deg, rgba(253,164,175,0.2) 0%, rgba(27,30,37,0.96) 72%)"
+  }
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2300);
+}
+
+function parseCards(rawId, prefix, modeName) {
+  const el = document.getElementById(rawId);
+  if (!el) return [];
+  const lines = el.value.split("\n");
+  const out = [];
+  let curCat = "Général";
+  let curLvl = "doux";
+  lines.forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (t.startsWith("[") && t.endsWith("]")) {
+      const parts = t.slice(1, -1).split("|").map(s => s.trim());
+      curCat = parts[0] || "Général";
+      curLvl = (parts[1] || "doux").toLowerCase();
+      if (!["doux", "epice", "hot"].includes(curLvl)) curLvl = "doux";
+    } else {
+      out.push({ id: prefix + (out.length + 1), num: out.length + 1, mode: modeName, cat: curCat, level: curLvl, text: t });
+    }
+  });
+  return out;
+}
+
+const LIST_C = parseCards("rawCouple", "C", "couple");
+const LIST_P = parseCards("rawPrefere", "P", "prefere");
+const LIST_R = parseCards("rawRoulette", "R", "roulette");
+const LIST_B = parseCards("rawBluff", "B", "bluff");
+const LIST_CT = parseCards("rawContrat", "CT", "contrat");
+const ALL_Q = LIST_C.concat(LIST_P);
+
+const savedLvl = localStorage.getItem("en_lvl");
+let selectedLevel = LEVEL_META[savedLvl] ? savedLvl : "doux";
+let mode = "couple";
+let lastTab = "accueil";
+let turnCount = 0;
+let cur = null;
+let playerA = (localStorage.getItem("en_pA") || "").trim() || "Joueur A";
+let playerB = (localStorage.getItem("en_pB") || "").trim() || "Joueur B";
+
+const cDrawnRaw = safeJsonParse("en_c_dr", []);
+const cHistRaw = safeJsonParse("en_c_hi", []);
+const pDrawnRaw = safeJsonParse("en_p_dr", []);
+const pHistRaw = safeJsonParse("en_p_hi", []);
+const favsRaw = safeJsonParse("en_favs", []);
+
+let st = {
+  couple: {
+    sel: localStorage.getItem("en_c_sel") || "Toutes",
+    drawn: new Set(Array.isArray(cDrawnRaw) ? cDrawnRaw : []),
+    hist: Array.isArray(cHistRaw) ? cHistRaw : [],
+    idx: safeIntParse("en_c_ix", -1)
+  },
+  prefere: {
+    sel: localStorage.getItem("en_p_sel") || "Toutes",
+    drawn: new Set(Array.isArray(pDrawnRaw) ? pDrawnRaw : []),
+    hist: Array.isArray(pHistRaw) ? pHistRaw : [],
+    idx: safeIntParse("en_p_ix", -1)
+  },
+  favoris: { sel: "Toutes", drawn: new Set(), hist: [], idx: -1 }
+};
+let favs = new Set(Array.isArray(favsRaw) ? favsRaw : []);
+
+let rTimerId = null, rSpinId = null, bTimerId = null;
+let cardAnimTimer = null;
+
+function highlightLastPhrase(text) {
+  const clean = String(text ?? "").trim();
+  const qMark = clean.endsWith("?") ? " ?" : "";
+  const body = qMark ? clean.slice(0, -1).trim() : clean;
+  const words = body.split(" ");
+  if (words.length < 4) return escapeHtml(text);
+  const tail = escapeHtml(words.slice(-2).join(" "));
+  const head = escapeHtml(words.slice(0, -2).join(" "));
+  return `${head} <span class="text-coral">${tail}</span>${qMark}`;
+}
+
+function hideAllViews() {
+  ["tabAccueil", "tabExplorer", "tabJeux", "tabQuestion", "tabCategories", "rouletteScreen", "bluffScreen", "miroirScreen", "contratScreen"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  });
+}
+
+function stopTimers() {
+  if (rTimerId) { clearInterval(rTimerId); rTimerId = null; }
+  if (rSpinId) { clearInterval(rSpinId); rSpinId = null; }
+  if (bTimerId) { clearInterval(bTimerId); bTimerId = null; }
+  if (cardAnimTimer) { clearTimeout(cardAnimTimer); cardAnimTimer = null; }
+}
+
+function switchTab(tab) {
+  stopTimers();
+  hideAllViews();
+  const activeNav = tab === "question" ? lastTab : tab;
+  if (tab !== "question") lastTab = tab;
+  document.querySelectorAll(".tab-item").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeNav));
+  if (tab === "accueil") {
+    document.getElementById("tabAccueil").classList.remove("hidden");
+    updateCounts();
+  } else if (tab === "explorer") {
+    document.getElementById("tabExplorer").classList.remove("hidden");
+    renderExplorerFilters();
+    renderExplorerFeed();
+  } else if (tab === "jeux") {
+    document.getElementById("tabJeux").classList.remove("hidden");
+    updateCounts();
+  } else if (tab === "categories") {
+    document.getElementById("tabCategories").classList.remove("hidden");
+    renderCategoriesTab();
+    updateCounts();
+  } else if (tab === "question") {
+    document.getElementById("tabQuestion").classList.remove("hidden");
+  }
+}
+
+function exitQuestionView() { switchTab(lastTab || "accueil"); }
+function exitSpecial() { switchTab("jeux"); }
+
+function initNames() {
+  const valA = playerA === "Joueur A" ? "" : playerA;
+  const valB = playerB === "Joueur B" ? "" : playerB;
+  document.getElementById("nameA").value = valA;
+  document.getElementById("nameB").value = valB;
+  const hA = document.getElementById("homeNameA");
+  const hB = document.getElementById("homeNameB");
+  if (hA) hA.value = valA;
+  if (hB) hB.value = valB;
+}
+function saveNames() {
+  playerA = document.getElementById("nameA").value.trim() || "Joueur A";
+  playerB = document.getElementById("nameB").value.trim() || "Joueur B";
+  localStorage.setItem("en_pA", playerA);
+  localStorage.setItem("en_pB", playerB);
+  const hA = document.getElementById("homeNameA");
+  const hB = document.getElementById("homeNameB");
+  if (hA) hA.value = playerA === "Joueur A" ? "" : playerA;
+  if (hB) hB.value = playerB === "Joueur B" ? "" : playerB;
+}
+function saveNamesFromHome() {
+  const hA = document.getElementById("homeNameA");
+  const hB = document.getElementById("homeNameB");
+  playerA = (hA ? hA.value.trim() : "") || "Joueur A";
+  playerB = (hB ? hB.value.trim() : "") || "Joueur B";
+  localStorage.setItem("en_pA", playerA);
+  localStorage.setItem("en_pB", playerB);
+  document.getElementById("nameA").value = playerA === "Joueur A" ? "" : playerA;
+  document.getElementById("nameB").value = playerB === "Joueur B" ? "" : playerB;
+}
+function openSettingsModal() { updateCounts(); document.getElementById("settingsModal").classList.remove("hidden"); }
+function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
+
+function getEffectiveLevel(t) {
+  if (selectedLevel !== "progressif") return selectedLevel;
+  const n = typeof t === "number" ? t : Math.max(1, turnCount);
+  if (n >= 10) return "hot";
+  if (n >= 5) return "epice";
+  return "doux";
+}
+
+function setLevel(lvl) {
+  if (!LEVEL_META[lvl]) return;
+  selectedLevel = lvl;
+  localStorage.setItem("en_lvl", lvl);
+  document.querySelectorAll(".lvl-pill").forEach(b => b.classList.toggle("active", b.dataset.lvl === lvl));
+  document.getElementById("launchLvlDesc").textContent = LEVEL_META[lvl].desc;
+}
+
+let pendingLaunch = null;
+function openLaunchModal(target, category = null) {
+  if (target === "favoris" && !favs.size) {
+    showToast("Ajoute d'abord des questions en favoris !");
+    return;
+  }
+  pendingLaunch = { target, category };
+  const titles = {
+    couple: "Questions Couple",
+    prefere: "Tu Préfères",
+    roulette: "La Roulette de la Vérité",
+    bluff: "Le Bluff de l'Intime",
+    miroir: "Le Miroir Inversé",
+    contrat: "Le Contrat ou le Gage",
+    favoris: "Nos Favoris"
+  };
+  document.getElementById("launchTitle").textContent = category ? category : (titles[target] || "Choisir l'intensité");
+  setLevel(selectedLevel);
+  document.getElementById("launchModal").classList.remove("hidden");
+}
+function closeLaunchModal() { document.getElementById("launchModal").classList.add("hidden"); }
+function selectLaunchLevel(lvl) { setLevel(lvl); }
+
+function resetPendingMode() {
+  if (!pendingLaunch) return;
+  const { target } = pendingLaunch;
+  if (target === "couple" || target === "prefere") {
+    st[target].drawn.clear();
+    st[target].hist = [];
+    st[target].idx = -1;
+    saveAll();
+  } else if (target === "roulette") {
+    rDrawn.clear();
+  } else if (target === "bluff") {
+    bDrawn.clear(); bScoreA = 0; bScoreB = 0;
+  } else if (target === "miroir") {
+    mDrawn.clear(); mScoreA = 0; mScoreB = 0;
+  } else if (target === "contrat") {
+    cDrawn.clear(); cJokers = { A: 2, B: 2 };
+  }
+  turnCount = 0;
+  showToast("Progression du mode réinitialisée !");
+}
+
+function resetAllProgressFromCategories() {
+  st.couple.drawn.clear(); st.couple.hist = []; st.couple.idx = -1;
+  st.prefere.drawn.clear(); st.prefere.hist = []; st.prefere.idx = -1;
+  rDrawn.clear(); bDrawn.clear(); mDrawn.clear(); cDrawn.clear();
+  cJokers = { A: 2, B: 2 };
+  turnCount = 0;
+  saveAll();
+  showToast("Toutes les progressions ont été réinitialisées !");
+}
+
+function confirmLaunchGame() {
+  if (!pendingLaunch) return;
+  const { target, category } = pendingLaunch;
+  closeLaunchModal();
+  if (target === "roulette") openRoulette();
+  else if (target === "bluff") openBluff();
+  else if (target === "miroir") openMiroir();
+  else if (target === "contrat") openContrat();
+  else {
+    mode = target;
+    getCurSt().sel = category || "Toutes";
+    turnCount = 0;
+    openMode(target, false);
+  }
+}
+
+let qodCard = null;
+function renderQod() {
+  if (!LIST_C.length) return;
+  const daySeed = new Date().getDate() + new Date().getMonth() * 31;
+  qodCard = LIST_C[daySeed % LIST_C.length];
+  document.getElementById("qodText").innerHTML = highlightLastPhrase(qodCard.text);
+  document.getElementById("qodCat").textContent = qodCard.cat;
+}
+function launchQod() {
+  if (!qodCard) return;
+  mode = "couple";
+  turnCount = Math.max(1, turnCount);
+  switchTab("question");
+  showCard(qodCard, false, "");
+}
+function renderHomeCatPreview() {
+  const wrap = document.getElementById("homeCatPreview");
+  wrap.innerHTML = "";
+  ["Complicité", "Quotidien", "Rêves & Défis"].forEach(cat => {
+    const m = CAT_META[cat];
+    const btn = document.createElement("button");
+    btn.className = "surface-card p-3.5 flex flex-col justify-between items-start text-left min-h-[118px] transition";
+    btn.style.background = m.grad;
+    btn.innerHTML = `
+      <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: rgba(17,19,24,0.55);">${m.icon}</div>
+      <div class="w-full flex items-end justify-between gap-1 mt-3">
+        <span class="text-[12px] font-bold text-txt leading-tight">${escapeHtml(cat)}</span>
+      </div>
+    `;
+    btn.onclick = () => openLaunchModal("couple", cat);
+    wrap.appendChild(btn);
+  });
+}
+
+let explorerCat = "Toutes";
+let explorerList = ALL_Q.slice();
+
+function toggleExplorerSearch() {
+  const w = document.getElementById("explorerSearchWrap");
+  w.classList.toggle("hidden");
+  if (!w.classList.contains("hidden")) document.getElementById("explorerSearch").focus();
+}
+function shuffleExplorer() {
+  explorerList = ALL_Q.slice().sort(() => Math.random() - 0.5);
+  renderExplorerFeed();
+  showToast("Questions mélangées !");
+}
+function renderExplorerFilters() {
+  const bar = document.getElementById("explorerFilterBar");
+  bar.innerHTML = "";
+  const cats = ["Toutes", "Complicité", "Quotidien", "Rêves & Défis", "Test du Miroir", "Sans Filtre", "Couple & Amour"];
+  cats.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "quick-pill" + (c === explorerCat ? " active" : "");
+    btn.textContent = c;
+    btn.onclick = () => { explorerCat = c; renderExplorerFilters(); renderExplorerFeed(); };
+    bar.appendChild(btn);
+  });
+}
+
+function getCardIllustration(cat) {
+  const map = {
+    "Complicité": `<svg class="explorer-art" viewBox="0 0 130 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><radialGradient id="cbg1" cx="85%" cy="50%" r="75%"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.32"/><stop offset="100%" stop-color="#16141A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="130" height="120" fill="url(#cbg1)"/>
+      <g fill="#F43F5E" fill-opacity="0.24" stroke="#FDA4AF" stroke-opacity="0.22" stroke-width="1">
+        <circle cx="96" cy="54" r="10"/><circle cx="84" cy="64" r="9"/><circle cx="108" cy="64" r="9"/><circle cx="89" cy="78" r="9"/><circle cx="103" cy="78" r="9"/>
+      </g>
+      <circle cx="96" cy="68" r="5" fill="#FDA4AF" fill-opacity="0.5"/>
+    </svg>`,
+    "Quotidien": `<svg class="explorer-art" viewBox="0 0 130 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><radialGradient id="cbg2" cx="85%" cy="50%" r="75%"><stop offset="0%" stop-color="#F43F5E" stop-opacity="0.28"/><stop offset="100%" stop-color="#16141A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="130" height="120" fill="url(#cbg2)"/>
+      <rect x="66" y="48" width="48" height="34" rx="4" fill="#1E1822" stroke="#F43F5E" stroke-opacity="0.38" stroke-width="1.3" transform="rotate(-8 90 65)"/>
+      <path d="M65 44 L112 36 L114 45 L67 53 Z" fill="#F43F5E" fill-opacity="0.30"/>
+      <line x1="74" y1="43" x2="80" y2="51" stroke="#FDA4AF" stroke-opacity="0.45" stroke-width="2"/>
+      <line x1="90" y1="40" x2="96" y2="48" stroke="#FDA4AF" stroke-opacity="0.45" stroke-width="2"/>
+    </svg>`,
+    "Rêves & Défis": `<svg class="explorer-art" viewBox="0 0 130 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><radialGradient id="cbg3" cx="85%" cy="55%" r="75%"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.35"/><stop offset="100%" stop-color="#16141A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="130" height="120" fill="url(#cbg3)"/>
+      <path d="M55 78 L118 46 L102 68 L116 74 L92 74 L78 88 L74 74 Z" fill="#0C0B0F" stroke="#F43F5E" stroke-opacity="0.45" stroke-width="1.1"/>
+      <path d="M35 96 Q 80 78, 130 92" stroke="#FDA4AF" stroke-opacity="0.22" stroke-width="1.2" fill="none"/>
+    </svg>`,
+    "Test du Miroir": `<svg class="explorer-art" viewBox="0 0 130 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><radialGradient id="cbg4" cx="85%" cy="50%" r="75%"><stop offset="0%" stop-color="#F43F5E" stop-opacity="0.28"/><stop offset="100%" stop-color="#16141A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="130" height="120" fill="url(#cbg4)"/>
+      <ellipse cx="94" cy="60" rx="22" ry="30" fill="#1E1822" stroke="#F43F5E" stroke-opacity="0.42" stroke-width="1.4"/>
+      <line x1="82" y1="44" x2="104" y2="74" stroke="#FDA4AF" stroke-opacity="0.28" stroke-width="1.5"/>
+    </svg>`,
+    "Capsules & Défis": `<svg class="explorer-art" viewBox="0 0 130 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><radialGradient id="cbg5" cx="85%" cy="50%" r="75%"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.35"/><stop offset="100%" stop-color="#16141A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="130" height="120" fill="url(#cbg5)"/>
+      <rect x="70" y="54" width="42" height="34" rx="5" fill="#2A121C" stroke="#F43F5E" stroke-opacity="0.45" stroke-width="1.3"/>
+      <rect x="88" y="54" width="6" height="34" fill="#F43F5E" fill-opacity="0.5"/>
+      <path d="M91 54 C 82 38, 70 46, 86 54" stroke="#FDA4AF" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+      <path d="M91 54 C 100 38, 112 46, 96 54" stroke="#FDA4AF" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+    </svg>`
+  };
+  return map[cat] || `<svg class="explorer-art" viewBox="0 0 130 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><radialGradient id="cbgd" cx="85%" cy="50%" r="75%"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.30"/><stop offset="100%" stop-color="#16141A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="130" height="120" fill="url(#cbgd)"/>
+      <path d="M96 34 L102 52 L120 58 L102 64 L96 82 L90 64 L72 58 L90 52 Z" fill="none" stroke="#F43F5E" stroke-opacity="0.48" stroke-width="1.5"/>
+    </svg>`;
+}
+
+function renderExplorerFeed() {
+  const feed = document.getElementById("explorerFeed");
+  const qSearch = (document.getElementById("explorerSearch").value || "").trim().toLowerCase();
+  const filteredAll = explorerList.filter(q => {
+    const matchCat = explorerCat === "Toutes" || q.cat === explorerCat;
+    const matchTxt = !qSearch || q.text.toLowerCase().includes(qSearch) || q.cat.toLowerCase().includes(qSearch);
+    return matchCat && matchTxt;
+  });
+  const limit = window._explorerLimit || 100;
+  const filtered = filteredAll.slice(0, limit);
+
+  feed.innerHTML = "";
+  if (!filtered.length) {
+    feed.innerHTML = '<p class="text-xs text-muted text-center py-10">Aucune question trouvée.</p>';
+    return;
+  }
+  filtered.forEach(q => {
+    const isFav = favs.has(q.id);
+    const el = document.createElement("div");
+    el.className = "surface-card p-5 flex flex-col justify-between gap-4 cursor-pointer transition min-h-[132px]";
+    el.innerHTML = `
+      ${getCardIllustration(q.cat)}
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <span class="text-[10.5px] font-bold px-3 py-1 rounded-full bg-secondary/90 text-coral-light">${escapeHtml(q.cat)}</span>
+        <button class="w-8 h-8 rounded-full flex items-center justify-center bg-secondary/70" aria-label="Favori">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? "#F43F5E" : "none"}" stroke="${isFav ? "#F43F5E" : "#A1A1AA"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+      <p class="relative z-10 text-[15.5px] font-bold text-txt leading-relaxed pr-6">${escapeHtml(q.text)}</p>
+    `;
+    el.querySelector("button").onclick = (e) => {
+      e.stopPropagation();
+      if (favs.has(q.id)) { favs.delete(q.id); showToast("Retiré des favoris"); }
+      else { favs.add(q.id); showToast("Ajouté aux favoris"); }
+      saveAll();
+      renderExplorerFeed();
+    };
+    el.onclick = () => {
+      mode = q.mode;
+      turnCount = Math.max(1, turnCount);
+      switchTab("question");
+      showCard(q, false, "");
+    };
+    feed.appendChild(el);
+  });
+  if (filteredAll.length > filtered.length) {
+    const moreBtn = document.createElement("button");
+    moreBtn.className = "btn-secondary w-full py-3.5 text-xs font-bold mt-1";
+    moreBtn.textContent = `Charger plus (${filtered.length} / ${filteredAll.length})`;
+    moreBtn.onclick = () => {
+      window._explorerLimit = (window._explorerLimit || 100) + 100;
+      renderExplorerFeed();
+    };
+    feed.appendChild(moreBtn);
+  }
+}
+
+function renderCategoriesTab() {
+  const grid = document.getElementById("categoriesGrid");
+  grid.innerHTML = "";
+  Object.keys(CAT_META).forEach(cat => {
+    const meta = CAT_META[cat];
+    const btn = document.createElement("button");
+    btn.className = "surface-card p-4 min-h-[156px] flex flex-col justify-between text-left transition";
+    btn.style.background = meta.grad;
+    btn.innerHTML = `
+      ${getCardIllustration(cat)}
+      <div class="relative z-10 w-10 h-10 rounded-2xl flex items-center justify-center" style="background: rgba(17,19,24,0.58); border: 1px solid rgba(255,255,255,0.06);">
+        ${meta.icon}
+      </div>
+      <div class="relative z-10 flex items-end justify-between gap-2 mt-4">
+        <div>
+          <div class="text-[14.5px] font-extrabold text-txt leading-tight">${escapeHtml(cat)}</div>
+          <div class="text-[11px] text-muted mt-0.5 leading-snug">${escapeHtml(meta.tagline)}</div>
+        </div>
+        <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style="background: rgba(17,19,24,0.65); border: 1px solid rgba(244,63,94,0.28); color: #FDA4AF;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    `;
+    btn.onclick = () => openLaunchModal("couple", cat);
+    grid.appendChild(btn);
+  });
+}
+
+function saveAll() {
+  localStorage.setItem("en_c_sel", st.couple.sel);
+  localStorage.setItem("en_c_dr", JSON.stringify([...st.couple.drawn]));
+  localStorage.setItem("en_c_hi", JSON.stringify(st.couple.hist));
+  localStorage.setItem("en_c_ix", String(st.couple.idx));
+  localStorage.setItem("en_p_sel", st.prefere.sel);
+  localStorage.setItem("en_p_dr", JSON.stringify([...st.prefere.drawn]));
+  localStorage.setItem("en_p_hi", JSON.stringify(st.prefere.hist));
+  localStorage.setItem("en_p_ix", String(st.prefere.idx));
+  localStorage.setItem("en_favs", JSON.stringify([...favs]));
+  updateCounts();
+}
+
+function updateCounts() {
+  const tc = document.getElementById("tagCouple"); if (tc) tc.textContent = st.couple.drawn.size + " / " + LIST_C.length;
+  const tp = document.getElementById("tagPrefere"); if (tp) tp.textContent = st.prefere.drawn.size + " / " + LIST_P.length;
+  const favTxt = favs.size + " carte" + (favs.size > 1 ? "s" : "");
+  const cfc = document.getElementById("catFavCount"); if (cfc) cfc.textContent = favTxt;
+  const sfc = document.getElementById("setFavCount"); if (sfc) sfc.textContent = favTxt;
+  const activeContracts = cContracts.filter(c => !c.done).length;
+  const ctTxt = activeContracts + " actif" + (activeContracts > 1 ? "s" : "");
+  const ccc = document.getElementById("catContractCount"); if (ccc) ccc.textContent = ctTxt;
+  const scc = document.getElementById("setContractCount"); if (scc) scc.textContent = ctTxt;
+  document.getElementById("cCountBadge").textContent = activeContracts;
+}
+
+function getCurSt() { return mode === "couple" ? st.couple : mode === "prefere" ? st.prefere : st.favoris; }
+
+function getPoolWithFallback(targetLevel) {
+  if (mode === "favoris") {
+    const fp = ALL_Q.filter(q => favs.has(q.id));
+    return { pool: fp, note: fp.length ? "" : "Aucun favori" };
+  }
+  const base = mode === "couple" ? LIST_C : LIST_P;
+  const selCat = getCurSt().sel;
+  const catPool = selCat === "Toutes" ? base : base.filter(q => q.cat === selCat);
+  const lvl = targetLevel || getEffectiveLevel(turnCount);
+  const strictPool = catPool.filter(q => q.level === lvl);
+  const pool = strictPool.length ? strictPool : base.filter(q => q.level === lvl);
+  const note = strictPool.length ? "" : "Toutes catégories (" + (LEVEL_META[lvl]?.label || lvl) + ")";
+  return { pool: pool, note: note };
+}
+
+function openMode(m, forceDraw = false) {
+  if (m === "favoris" && !favs.size) {
+    showToast("Ajoute d'abord des questions en favoris !");
+    return;
+  }
+  mode = m;
+  switchTab("question");
+  if (!forceDraw) {
+    const cs = getCurSt();
+    if (m !== "favoris" && cs.hist.length > 0) {
+      const ix = cs.idx >= 0 && cs.idx < cs.hist.length ? cs.idx : cs.hist.length - 1;
+      cs.idx = ix;
+      const existing = ALL_Q.find(q => q.id === cs.hist[ix]);
+      const reqLvl = getEffectiveLevel(Math.max(1, turnCount));
+      if (existing && (selectedLevel === "progressif" || existing.level === reqLvl)) {
+        turnCount = Math.max(1, turnCount);
+        showCard(existing, false, "");
+        return;
+      }
+    }
+  }
+  drawCard();
+}
+
+function toggleFav() {
+  if (!cur) return;
+  if (favs.has(cur.id)) { favs.delete(cur.id); showToast("Retiré des favoris"); }
+  else { favs.add(cur.id); showToast("Ajouté aux favoris"); }
+  saveAll();
+  updateFavBtn();
+}
+
+function updateFavBtn() {
+  const svg = document.getElementById("favSvg");
+  const btn = document.getElementById("favBtn");
+  if (cur && favs.has(cur.id)) {
+    svg.setAttribute("fill", "#F43F5E");
+    svg.setAttribute("stroke", "#F43F5E");
+    btn.style.background = "rgba(244,63,94,0.18)";
+  } else {
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    btn.style.background = "rgba(255,255,255,0.06)";
+  }
+}
+
+function showCard(n, animate, fallbackNote) {
+  if (!n) return;
+  cur = n;
+  const cs = getCurSt();
+  const res = getPoolWithFallback(getEffectiveLevel(Math.max(1, turnCount)));
+  const dc = Math.max(1, Math.min(res.pool.length || 1, res.pool.filter(q => cs.drawn.has(q.id)).length));
+  const tc = res.pool.length || 1;
+  const card = document.getElementById("card");
+  const apply = () => {
+    document.getElementById("badgeText").textContent = n.cat;
+    document.getElementById("questionText").innerHTML = highlightLastPhrase(n.text);
+    document.getElementById("counter").textContent = dc + " / " + tc;
+    document.getElementById("progressFill").style.width = Math.min(100, (dc / tc * 100)) + "%";
+    document.getElementById("fallbackNote").textContent = fallbackNote || "";
+    document.getElementById("turnHint").textContent = "Tour " + Math.max(1, turnCount) + " • Passez le téléphone";
+    document.getElementById("prevBtn").disabled = cs.idx <= 0;
+    updateFavBtn();
+    saveAll();
+    card.classList.remove("fading");
+  };
+  if (cardAnimTimer) { clearTimeout(cardAnimTimer); cardAnimTimer = null; }
+  if (animate) {
+    card.classList.add("fading");
+    cardAnimTimer = setTimeout(apply, 160);
+  } else {
+    apply();
+  }
+}
+
+function prevCard() {
+  const cs = getCurSt();
+  if (cs.idx > 0) {
+    cs.idx--;
+    turnCount = Math.max(1, turnCount - 1);
+    const prev = ALL_Q.find(q => q.id === cs.hist[cs.idx]);
+    if (prev) showCard(prev, true, "");
+  }
+}
+
+function drawCard() {
+  const cs = getCurSt();
+  turnCount++;
+  const { pool, note } = getPoolWithFallback(getEffectiveLevel(turnCount));
+  if (!pool.length) return;
+  let av = pool.filter(q => !cs.drawn.has(q.id));
+  if (!av.length) { pool.forEach(q => cs.drawn.delete(q.id)); av = [...pool]; }
+  const targetLvl = getEffectiveLevel(turnCount);
+  const preferred = av.filter(q => q.level === targetLvl);
+  const pickFrom = preferred.length ? preferred : av;
+  const n = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  cs.drawn.add(n.id);
+  cs.hist.push(n.id);
+  cs.idx = cs.hist.length - 1;
+  showCard(n, true, note);
+}
+
+function pickSpecialQuestion(drawnSet, forTurn, kind) {
+  const targetLvl = getEffectiveLevel(forTurn);
+  let src = kind === "roulette" ? LIST_R : kind === "bluff" ? LIST_B : kind === "contrat" ? LIST_CT : LIST_C;
+  let pool = src.filter(q => q.level === targetLvl);
+  if (!pool.length) pool = src;
+  let av = pool.filter(q => !drawnSet.has(q.id));
+  if (!av.length) { pool.forEach(q => drawnSet.delete(q.id)); av = [...pool]; }
+  const q = av[Math.floor(Math.random() * av.length)];
+  drawnSet.add(q.id);
+  return q;
+}
+
+/* ==================== ROULETTE ==================== */
+let rTurn = 0, rDrawn = new Set(), rState = "timer";
+function openRoulette() { stopTimers(); hideAllViews(); document.getElementById("rouletteScreen").classList.remove("hidden"); rTurn = 0; rStartCard(); }
+function rStartCard() {
+  stopTimers(); rTurn++;
+  const q = pickSpecialQuestion(rDrawn, rTurn, "roulette");
+  const effLvl = (LEVEL_META[q.level] ? q.level : null) || getEffectiveLevel(rTurn);
+  document.getElementById("rCounter").textContent = "Tour " + rTurn;
+  document.getElementById("rBadgeText").textContent = q.cat;
+  document.getElementById("rLvlBadge").textContent = LEVEL_META[effLvl].label;
+  document.getElementById("rQuestionText").textContent = q.text;
+  const p = effLvl === "hot" ? { s: 45, o: 25, a: 30 } : { s: 60, o: 25, a: 15 };
+  document.getElementById("rProbs").textContent = `Secret ${p.s}% • Un seul ${p.o}% • Révélation ${p.a}%`;
+  document.getElementById("rTimerArea").classList.remove("hidden");
+  document.getElementById("rWheelArea").classList.add("hidden");
+  rState = "timer";
+  let left = 10;
+  document.getElementById("rTimerNum").textContent = left;
+  const bar = document.getElementById("rTimerBar");
+  bar.style.transition = "none"; bar.style.width = "100%"; void bar.offsetWidth; bar.style.transition = "width 1s linear";
+  document.getElementById("rActionBtn").textContent = "Passer le compte à rebours";
+  document.getElementById("rActionBtn").disabled = false;
+  rTimerId = setInterval(() => {
+    left--;
+    document.getElementById("rTimerNum").textContent = Math.max(0, left);
+    bar.style.width = Math.max(0, left * 10) + "%";
+    if (left <= 0) {
+      clearInterval(rTimerId); rTimerId = null; rState = "ready";
+      document.getElementById("rTimerArea").classList.add("hidden");
+      document.getElementById("rWheelArea").classList.remove("hidden");
+      document.getElementById("rActionBtn").textContent = "Lancer la roulette";
+    }
+  }, 1000);
+}
+function rHandleAction() {
+  if (rState === "timer") { clearInterval(rTimerId); rTimerId = null; rSpinWheel(); }
+  else if (rState === "ready") rSpinWheel();
+  else if (rState === "done") rStartCard();
+}
+function rSpinWheel() {
+  if (rState === "spinning") return;
+  rState = "spinning";
+  document.getElementById("rTimerArea").classList.add("hidden");
+  document.getElementById("rWheelArea").classList.remove("hidden");
+  const btn = document.getElementById("rActionBtn"); btn.disabled = true; btn.textContent = "Tirage en cours...";
+  const labels = ["Secret gardé", "Un seul parle", "Révélation totale"];
+  let ticks = 0;
+  rSpinId = setInterval(() => {
+    document.getElementById("rResult").textContent = labels[ticks % 3];
+    document.getElementById("rSub").textContent = "...";
+    ticks++;
+    if (ticks >= 14) {
+      clearInterval(rSpinId); rSpinId = null;
+      const roll = Math.random() * 100;
+      if (roll < 55) { document.getElementById("rResult").textContent = "Secret gardé"; document.getElementById("rSub").textContent = "Personne ne parle ! On passe à la carte suivante."; }
+      else if (roll < 80) { const who = Math.random() < 0.5 ? playerA : playerB; document.getElementById("rResult").textContent = "Un seul parle"; document.getElementById("rSub").textContent = who + " doit répondre à voix haute !"; }
+      else { document.getElementById("rResult").textContent = "Révélation totale"; document.getElementById("rSub").textContent = "Les deux joueurs doivent répondre honnêtement."; }
+      rState = "done"; btn.disabled = false; btn.textContent = "Carte suivante";
+    }
+  }, 85);
+}
+
+/* ==================== BLUFF ==================== */
+let bRound = 0, bScoreA = 0, bScoreB = 0, bActive = "A", bDrawn = new Set(), bPhase = "handoff";
+function openBluff() { stopTimers(); hideAllViews(); document.getElementById("bluffScreen").classList.remove("hidden"); bRound = 0; bScoreA = 0; bScoreB = 0; bActive = "A"; bUpdateScores(); bStartRound(false); }
+function bUpdateScores() { document.getElementById("bScoreNameA").textContent = playerA; document.getElementById("bScoreNameB").textContent = playerB; document.getElementById("bScoreA").textContent = bScoreA; document.getElementById("bScoreB").textContent = bScoreB; }
+function bShowPhase(p) {
+  bPhase = p;
+  ["bPhaseHandoff", "bPhaseQuestion", "bPhaseTimer", "bPhaseVerdict"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  const ctrl = document.getElementById("bControls"), btn = document.getElementById("bMainBtn");
+  if (p === "handoff") { document.getElementById("bPhaseHandoff").classList.remove("hidden"); ctrl.classList.remove("hidden"); btn.textContent = "Voir ma question"; }
+  else if (p === "question") { document.getElementById("bPhaseQuestion").classList.remove("hidden"); ctrl.classList.remove("hidden"); btn.textContent = "J'ai mes 3 propositions"; }
+  else if (p === "timer") { document.getElementById("bPhaseTimer").classList.remove("hidden"); ctrl.classList.remove("hidden"); btn.textContent = "Passer au verdict"; }
+  else { document.getElementById("bPhaseVerdict").classList.remove("hidden"); ctrl.classList.add("hidden"); }
+}
+function bStartRound(swap) {
+  stopTimers(); if (swap) bActive = bActive === "A" ? "B" : "A"; bRound++;
+  const act = bActive === "A" ? playerA : playerB, gue = bActive === "A" ? playerB : playerA;
+  const q = pickSpecialQuestion(bDrawn, bRound, "bluff");
+  document.getElementById("bRound").textContent = "Manche " + bRound;
+  document.getElementById("bHandoffTitle").textContent = "Passe le téléphone à " + act;
+  document.getElementById("bHandoffSub").textContent = gue + " ne doit pas regarder l'écran.";
+  document.getElementById("bBadgeText").textContent = q.cat;
+  document.getElementById("bLvlBadge").textContent = LEVEL_META[q.level || "doux"].label;
+  document.getElementById("bQuestionText").textContent = q.text;
+  document.getElementById("bTimerTitle").textContent = act + " énonce ses 3 propositions !";
+  document.getElementById("bTimerSub").textContent = gue + " l'interroge pour démêler le vrai du faux.";
+  document.getElementById("bVerdictSub").textContent = gue + " a-t-il trouvé la vraie réponse ?";
+  document.getElementById("bBtnCaught").textContent = "Bluff démasqué (+1 pt " + gue + ")";
+  document.getElementById("bBtnFooled").textContent = "Piégé ! (+1 pt " + act + ")";
+  bShowPhase("handoff");
+}
+function bNextPhase() {
+  if (bPhase === "handoff") bShowPhase("question");
+  else if (bPhase === "question") {
+    bShowPhase("timer");
+    let left = 30;
+    document.getElementById("bTimerNum").textContent = left;
+    const bar = document.getElementById("bTimerBar");
+    bar.style.transition = "none"; bar.style.width = "100%"; void bar.offsetWidth; bar.style.transition = "width 1s linear";
+    bTimerId = setInterval(() => {
+      left--;
+      document.getElementById("bTimerNum").textContent = Math.max(0, left);
+      bar.style.width = Math.max(0, (left / 30) * 100) + "%";
+      if (left <= 0) { clearInterval(bTimerId); bTimerId = null; bShowPhase("verdict"); }
+    }, 1000);
+  } else if (bPhase === "timer") { clearInterval(bTimerId); bTimerId = null; bShowPhase("verdict"); }
+}
+function bResolve(w) { if (w === "B") { if (bActive === "A") bScoreB++; else bScoreA++; } else { if (bActive === "A") bScoreA++; else bScoreB++; } bUpdateScores(); bStartRound(true); }
+
+/* ==================== MIROIR INVERSÉ ==================== */
+let mRound = 0, mScoreA = 0, mScoreB = 0, mActive = "A", mDrawn = new Set(), mSecretWord = "";
+let mScratchAbort = null;
+function openMiroir() { stopTimers(); hideAllViews(); document.getElementById("miroirScreen").classList.remove("hidden"); mRound = 0; mScoreA = 0; mScoreB = 0; mActive = "A"; mUpdateScores(); mStartRound(false); }
+function mUpdateScores() { document.getElementById("mScoreNameA").textContent = playerA; document.getElementById("mScoreNameB").textContent = playerB; document.getElementById("mScoreA").textContent = mScoreA; document.getElementById("mScoreB").textContent = mScoreB; }
+function mStartRound(swap) {
+  if (mScratchAbort) { mScratchAbort.abort(); mScratchAbort = null; }
+  if (swap) mActive = mActive === "A" ? "B" : "A"; mRound++;
+  const act = mActive === "A" ? playerA : playerB;
+  const q = pickSpecialQuestion(mDrawn, mRound, "miroir");
+  document.getElementById("mRound").textContent = "Manche " + mRound;
+  document.getElementById("mBadgeText").textContent = q.cat;
+  document.getElementById("mLvlBadge").textContent = LEVEL_META[q.level || "doux"].label;
+  document.getElementById("mQuestionText").textContent = q.text;
+  document.getElementById("mWriteHint").textContent = act + " : note un mot-clé de ta vraie réponse";
+  document.getElementById("mSecretInput").value = "";
+  document.getElementById("mPhaseWrite").classList.remove("hidden");
+  document.getElementById("mPhaseScratch").classList.add("hidden");
+  document.getElementById("mControls").classList.remove("hidden");
+  const btn = document.getElementById("mMainBtn");
+  btn.textContent = "Verrouiller ma réponse"; btn.onclick = mLockAnswer;
+}
+function mLockAnswer() {
+  const v = document.getElementById("mSecretInput").value.trim();
+  if (!v) { showToast("Écris un petit mot-clé avant de verrouiller !"); return; }
+  mSecretWord = v;
+  const gue = mActive === "A" ? playerB : playerA;
+  document.getElementById("mHandoffTitle").textContent = "Passe le téléphone à " + gue;
+  document.getElementById("mSecretReveal").textContent = mSecretWord;
+  document.getElementById("mBtnRight").textContent = "Prédiction juste (+1 pt " + gue + ")";
+  document.getElementById("mPhaseWrite").classList.add("hidden");
+  document.getElementById("mPhaseScratch").classList.remove("hidden");
+  const btn = document.getElementById("mMainBtn");
+  btn.textContent = "Tout révéler";
+  btn.onclick = () => {
+    const c = document.getElementById("mScratchCanvas");
+    const ctx = c.getContext("2d");
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, c.width, c.height);
+  };
+  requestAnimationFrame(initScratchCanvas);
+}
+function initScratchCanvas() {
+  if (mScratchAbort) { mScratchAbort.abort(); mScratchAbort = null; }
+  const wrap = document.getElementById("mScratchWrap"), canvas = document.getElementById("mScratchCanvas");
+  const r = wrap.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.round(r.width || 280));
+  canvas.height = Math.max(1, Math.round(r.height || 116));
+  const ctx = canvas.getContext("2d");
+  ctx.globalCompositeOperation = "source-over";
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#231F28"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "rgba(244,63,94,0.22)"; ctx.lineWidth = 6;
+  for (let i = -canvas.height; i < canvas.width; i += 24) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + canvas.height, canvas.height); ctx.stroke(); }
+  ctx.fillStyle = "#FDA4AF"; ctx.font = "700 13px Manrope, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("Gratte ici pour révéler", canvas.width / 2, canvas.height / 2);
+
+  let down = false;
+  const controller = new AbortController();
+  mScratchAbort = controller;
+  const { signal } = controller;
+
+  const scratchAtClient = (clientX, clientY) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / Math.max(1, rect.width);
+    const scaleY = canvas.height / Math.max(1, rect.height);
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
+  };
+
+  if (window.PointerEvent) {
+    canvas.addEventListener("pointerdown", (e) => {
+      down = true;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      scratchAtClient(e.clientX, e.clientY);
+    }, { signal });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      e.preventDefault();
+      scratchAtClient(e.clientX, e.clientY);
+    }, { signal });
+    const stop = () => { down = false; };
+    canvas.addEventListener("pointerup", stop, { signal });
+    canvas.addEventListener("pointercancel", stop, { signal });
+  } else {
+    canvas.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      down = true;
+      scratchAtClient(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true, signal });
+    canvas.addEventListener("touchmove", (e) => {
+      if (!down || !e.touches || !e.touches.length) return;
+      e.preventDefault();
+      scratchAtClient(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false, signal });
+    canvas.addEventListener("touchend", () => { down = false; }, { passive: true, signal });
+  }
+}
+function mResolve(ok) { if (ok) { if (mActive === "A") mScoreB++; else mScoreA++; } mUpdateScores(); mStartRound(true); }
+
+/* ==================== CONTRAT OU GAGE ==================== */
+const GAGES = {
+  doux: ["Fais un compliment sincère pendant 30 secondes", "Fais un massage des mains pendant 2 minutes", "Un câlin silencieux de 60 secondes", "Regardez-vous dans les yeux 30 secondes sans rire"],
+  epice: ["Fais une danse ridicule de 15 secondes", "Imite la façon dont l'autre parle pendant 30 secondes", "Prends un selfie avec ta pire grimace", "Résume votre histoire en 15 secondes"],
+  hot: ["Embrasse l'autre lentement dans le cou pendant 20 secondes", "Chuchote une envie secrète à l'oreille", "Trace du bout des doigts un mot doux sur le dos", "Dansez très collés pendant 30 secondes"]
+};
+let cDrawn = new Set(), cActive = "A", cPhase = "play", cTurn = 0, cCurrentCard = null, cCurrentGageText = "";
+let cJokers = { A: 2, B: 2 };
+const contractsRaw = safeJsonParse("en_contracts", []);
+let cContracts = Array.isArray(contractsRaw) ? contractsRaw : [];
+
+function cSaveContracts() { localStorage.setItem("en_contracts", JSON.stringify(cContracts)); updateCounts(); }
+function cUpdateJokersUI() {
+  document.getElementById("cJokerNameA").textContent = playerA;
+  document.getElementById("cJokerNameB").textContent = playerB;
+  document.getElementById("cJokerValA").textContent = "×" + cJokers.A + " Joker" + (cJokers.A > 1 ? "s" : "");
+  document.getElementById("cJokerValB").textContent = "×" + cJokers.B + " Joker" + (cJokers.B > 1 ? "s" : "");
+}
+function cPickRandomGage(lvl) {
+  const pool = GAGES[lvl] || GAGES.doux;
+  let pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && pick === cCurrentGageText) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+  return pick;
+}
+function openContrat() { stopTimers(); hideAllViews(); document.getElementById("contratScreen").classList.remove("hidden"); cUpdateJokersUI(); cSaveContracts(); cTurn = 0; cActive = "A"; cStartTurn(false); }
+function cStartTurn(swap) {
+  if (swap) cActive = cActive === "A" ? "B" : "A"; cTurn++;
+  const q = pickSpecialQuestion(cDrawn, cTurn, "contrat");
+  cCurrentCard = q;
+  document.getElementById("cBadgeText").textContent = q.cat;
+  document.getElementById("cLvlBadge").textContent = LEVEL_META[q.level || "doux"].label;
+  document.getElementById("cTurnOwner").textContent = "Tour de " + (cActive === "A" ? playerA : playerB);
+  document.getElementById("cQuestionText").textContent = q.text;
+  cPhase = "play";
+  document.getElementById("cPhasePlay").classList.remove("hidden");
+  document.getElementById("cPhaseGage").classList.add("hidden");
+  document.getElementById("cControls").classList.add("hidden");
+  cUpdateJokersUI();
+}
+function cSealContract() {
+  if (!cCurrentCard) return;
+  const owner = cActive === "A" ? playerA : playerB;
+  const now = Date.now();
+  cContracts.unshift({ id: String(now) + "_" + Math.random().toString(36).slice(2, 6), owner, text: cCurrentCard.text, dueAt: now + 7 * 86400000, done: false });
+  cSaveContracts();
+  showToast("Contrat scellé pour 7 jours !");
+  cStartTurn(true);
+}
+function cUpdateJokerBtn() {
+  const left = cJokers[cActive];
+  const btn = document.getElementById("cJokerBtn");
+  btn.disabled = left <= 0;
+  btn.textContent = left > 0 ? `Utiliser un Joker — relancer le gage (${left} restant${left > 1 ? "s" : ""})` : "Plus de Joker disponible";
+}
+function cTriggerGage() {
+  const act = cActive === "A" ? playerA : playerB;
+  cCurrentGageText = cPickRandomGage(cCurrentCard?.level || "doux");
+  document.getElementById("cGageTargetTitle").textContent = "Gage pour " + act + " !";
+  document.getElementById("cGageBigText").textContent = cCurrentGageText;
+  document.getElementById("cGageSub").textContent = "À exécuter tout de suite, ou utilise un Joker pour relancer le dé.";
+  cUpdateJokerBtn();
+  cPhase = "gage";
+  document.getElementById("cPhasePlay").classList.add("hidden");
+  document.getElementById("cPhaseGage").classList.remove("hidden");
+  document.getElementById("cControls").classList.remove("hidden");
+}
+function cUseJoker() {
+  if (cJokers[cActive] <= 0) return;
+  cJokers[cActive]--; cUpdateJokersUI(); cUpdateJokerBtn();
+  const act = cActive === "A" ? playerA : playerB;
+  cCurrentGageText = cPickRandomGage(cCurrentCard?.level || "doux");
+  const box = document.getElementById("cGageBigText");
+  box.style.opacity = "0.2";
+  setTimeout(() => { document.getElementById("cGageTargetTitle").textContent = "Nouveau gage pour " + act + " !"; box.textContent = cCurrentGageText; box.style.opacity = "1"; }, 130);
+}
+function cMainAction() { if (cPhase === "gage") cStartTurn(true); }
+
+function openContratsModal() { renderContratsList(); document.getElementById("contratsModal").classList.remove("hidden"); }
+function closeContratsModal() { document.getElementById("contratsModal").classList.add("hidden"); }
+function renderContratsList() {
+  const listEl = document.getElementById("contratsList");
+  listEl.innerHTML = "";
+  if (!cContracts.length) { listEl.innerHTML = '<p class="text-xs text-muted text-center py-6">Aucun contrat scellé pour le moment.</p>'; return; }
+  const now = Date.now();
+  cContracts.forEach((c, idx) => {
+    const due = Number.isFinite(Number(c.dueAt)) ? Number(c.dueAt) : now;
+    const daysLeft = Math.ceil((due - now) / 86400000);
+    const row = document.createElement("div");
+    row.className = "p-3 rounded-2xl bg-secondary border border-white/5 flex items-start gap-3 cursor-pointer" + (c.done ? " opacity-50" : "");
+    row.onclick = () => { cContracts[idx].done = !cContracts[idx].done; cSaveContracts(); renderContratsList(); };
+    row.innerHTML = `
+      <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="border-color:#F43F5E;color:#F43F5E;">${c.done ? "✓" : ""}</div>
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-semibold text-txt leading-snug ${c.done ? "line-through" : ""}">${escapeHtml(c.text)}</p>
+        <div class="flex items-center gap-2 mt-1.5 text-[10.5px] text-muted">
+          <span>Pour ${escapeHtml(c.owner)}</span>
+          <span class="px-2 py-0.5 rounded-full font-bold" style="background:rgba(244,63,94,0.15);color:#FDA4AF;">${daysLeft >= 0 ? "J-" + daysLeft : "Expiré"}</span>
+        </div>
+      </div>
+      <button class="text-muted hover:text-coral text-xs px-1" aria-label="Supprimer">✕</button>
+    `;
+    const delBtn = row.querySelector("button");
+    delBtn.onclick = (e) => {
+      e.stopPropagation();
+      cContracts.splice(idx, 1);
+      cSaveContracts();
+      renderContratsList();
+    };
+    listEl.appendChild(row);
+  });
+}
+
+/* ==================== CONFORT MOBILE : SWIPE, HAPTIQUE & CLAVIER ==================== */
+function haptic(ms = 12) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
+}
+
+function attachHorizontalSwipe(el, onLeft, onRight, ignoreSelector = null) {
+  if (!el) return;
+  let startX = 0, startY = 0, tracking = false;
+  el.addEventListener("touchstart", (e) => {
+    if (ignoreSelector && e.target.closest(ignoreSelector)) { tracking = false; return; }
+    if (!e.touches || !e.touches.length) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (!tracking || !e.touches || !e.touches.length) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) {
+      el.style.transition = "none";
+      el.style.transform = `translateX(${Math.max(-60, Math.min(60, dx * 0.35))}px)`;
+    }
+  }, { passive: true });
+  el.addEventListener("touchend", (e) => {
+    if (!tracking) return;
+    tracking = false;
+    el.style.transition = "transform 0.18s ease";
+    el.style.transform = "";
+    const endX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : startX;
+    const endY = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : startY;
+    const dx = endX - startX;
+    const dy = endY - startY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && onLeft) { haptic(10); onLeft(); }
+      else if (dx > 0 && onRight) { haptic(10); onRight(); }
+    }
+  }, { passive: true });
+}
+
+attachHorizontalSwipe(
+  document.getElementById("card"),
+  () => drawCard(),
+  () => prevCard()
+);
+
+attachHorizontalSwipe(
+  document.querySelector("#rouletteScreen .hero-card"),
+  () => { if (rState !== "spinning") rHandleAction(); },
+  null
+);
+
+const mSecretEl = document.getElementById("mSecretInput");
+if (mSecretEl) {
+  mSecretEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); haptic(14); mLockAnswer(); }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!document.getElementById("contratsModal").classList.contains("hidden")) closeContratsModal();
+  else if (!document.getElementById("settingsModal").classList.contains("hidden")) closeSettingsModal();
+  else if (!document.getElementById("launchModal").classList.contains("hidden")) closeLaunchModal();
+});
+
+initNames();
+renderQod();
+renderHomeCatPreview();
+explorerList = ALL_Q.slice().sort(() => Math.random() - 0.5);
+updateCounts();
+</script>
+</body>
+</html>
